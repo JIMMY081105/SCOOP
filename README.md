@@ -1,5 +1,7 @@
 # SCOOP
 
+> DEVELOPMENT / POST-HOC branch: the optional shape-and-SCOOP-clock API is described in [development](docs/DEVELOPMENT.md). The normal CLI retains the published hybrid policy. Seen-case development observations are separate in [results](docs/results.md); no new release tag is issued.
+
 SCOOP turns a scene graph and a language instruction into a constrained robot joint path; GELATO is available as an original trajectory-editing baseline and, in the experimental hybrid, a soft-preference editor.
 
 Release tags are issued only after the package passes its regression gates. Historical results below are frozen source results.

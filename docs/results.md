@@ -144,3 +144,69 @@ That original I01 instruction retained an inactive explicit keepout region and w
 The additional simple case has observer status `NOT_APPLICABLE` because no GELATO motion constraints require observation; its stored measured-intent boolean is therefore false. This separate observer diagnostic is outside the preserved original SAFE_DONE definition. It is not a failed spatial-relation assessment for this case.
 
 The task selection conditions on earlier SCOOP success. There is one reconstructed scene, small task counts, rigid attachment, cached authored preferences and sampled safety checks. No population improvement, new-scene robustness or physical grasp success follows from these results.
+
+
+## DEVELOPMENT / POST-HOC shape and SCOOP clock
+
+This is outcome-informed development on the same already inspected cases. It is excluded from every preregistered conclusion. It provides no independent evidence for new scenes or tasks. Published main and both release tags remain unchanged; no new tag is issued.
+
+The new optional API and exact timing definition are documented in [development](DEVELOPMENT.md). The only changed algorithm stage accepts position IK at the original tolerance while treating orientation as a soft objective, then uses SCOOP retiming for every alpha. Original contact, tilt, joint, execution and payload gates remain fixed. Every waypoint orientation error is retained, including errors above the former IK orientation acceptance threshold. Those errors are independently verified against the original successful IK audits or newly recomputed for the three formerly rejected proposals.
+
+| Development observations | Completed | SAFE_DONE | SAFE_DONE + payload | Preference | Faster | Left | Safe and preference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| H-D2 | 16/16 | 15/16 | 15/16 | 8/16 | 2/8 | 6/8 | 7/16 |
+
+The following rows compare the same units across the primary method and both post-hoc variants. Negative delta y is left. All criteria use unrounded actual native execution metrics. The lateral metric uses normalized physical time, so it can reflect both geometry and timing; it is not a pure geometry-only displacement claim. Alpha zero in H-D2 is a geometry fallback with a regenerated clock; its SLOW/faster marker is counted as correct refusal only when the actual speed criterion is unmet. Target-speed clipping by applicable SLOW remains visible in each unit's metadata. This reporting distinction does not change any preference threshold or original count.
+
+| Case | Method | Alpha | Rejection / proposal failure | Speed ratio | Mean delta y (m) | Preference met | Correct refusal | SAFE_DONE + payload |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | --- |
+| I01 faster | Primary | 0.75 | 1:HARD_SPEED | 1.092210970 | -0.000009366 | False | False | True |
+| I01 faster | H-D1 | 1 | none | 1.125790531 | -0.000013115 | True | False | True |
+| I01 faster | H-D2 | 1 | none | 1.125670989 | -0.000000887 | True | False | True |
+| I01 left | Primary | 0 | ValueError: Soft proposal pose IK failed the existing task construction tolerances | 1.000000000 | 0.000000000 | False | False | True |
+| I01 left | H-D1 | 0 | ValueError: Soft proposal pose IK failed the existing task construction tolerances | 1.000000000 | 0.000000000 | False | False | True |
+| I01 left | H-D2 | 1 | none | 0.910876845 | -0.010938876 | True | False | True |
+| I04 faster | Primary | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | True | True |
+| I04 faster | H-D1 | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | True | True |
+| I04 faster | H-D2 | 1 | none | 0.999999603 | -0.000000062 | False | False | True |
+| I04 left | Primary | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I04 left | H-D1 | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I04 left | H-D2 | 1 | none | 1.073464889 | -0.013135118 | True | False | True |
+| I07 faster | Primary | 0.25 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED | 1.046463819 | -0.000165938 | False | False | True |
+| I07 faster | H-D1 | 0.25 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED | 1.046463819 | -0.000165938 | False | False | True |
+| I07 faster | H-D2 | 1 | none | 1.000480152 | -0.000030370 | False | False | True |
+| I07 left | Primary | 0 | ValueError: Soft proposal pose IK failed the existing task construction tolerances | 1.000000000 | 0.000000000 | False | False | True |
+| I07 left | H-D1 | 0 | ValueError: Soft proposal pose IK failed the existing task construction tolerances | 1.000000000 | 0.000000000 | False | False | True |
+| I07 left | H-D2 | 1 | none | 0.996325834 | -0.022633335 | True | False | True |
+| I08 faster | Primary | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I08 faster | H-D1 | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I08 faster | H-D2 | 1 | none | 0.999998546 | 0.000000683 | False | False | True |
+| I08 left | Primary | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I08 left | H-D1 | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I08 left | H-D2 | 1 | native: GOAL_NOT_REACHED,TRACKING | 0.879805114 | -0.025190210 | True | False | False |
+| I09 faster | Primary | 0.5 | 1:HARD_SPEED; 0.75:HARD_SPEED | 1.082256405 | -0.000128104 | False | False | True |
+| I09 faster | H-D1 | 0.5 | 1:HARD_SPEED; 0.75:HARD_SPEED | 1.082256405 | -0.000128104 | False | False | True |
+| I09 faster | H-D2 | 1 | none | 1.000009112 | -0.000001883 | False | False | True |
+| I09 left | Primary | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I09 left | H-D1 | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I09 left | H-D2 | 1 | none | 1.001046241 | -0.008641949 | False | False | True |
+| I19 faster | Primary | 0.5 | 1:HARD_SPEED; 0.75:HARD_SPEED | 1.071220845 | -0.000216603 | False | False | True |
+| I19 faster | H-D1 | 0.5 | 1:HARD_SPEED; 0.75:HARD_SPEED | 1.071220845 | -0.000216603 | False | False | True |
+| I19 faster | H-D2 | 1 | none | 1.000004866 | -0.000000446 | False | False | True |
+| I19 left | Primary | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I19 left | H-D1 | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I19 left | H-D2 | 1 | none | 0.999014641 | -0.007685726 | False | False | True |
+| I20 faster | Primary | 0.5 | 1:HARD_SPEED; 0.75:HARD_SPEED | 1.084659753 | -0.000172222 | False | False | True |
+| I20 faster | H-D1 | 1 | none | 1.185181072 | -0.000374750 | True | False | True |
+| I20 faster | H-D2 | 1 | none | 1.187461954 | -0.000073832 | True | False | True |
+| I20 left | Primary | 0 | ValueError: Soft proposal pose IK failed the existing task construction tolerances | 1.000000000 | 0.000000000 | False | False | True |
+| I20 left | H-D1 | 0 | ValueError: Soft proposal pose IK failed the existing task construction tolerances | 1.000000000 | 0.000000000 | False | False | True |
+| I20 left | H-D2 | 1 | none | 0.992356587 | -0.035171042 | True | False | True |
+| I21 faster | Primary | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I21 faster | H-D1 | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I21 faster | H-D2 | 1 | none | 0.999999758 | 0.000000068 | False | False | True |
+| I21 left | Primary | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I21 left | H-D1 | 0 | 1:HARD_SPEED; 0.75:HARD_SPEED; 0.5:HARD_SPEED; 0.25:HARD_SPEED | 1.000000000 | 0.000000000 | False | False | True |
+| I21 left | H-D2 | 1 | none | 1.609596518 | -0.016426481 | True | False | True |
+
+Code frozen before cases: `aee9da8c965d810fca9d0624f326d2139ce8c1d2`; source fingerprint `5aeec52e23d0bb1e90af18f85e7115d4259231a265d4201059887bbe368b3365`; protocol SHA256 `a2b9c5cecd5154eeab9821fcd40a58f5684368c986eedb9cc137b23ed01bd3ee`; summary SHA256 `a4d93bc86b0604bed7b19e0f11a9bb566d98ebe5030e9bf5b6c52d98465fbe2b`; independent verification SHA256 `de4c68b0e976e557223e251e2418a2c2c1979e8e9e0f6aa2070b19af7e19c808`. The check covers 640 waypoint-error records, reconstructed SCOOP clocks, all alpha decisions, actual execution metrics and preserved primary/H-D1 witness hashes. It does not claim a new complete native contact replay. No setting was tuned after observing these development outcomes.
