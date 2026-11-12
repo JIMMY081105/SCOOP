@@ -9,3 +9,7 @@ Every descending alpha mixes joint geometry, then uses the original SCOOP retimi
 Alpha zero preserves the base joint geometry, with a regenerated SCOOP clock. It is not the primary implementation's promise of byte-identical complete reference arrays. Original execution, semantic scoring and payload replay remain unchanged. Preference metrics still use actual native executions and the original fixed criteria. New scenes and new tasks require later independent evaluation before any release decision.
 
 The outcome-informed protocol, code freeze, genuine AC and memory admissions, native witnesses and per-unit comparison reports are maintained outside runtime dependencies. No new release tag is issued from this branch.
+
+## Frozen development issues
+
+The [S6 results notes](results.md#s6-known-issues-and-constraint-limited-requests) explain unrequested speed changes, the retained native tracking failure, and constraint-limited faster requests. No further algorithm iteration or native rerun was made.

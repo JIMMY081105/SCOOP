@@ -210,3 +210,37 @@ The following rows compare the same units across the primary method and both pos
 | I21 left | H-D2 | 1 | none | 1.609596518 | -0.016426481 | True | False | True |
 
 Code frozen before cases: `aee9da8c965d810fca9d0624f326d2139ce8c1d2`; source fingerprint `5aeec52e23d0bb1e90af18f85e7115d4259231a265d4201059887bbe368b3365`; protocol SHA256 `a2b9c5cecd5154eeab9821fcd40a58f5684368c986eedb9cc137b23ed01bd3ee`; summary SHA256 `a4d93bc86b0604bed7b19e0f11a9bb566d98ebe5030e9bf5b6c52d98465fbe2b`; independent verification SHA256 `de4c68b0e976e557223e251e2418a2c2c1979e8e9e0f6aa2070b19af7e19c808`. The check covers 640 waypoint-error records, reconstructed SCOOP clocks, all alpha decisions, actual execution metrics and preserved primary/H-D1 witness hashes. It does not claim a new complete native contact replay. No setting was tuned after observing these development outcomes.
+
+
+## S6 known issues and constraint-limited requests
+
+H-D2 is frozen at its existing code and native outcomes. No further iteration or native execution was performed for this explanatory review. These are DEVELOPMENT / POST-HOC observations on already seen tasks; independent new scenes and tasks are the next evaluation step before considering a release.
+
+### Unrequested speed change in I21-left
+
+The instruction requested only a leftward change, but actual average speed became 1.609596518 times the SCOOP execution. S5 applies the overall GELATO ratio r even to direction preferences, coupling shape and speed. A later design should apply r only for speed preferences; that change was not implemented here.
+
+The recorded r is 1.004905227337, not 1.61. At the same saved joint geometry, a static calculation replacing r by 1 changes the reference duration from 3.174779682509s to 3.180422806950s: a reference-speed factor of 1.001777485371. Therefore r alone does not explain the full actual 1.61 factor. Changed geometry, its joint-limited timing, and retiming from the configured base speed also contribute. The saved reference path length changes from 0.030539664772m to 0.067249221584m, and duration from 2.316256769118s to 3.174779682509s. The r=1 calculation is a clock-only audit of the saved path, not a new native counterfactual execution or an estimate of its actual performance.
+
+### Native failure in I08-left
+
+The planned state checks passed, but the native execution failed tracking and did not reach the endpoint. RMS tracking error was 0.015046250516490452m; final goal error was 0.0463289935481323m. The case remains in all denominators. The preference count includes it, which is why preference 8/16 differs from jointly safe/payload/preference 7/16. No rerun, tolerance change or case exclusion was made.
+
+### Faster requests limited by hard constraints
+
+I04, I07, I09 and I19 have applicable SLOW constraints. Their requested target speeds were clipped to the original configured SLOW cap and actual speed ratios stayed approximately 1.0. This is successful hard-constraint enforcement, or correct refusal of the faster request, even though alpha=1. Alpha reports accepted shape, not whether the requested speed was accepted. I04 also has a binding joint cap.
+
+The frozen original alpha-zero-based correct-refusal marker remains 0; the S6 explanatory interpretation separately identifies these four SLOW-limited requests. It does not rewrite any prior unit, summary, comparison, preregistration or verification report.
+
+| Faster unit | Actual speed ratio | SLOW target clipped | Joint-cap binding segments | S6 interpretation |
+| --- | ---: | --- | ---: | --- |
+| I04 | 0.999999603 | True | 51/51 | SLOW correct refusal; joint cap also binds |
+| I07 | 1.000480152 | True | 0/177 | SLOW correct refusal |
+| I08 | 0.999998546 | False | 80/80 | Joint-cap-limited faster request |
+| I09 | 1.000009112 | True | 0/121 | SLOW correct refusal |
+| I19 | 1.000004866 | True | 0/137 | SLOW correct refusal |
+| I21 | 0.999999758 | False | 41/41 | Joint-cap-limited faster request |
+
+For I08 and I21 faster, every saved reference segment is bounded by the original 0.35rad/s joint limit. Their unchanged average speed is therefore consistent with a binding joint cap, not an applicable SLOW cap.
+
+The read-only explanatory audit verifies the saved retiming expression, cap clipping, unchanged bindings and actual speed ratios against the independent native-evidence check. Audit SHA256: `33feeca9b1acb195a6e7650a15cf683adf90799dc27a7bf88376cb5929b1b92e`. It performs zero new native executions and does not turn development observations into preregistered evidence.
