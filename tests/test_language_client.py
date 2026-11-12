@@ -8,7 +8,7 @@ import subprocess
 
 import pytest
 
-from scoop.language.client import CodexClient
+from scoop.language.client import CodexClient, DISABLED_FEATURES
 
 SCHEMA = {
     "type": "object",
@@ -35,9 +35,21 @@ def test_adapter_isolates_request_and_retries_only_schema_failure(
         assert argv[argv.index("-s") + 1] == "read-only"
         assert kwargs["input"] == "request"
         assert Path(kwargs["cwd"]).resolve() != Path.cwd().resolve()
-        assert set(path.name for path in Path(kwargs["cwd"]).iterdir()) == {
-            "schema.json"
-        }
+        assert set(Path(kwargs["cwd"]).iterdir()) == set()
+        assert "--ignore-user-config" in argv
+        assert "project_doc_max_bytes=0" in argv and 'web_search="disabled"' in argv
+        assert set(
+            argv[index + 1] for index, value in enumerate(argv) if value == "--disable"
+        ) == set(DISABLED_FEATURES)
+        assert all(
+            name not in kwargs["env"]
+            for name in [
+                "CODEX_APP_TOOLS_PIPE_PATH",
+                "CODEX_MCP_NODE_PATH",
+                "CODEX_SESSION_ID",
+                "CODEX_THREAD_ID",
+            ]
+        )
         answer = {} if len(requests) == 1 else {"ok": True}
         Path(argv[argv.index("-o") + 1]).write_text(json.dumps(answer), "utf-8")
         return subprocess.CompletedProcess(argv, 0, "", "")
@@ -48,6 +60,35 @@ def test_adapter_isolates_request_and_retries_only_schema_failure(
     assert len(requests) == 2
     assert client.complete_json("request", SCHEMA) == {"ok": True}
     assert len(requests) == 2 and client.last_metadata["cached"] is True
+
+
+def test_adapter_rejects_tool_activity_even_with_valid_json(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def fake(argv, **kwargs):
+        if argv[1] == "--version":
+            return subprocess.CompletedProcess(argv, 0, "codex-cli 0.165.0", "")
+        Path(argv[argv.index("-o") + 1]).write_text('{"ok":true}', "utf-8")
+        return subprocess.CompletedProcess(
+            argv, 0, json.dumps({"item": {"type": "command_execution"}}), ""
+        )
+
+    monkeypatch.setattr("scoop.language.client.subprocess.run", fake)
+    with pytest.raises(RuntimeError, match="Unexpected tool item"):
+        CodexClient(executable="fake-codex").complete_json("request", SCHEMA)
+
+
+def test_adapter_prefers_explicit_runtime_cli(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from scoop.language.client import resolve_command
+
+    native = tmp_path / "native-cli.exe"
+    native.write_bytes(b"not executed")
+    monkeypatch.delenv("SCOOP_CODEX_EXECUTABLE", raising=False)
+    monkeypatch.delenv("SGP_CODEX_EXECUTABLE", raising=False)
+    monkeypatch.setenv("CODEX_APP_RUNTIME_CLI_PATH", str(native))
+    assert resolve_command() == [str(native.resolve())]
 
 
 def test_adapter_reports_structured_cli_error_without_retry(
