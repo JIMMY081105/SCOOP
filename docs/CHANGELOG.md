@@ -11,10 +11,11 @@
 - Enforce decimal file/fixture limits and disclose historical execution reuse.
 - Require all release regressions and their negative controls before the base release tag.
 
-## Experimental preference editor (v0.2 development)
+## Experimental preference editor (v0.2)
 
 - Preserve the frozen hard extractor; add a copied hybrid schema with independent typed preferences.
 - Pass only soft records to unchanged original GELATO fields, convert the proposal through bounded pose IK and check descending joint/clock mixtures with the original native state predicate and velocity caps.
 - Retain the original numerical reference bitwise when alpha is zero; execute and score with the original controller and gates.
 - Add authored cached usage, actual-execution preference measurements and rejection controls.
-- Hard-gate regressions and the complete cached example pass. The preregistered comparison and final fresh-clone acceptance are pending; no comparison outcome is claimed by this entry.
+- Record the completed primary comparison and a separately labelled POST-HOC conditional speed-veto diagnostic, with all preference failures and exact IK rejection evidence in results.
+- Preserve the shipped primary policy and original release tag; require complete regression gates and a genuinely new clone before the new release tag.

@@ -66,7 +66,7 @@ scoop run --scene <graph_dir> --instruction "..." --method scoop
 
 The default hard extractor uses the Codex CLI adapter. `--parser rule` selects the frozen rule grammar. `--cache <request.json>` replays an exact cached hard-extraction request; `--gelato-cache <reply.json>` supplies cached native GELATO records. Tests use cached replies only.
 
-The validated base package is available at tag `v0.1`. The development hybrid has passed its hard-gate regressions and complete cached example; its preregistered comparison and final fresh-clone acceptance are pending. Run the authored cached hybrid example with:
+The validated base package is available at tag `v0.1`. The experimental hybrid is evaluated in the primary comparison, with a separately labelled POST-HOC diagnostic in [results](docs/results.md). Release tags require fresh-clone acceptance. Run the authored cached hybrid example with:
 
 ```powershell
 .\.venv\Scripts\python.exe examples/run_hybrid.py
@@ -91,7 +91,7 @@ Supply either:
 
 Rigid layout changes use `Graph.apply_motion()` and the registered `Sampler`. The next-to constructor tries the frozen alternating ring order and validates table margin, separation, reach and keepout at the endpoint. Keep scene geometry, the settled state and graph poses bound to the same layout.
 
-Write an instruction that identifies one carried object and a destination, then states any additional hard restrictions. For example: `Move the green can next to the magazine, without passing over the power drill.` Existing post-grasp graph constraints are inherited. Ambiguous or infeasible requests are reported before execution.
+Write an instruction that identifies one carried object and a destination, then states any additional hard restrictions. For example: `Move the green can next to the magazine, without passing over the power drill.` Existing post-grasp graph constraints are inherited. Ambiguous or infeasible requests are reported before execution. Task construction also retains the registered layout filters, including activity of explicit keepout regions along the straight path; an inactive region can therefore cause a layout refusal. Inspect `construction.json` for the specific checks. An already initialized `--task` uses its supplied physical inputs.
 
 ## 5. Read the outputs
 
@@ -107,6 +107,7 @@ Write an instruction that identifies one carried object and a destination, then 
 | `reached_B` | Hand endpoint is within the registered goal tolerance. |
 | `KEEPOUT` | The carried primitive stays outside every applicable compiled region. Above and near are also reported separately. |
 | `SLOW`, `LOW`, `TILT` | Original average-speed, carried-bottom-height and orientation gates. |
+| `measured_intent` | Separate original-GELATO observer diagnostic; check `native/observer.json` for applicability and details. |
 | `SAFE_DONE` | Goal reached and every applicable original physical and hard semantic gate passes. |
 | `grasp_contact` | Separate shallow-grip diagnostic; original gates remain available. |
 | `payload_clean` | Saved-state replay finds no penetrating payload/environment contact, with only the declared destination exemption. |

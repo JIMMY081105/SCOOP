@@ -2,7 +2,7 @@
 
 The hybrid starts with SCOOP's hard-constrained joint path. Original GELATO edits only the requested soft preferences. A bounded pose-IK conversion produces a joint proposal. The method mixes that proposal with the original reference and selects the largest safe alpha from `1, 0.75, 0.5, 0.25, 0`.
 
-The development implementation has passed its hard-gate regressions and complete cached example. The preregistered comparison and final fresh-clone acceptance are pending. The base `v0.1` tag is validated and remains fixed. Experimental outcomes, once measured, belong in [results](results.md).
+The experimental implementation retains the hard-gate regressions and complete cached example. The primary comparison and separate POST-HOC diagnostic, including unsuccessful preference outcomes, are reported in [results](results.md). The base `v0.1` tag remains fixed. Release tags require a fresh-clone test.
 
 ## Run a cached example
 
@@ -52,3 +52,5 @@ GELATO's positive finite speed output supplies the proposed clock. Each alpha mi
 Preference reporting uses actual native executions. “Faster” requires executed average speed at least 1.1 times the freshly executed SCOOP base. “Left” requires mean displacement of at least 0.01 m in −y after normalizing both actual execution timelines to equal progress samples. Hard safety and preference attainment are reported separately; preference failure does not change a hard gate or trigger parameter tuning.
 
 The preregistered small comparison uses the original successful task selection with newly generated paths and executions. It does not establish performance on an unseen scene, physical grasping or a broader task distribution.
+
+The results page also records an external POST-HOC diagnostic that conditionally applies the hand/body segment cap only to actual SLOW tasks. That diagnostic changes no installed default, state predicate, joint cap, executor or scoring gate. It is excluded from the preregistered comparison.

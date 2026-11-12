@@ -35,3 +35,10 @@ The imported measured geometry and full-arm registration remain machine-readable
 The legacy labels used by these source filenames are mapped to public method names in [results](results.md). The original GELATO source is unchanged and separately hashed in `third_party/gelato/SOURCE.json`.
 
 For new scenes, retain the documented Panda base frame and table convention. The frozen semantic carrying-height calculation uses table surface z = `0.01156769 m`; other table conventions require a separately validated adaptation. The original physical and semantic thresholds are not retuned for the new release.
+
+
+## Experimental hybrid configuration
+
+`HYBRID_CONFIG` centralizes the new preference adapter settings separately from the preserved hard-gate configuration. The alpha order is 1, 0.75, 0.5, 0.25, 0; the GELATO proposal has forty waypoints; pose IK permits at most 160 evaluations per waypoint and retains the original 0.005 m position and 0.03 rad orientation tolerances. Dense joint checks retain the original maximum edge step of 0.02 rad and joint cap of 0.35 rad/s. The primary hybrid additionally checks hand/body segment speeds against the fixed task baseline speed times its original speed scale. Those initialized baseline measurements remain inputs, not newly estimated baseline averages.
+
+Preference evaluation uses the actual new native SCOOP execution as its comparator. Its fixed settings are speed ratio 1.1, lateral displacement 0.01 m and 1001 normalized physical-time samples. These report settings never relax hard gates. Exact primary protocol and runtime fingerprints, separate POST-HOC policy provenance and all measured outcomes are in [results](results.md). The external conditional-cap diagnostic is not an installed configuration switch.
