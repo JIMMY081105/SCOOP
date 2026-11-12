@@ -62,9 +62,17 @@ scoop run --scene <graph_dir> --instruction "..." --method scoop
 | `gelato-rule` | Map the compiled graph constraints to the original GELATO records, then execute the original full-arm tracker. |
 | `gelato-native` | Let the replaceable language client parse the instruction into native GELATO records. |
 | `geopf` | Generate and execute the common GeoPF initial path. |
-| `hybrid` | Experimental; enabled after the validated base release. |
+| `hybrid` | Experimental: edit a safe SCOOP path using only GELATO soft preferences, then accept the largest hard-checked joint mixture. |
 
 The default hard extractor uses the Codex CLI adapter. `--parser rule` selects the frozen rule grammar. `--cache <request.json>` replays an exact cached hard-extraction request; `--gelato-cache <reply.json>` supplies cached native GELATO records. Tests use cached replies only.
+
+The validated base package is available at tag `v0.1`. The development hybrid has passed its hard-gate regressions and complete cached example; its preregistered comparison and final fresh-clone acceptance are pending. Run the authored cached hybrid example with:
+
+```powershell
+.\.venv\Scripts\python.exe examples/run_hybrid.py
+```
+
+Use `--preference "a bit faster"` to keep an optional motion request separate from the hard task, and `--preference-cache examples/faster.json` to replay its cached soft answer. Without a separate preference, the default hybrid language frontend uses a copied hard schema extended with `preferences`. Hard restrictions still pass through the original compiler and gates. See [hybrid usage and limits](docs/hybrid.md).
 
 Implement `scoop.language.client.JSONClient.complete_json()` to use another backend. The default adapter accepts `SCOOP_CODEX_EXECUTABLE`, `SCOOP_CODEX_MODEL` and `SCOOP_CODEX_EFFORT`; it runs structured extraction in an empty temporary directory. See the [official CLI documentation](https://learn.chatgpt.com/docs/developer-commands#codex-exec).
 

@@ -23,6 +23,18 @@ def _cached_client(path: Path | None):
     )
 
 
+def _preference_client(path: Path | None, text: str, names: list[str]):
+    """Replay a declared soft answer through the same interchangeable JSON client."""
+    if path is None:
+        return CodexClient()
+    from scoop.hybrid.language import preference_prompt, preference_schema
+
+    answer = read(path)
+    return CachedClient(
+        {request_key(preference_prompt(text, names), preference_schema(names)): answer}
+    )
+
+
 def run(args: argparse.Namespace) -> dict:
     """Execute one method using a shared initialized task and unchanged hard gates."""
     from scoop.eval.execution import measure
@@ -40,9 +52,31 @@ def run(args: argparse.Namespace) -> dict:
         raise FileExistsError("Choose an empty run output directory")
     output.mkdir(parents=True, exist_ok=True)
     graph = load(args.scene, exported_path=getattr(args, "exports", None))
-    packet = extract_instruction(
-        args.instruction, graph, parser=args.parser, client=_cached_client(args.cache)
-    )
+    preference_text = getattr(args, "preference", None)
+    if preference_text is not None and args.method not in (
+        "hybrid",
+        "gelato-rule",
+        "gelato-native",
+    ):
+        raise ValueError("Soft preferences require hybrid or a GELATO method")
+    if args.method == "hybrid" and preference_text is None and args.parser == "llm":
+        from scoop.hybrid.language import extract_hybrid_instruction
+        from scoop.sim.scene import primitive_record
+
+        names = [
+            primitive_record(node, graph.words)["obj_name"]
+            for node in graph.data["nodes"]
+        ]
+        packet = extract_hybrid_instruction(
+            args.instruction, graph, names, client=_cached_client(args.cache)
+        )
+    else:
+        packet = extract_instruction(
+            args.instruction,
+            graph,
+            parser=args.parser,
+            client=_cached_client(args.cache),
+        )
     write(output / "extraction.json", packet)
     canonical = packet["compiled"]
     if canonical["status"] != "EXECUTE":
@@ -114,6 +148,23 @@ def run(args: argparse.Namespace) -> dict:
         )
         spec["baseline_speed"] = measure(matched, baseline)["average_speed_m_s"]
     write(output / "spec.json", spec)
+    preferences = packet.get("preferences", [])
+    if preference_text is not None or (
+        args.method == "hybrid" and args.parser == "rule"
+    ):
+        from scoop.hybrid.language import extract_preferences
+
+        names = [record["obj_name"] for record in spec["world"]]
+        text = preference_text if preference_text is not None else args.instruction
+        soft = extract_preferences(
+            text,
+            names,
+            client=_preference_client(
+                getattr(args, "preference_cache", None), text, names
+            ),
+        )
+        preferences = soft["preferences"]
+        write(output / "preferences.json", soft)
     if args.method == "scoop":
         from scoop.planner.joint import plan
 
@@ -151,12 +202,37 @@ def run(args: argparse.Namespace) -> dict:
             constraints = gelato.parse_instruction(
                 args.instruction, names, client=client
             )["constraints"]
+        if preferences:
+            from scoop.hybrid.language import gelato_preferences
+
+            constraints = list(constraints) + gelato_preferences(
+                preferences, [record["obj_name"] for record in spec["world"]]
+            )
         reshape_path(spec, output, constraints)
         track_path(spec, output)
+    elif args.method == "hybrid":
+        from scoop.hybrid.pipeline import adapt
+        from scoop.planner.joint import plan
+
+        base = output / "safe_base"
+        base.mkdir()
+        write(base / "spec.json", dict(spec, method="scoop"))
+        plan(base, args.seed)
+        planning = read(base / "joint_plan.json")
+        if planning["status"] == "PLANNED":
+            planning = adapt(spec, base / "whole_reference.npz", output, preferences)
+        if planning["status"] != "PLANNED":
+            result = dict(
+                status=planning["status"],
+                SAFE_DONE=False,
+                native_executed=False,
+                planning=planning,
+                output=str(output),
+            )
+            write(output / "result.json", result)
+            return result
     else:
-        raise NotImplementedError(
-            "Hybrid is experimental and is introduced after the validated base release"
-        )
+        raise ValueError("Unknown planning method")
     execute(
         Path(spec["scene"]),
         output / "whole_reference.npz",
@@ -176,6 +252,12 @@ def run(args: argparse.Namespace) -> dict:
         output=str(output),
         instruction=args.instruction,
     )
+    if args.method == "hybrid":
+        result.update(
+            experimental=True,
+            preferences=preferences,
+            hybrid=read(output / "hybrid.json"),
+        )
     write(output / "result.json", result)
     return result
 
@@ -205,6 +287,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     command.add_argument(
         "--gelato-cache", type=Path, help="Cached native GELATO constraints"
+    )
+    command.add_argument(
+        "--preference", help="Optional soft motion request, such as a bit faster"
+    )
+    command.add_argument(
+        "--preference-cache",
+        type=Path,
+        help="A cached JSON object containing preferences",
     )
     command.add_argument(
         "--task",

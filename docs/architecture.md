@@ -8,6 +8,16 @@ flowchart TD
     L --> C[Canonical hard constraints and inherited graph constraints]
     C --> T[Initialized task and rigid attachment]
     T --> S[SCOOP joint-space planner]
+    I --> PR[Separate optional soft preferences]
+    S --> SG[Original GELATO editing the safe Cartesian path]
+    PR --> SG
+    SG --> IK[Bounded pose IK]
+    IK --> MX[Joint and clock mixture with descending alpha]
+    S --> MX
+    C --> HC[Same dense native state and speed checks]
+    MX --> HC
+    HC -->|Reject and try next alpha| MX
+    HC -->|Accept| J
     T --> B[GeoPF initial path and original GELATO fields]
     S --> J[Joint reference with frozen speed limits]
     B --> W[Original full-arm reference tracker]
@@ -28,4 +38,4 @@ The default client uses a CLI process in an empty temporary directory. Cached re
 
 Runtime code resolves inputs from command arguments, `SCOOP_REPOSITORY` and `SCOOP_DATA`. The old research repository and its stage drivers are outside the dependency graph. Submodules and downloaded assets have explicit pinned revisions; small frozen numerical witnesses live under `tests/fixtures`.
 
-The experimental preference editor is added only after the base regression release. Its hard checks must call the same SCOOP state predicate.
+The experimental editor was introduced after the validated base release. GELATO receives soft records and scene geometry. Hard records remain in the SCOOP checker. Every mixed joint edge is sampled at the original maximum joint step, with additional hand/body and joint-speed checks; a zero mixture retains the original numerical reference exactly. Execution and scoring use the original controller and gates. The complete cached hybrid example and hard-gate regressions pass; the preregistered comparison is pending.

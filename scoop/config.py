@@ -154,3 +154,19 @@ class TrackingParams(TrackingBaseParams):
 
     tracking_task_source: str = "point_route_v2"
     tracking_gain_per_s: float = 5.0
+
+
+@dataclass(frozen=True)
+class HybridConfig:
+    """Experimental policy registered before the hybrid sixteen-task comparison."""
+
+    alphas: tuple[float, ...] = (1.0, 0.75, 0.5, 0.25, 0.0)
+    ik_max_evaluations: int = 160
+    ik_rotation_weight_m: float = 0.05
+    ik_bound_reserve_rad: float = 0.00001
+    preference_speed_ratio: float = 1.1
+    preference_lateral_m: float = 0.01
+    preference_progress_samples: int = 1001
+
+
+HYBRID_CONFIG = HybridConfig()
