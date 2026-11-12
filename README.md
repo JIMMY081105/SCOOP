@@ -2,7 +2,7 @@
 
 SCOOP turns a scene graph and a language instruction into a constrained robot joint path; GELATO is available as an original trajectory-editing baseline and, in the experimental hybrid, a soft-preference editor.
 
-This checkout is under release validation. Historical results below are frozen source results; a release tag is issued only after the new package passes its regression gates.
+Release tags are issued only after the package passes its regression gates. Historical results below are frozen source results.
 
 | Frozen evaluation | SCOOP | Comparison |
 | --- | ---: | ---: |

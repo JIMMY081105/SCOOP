@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased base package
+## Base package (v0.1)
 
 - Extract the frozen joint planner, original controllers and hard gates into a portable package.
 - Keep rule and cached-language extraction separate from interchangeable live language clients.
