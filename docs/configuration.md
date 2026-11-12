@@ -20,9 +20,10 @@
 | ArmParams | `planning/geopf/wholebody.py` | `5ba690693eb2577692ef7d3134727f197dc51a398e0a5b17f4e9c022bfaced57` |
 | TrackingBaseParams and TrackingParams | `planning/geopf/wholebody_tracking_s4.py` | `750e36a050b81b30c00d080ab5ab1d35f60af21601244f9a8d3e7a62ba300b3f` |
 | TrackingBaseParams and TrackingParams | `planning/geopf/wholebody_tracking_s5.py` | `87b2b04cd686ef19d3a7e9cfb51397116a53f07459cd039aac39c552b4297071` |
-| Original hand-margin and GELATO baseline controls | `planning/geopf/hand_margin.py` | `8755e10f1c268fb5222113a1634e8b9074dd7c588744a64bee8fafca6eb8bccc` |
-| Original hand-margin and GELATO baseline controls | `planning/gelato_runner.py` | `4d1c1658e57a2803776820fce53813a1748efdcfd808d0ab408f002a1cb98f51` |
-| Original hand-margin and GELATO baseline controls | `planning/slide31/phase8_m.py` | `7bf2423e675dd1e5a3d8052e5db57948d8b7ccf2d3fe9a4cde1c154874fed7cb` |
+| Original hand-margin, initial-path and GELATO baseline controls | `planning/geopf/hand_margin.py` | `8755e10f1c268fb5222113a1634e8b9074dd7c588744a64bee8fafca6eb8bccc` |
+| Original hand-margin, initial-path and GELATO baseline controls | `planning/a2b/initial.py` | `52a19d23a8976d42756da53a9d43cd6b22e99bb9c06af9306cc7db01898df99d` |
+| Original hand-margin, initial-path and GELATO baseline controls | `planning/gelato_runner.py` | `4d1c1658e57a2803776820fce53813a1748efdcfd808d0ab408f002a1cb98f51` |
+| Original hand-margin, initial-path and GELATO baseline controls | `planning/slide31/phase8_m.py` | `7bf2423e675dd1e5a3d8052e5db57948d8b7ccf2d3fe9a4cde1c154874fed7cb` |
 
 The pinned opensplat3d rule parameters come from `scene_graph_params.py` at submodule commit `301c71cfa69ab5cb1727e28c7139cd1356bd101c`; file SHA256: `ef5c1e1413400b7c5a0bc3911ed691dc595294fe5d604968e1b82b0aac1f39b4`.
 

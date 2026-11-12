@@ -12,6 +12,8 @@ For the held-out tasks, adding the payload replay gate gives SCOOP 21/26 and Geo
 
 The release regression for the rule grammar asks whether all thirty outputs reproduce the frozen rule outputs; it does not mean that the rule grammar answers all thirty correctly. Cached language extraction reproduces the thirty frozen language answers and records the exact template hash.
 
+The archived SCOOP language table reuses eleven reference-native executions when compiled inputs match. The native GELATO table contains fourteen executed runs. The release regression suite separately plans and executes three fixed tasks afresh; it does not rerun the entire historical cohorts.
+
 ## Source bindings
 
 Original repository: [JIMMY081105/3DGS-scene-graph-and-Gelato](https://github.com/JIMMY081105/3DGS-scene-graph-and-Gelato).
@@ -24,6 +26,7 @@ The following artifact names and hashes identify the archived evaluation tables.
 | `results_M8-LM.json` | `phase13-semantic24` | `c673dda59ddb93a11cda82b40304c790ed747987` | `af00aa4848042bb2fcdc9d2d58712ebd14f12f7e8b7839bd3f580be61615c794` |
 | `results_G-LM.json` | `phase13-semantic24` | `c673dda59ddb93a11cda82b40304c790ed747987` | `0b7c621ed0f6190d88a71d6909dc9d03c159d92c90640c5bcc7a7e9fe92306c9` |
 | `extraction_LM.json` | `phase13-semantic24` | `c673dda59ddb93a11cda82b40304c790ed747987` | `955940aab78652914f903073baea03084387f0c48f930c15705e0acd43a78a58` |
+| `extraction_rule_v3.json` | `phase13-semantic24` | `c673dda59ddb93a11cda82b40304c790ed747987` | `c2b7097dc52cd04324b2109080a44ef45eb1c8390aff392631980e8786fdcd56` |
 
 ## Name mapping
 

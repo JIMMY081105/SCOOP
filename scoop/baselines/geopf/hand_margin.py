@@ -5,6 +5,7 @@ copied from that implementation; only the obstacle margin is position dependent.
 """
 
 from __future__ import annotations
+from scoop.config import BASELINE_CONFIG
 from typing import Any
 from dataclasses import asdict, replace
 import time, numpy as np
@@ -14,11 +15,11 @@ from . import forces as f
 
 def margin_at(p: Any, goal: Any, r_hand: Any, d_taper: Any) -> Any:
     """Margin at using the frozen runtime contract."""
-    if r_hand < 0.05 or d_taper <= 0:
+    if r_hand < BASELINE_CONFIG.hand_margin_m or d_taper <= 0:
         raise ValueError("r_hand>=default0.05 and d_taper>0 required")
-    return 0.05 + (r_hand - 0.05) * min(
-        1.0, np.linalg.norm(np.asarray(goal) - p) / d_taper
-    )
+    return BASELINE_CONFIG.hand_margin_m + (
+        r_hand - BASELINE_CONFIG.hand_margin_m
+    ) * min(1.0, np.linalg.norm(np.asarray(goal) - p) / d_taper)
 
 
 def plan(
@@ -42,7 +43,7 @@ def plan(
     e = 1111.0
     tick = time.perf_counter()
     status = "MAX_STEPS"
-    if np.linalg.norm(goal - p) <= 0.01:
+    if np.linalg.norm(goal - p) <= BASELINE_CONFIG.point_goal_tolerance_m:
         return (
             np.array(points),
             dict(status="REACHED", reached=True, steps=0, elapsed_s=0.0),
@@ -73,7 +74,7 @@ def plan(
         p = p + 0.5 * acc * params.dt**2 + velocity * params.dt
         points.append(p.copy())
         e = np.linalg.norm(goal - p)
-        if e <= 0.01:
+        if e <= BASELINE_CONFIG.point_goal_tolerance_m:
             status = "REACHED"
             break
         if step % 100 == 0 and time.perf_counter() - tick > params.time_limit_s:
@@ -110,14 +111,16 @@ def path(
     """Path using the frozen runtime contract."""
     from scoop.baselines.initial import lift
 
-    p = params or Params(time_limit_s=45.0)
+    p = params or Params(time_limit_s=BASELINE_CONFIG.initial_budget_s)
     points, info = plan(start, goal, obstacles, p, r_hand=r_hand, d_taper=d_taper)
     attempts = [dict(label="primary", info=info)]
     fallbacks = []
     if not info["reached"]:
         rng = np.random.default_rng(p.seed)
-        for i in range(5):
-            perturbation = rng.uniform(-0.01, 0.01, 3)
+        for i in range(BASELINE_CONFIG.start_retries):
+            perturbation = rng.uniform(
+                -BASELINE_CONFIG.start_perturb_m, BASELINE_CONFIG.start_perturb_m, 3
+            )
             trial, detail = plan(
                 start + perturbation,
                 goal,
@@ -138,10 +141,19 @@ def path(
                     float(o.record["center"][2]) + float(o.record["extent"][2]) / 2
                     for o in obstacles
                 ),
-                default=0.2,
+                default=BASELINE_CONFIG.empty_obstacle_top_m,
             )
             high = np.array(
-                [start[0], start[1], max(0.36, highest + 0.16, start[2], goal[2])]
+                [
+                    start[0],
+                    start[1],
+                    max(
+                        BASELINE_CONFIG.lift_min_z_m,
+                        highest + BASELINE_CONFIG.lift_margin_m,
+                        start[2],
+                        goal[2],
+                    ),
+                ]
             )
             trial, detail = plan(
                 high, goal, obstacles, p, r_hand=r_hand, d_taper=d_taper

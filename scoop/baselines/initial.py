@@ -1,6 +1,7 @@
 """Create baseline initial paths with the frozen fallback order and resampling."""
 
 from __future__ import annotations
+from scoop.config import BASELINE_CONFIG
 from typing import Any
 from pathlib import Path
 from dataclasses import replace
@@ -8,7 +9,7 @@ import numpy as np
 from scoop.baselines.geopf import plan, Params
 
 
-def resample(points: Any, count: Any = 161) -> Any:
+def resample(points: Any, count: Any = BASELINE_CONFIG.reference_waypoints) -> Any:
     """Resample using the frozen runtime contract."""
     points = np.asarray(points, float)
     keep = np.r_[True, np.linalg.norm(np.diff(points, axis=0), axis=1) > 1e-10]
@@ -30,9 +31,14 @@ def lift(start: Any, goal: Any, obstacles: Any) -> Any:
             float(o.record["center"][2]) + float(o.record["extent"][2]) / 2
             for o in obstacles
         ),
-        default=0.2,
+        default=BASELINE_CONFIG.empty_obstacle_top_m,
     )
-    height = max(0.36, highest + 0.16, start[2], goal[2])
+    height = max(
+        BASELINE_CONFIG.lift_min_z_m,
+        highest + BASELINE_CONFIG.lift_margin_m,
+        start[2],
+        goal[2],
+    )
     return resample(
         [start, [start[0], start[1], height], [goal[0], goal[1], height], goal]
     )
@@ -57,14 +63,17 @@ def path(
             dict(
                 requested=method,
                 used=method,
-                reached=bool(np.linalg.norm(points[-1] - goal) < 0.01),
+                reached=bool(
+                    np.linalg.norm(points[-1] - goal)
+                    < BASELINE_CONFIG.point_goal_tolerance_m
+                ),
                 generator_original_unchanged=True,
                 fallbacks=[],
             ),
         )
     if method == "straight":
         return (
-            np.linspace(start, goal, 161),
+            np.linspace(start, goal, BASELINE_CONFIG.reference_waypoints),
             dict(requested=method, used=method, reached=True, fallbacks=[]),
         )
     if method == "lift":
@@ -79,8 +88,10 @@ def path(
     fallbacks = []
     if not info["reached"] and fallback:
         rng = np.random.default_rng(params.seed)
-        for i in range(5):
-            perturbation = rng.uniform(-0.01, 0.01, 3)
+        for i in range(BASELINE_CONFIG.start_retries):
+            perturbation = rng.uniform(
+                -BASELINE_CONFIG.start_perturb_m, BASELINE_CONFIG.start_perturb_m, 3
+            )
             trial, trial_info = plan(
                 start + perturbation,
                 goal,
@@ -112,10 +123,19 @@ def path(
                     float(o.record["center"][2]) + float(o.record["extent"][2]) / 2
                     for o in obstacles
                 ),
-                default=0.2,
+                default=BASELINE_CONFIG.empty_obstacle_top_m,
             )
             high = np.array(
-                [start[0], start[1], max(0.36, highest + 0.16, start[2], goal[2])]
+                [
+                    start[0],
+                    start[1],
+                    max(
+                        BASELINE_CONFIG.lift_min_z_m,
+                        highest + BASELINE_CONFIG.lift_margin_m,
+                        start[2],
+                        goal[2],
+                    ),
+                ]
             )
             trial, trial_info = plan(high, goal, obstacles, params)
             attempts.append(dict(attempt="safe_height_geopf", info=trial_info))

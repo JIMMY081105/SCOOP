@@ -59,12 +59,33 @@ GELATO_WAYPOINTS = 40
 GELATO_DIMENSIONS = 5
 
 
+@dataclass(frozen=True)
+class BaselineConfig:
+    """Frozen baseline controls from the sources listed in docs/configuration.md."""
+
+    hand_margin_m: float = 0.05
+    point_goal_tolerance_m: float = 0.01
+    taper_distance_m: float = 0.05
+    reference_speed_m_s: float = 0.04
+    minimum_duration_s: float = 0.2
+    initial_budget_s: float = 45.0
+    start_retries: int = 5
+    start_perturb_m: float = 0.01
+    empty_obstacle_top_m: float = 0.2
+    lift_min_z_m: float = 0.36
+    lift_margin_m: float = 0.16
+    reference_waypoints: int = 161
+
+
+BASELINE_CONFIG = BaselineConfig()
+
+
 @dataclass
 class GeoPFParams:
     """Frozen GeoPFParams from the archived numerical registration."""
 
     dt: float = 0.01
-    v_max: float = 0.04
+    v_max: float = BASELINE_CONFIG.reference_speed_m_s
     mass: float = 1.0
     k_attr: float = 1.0
     k_boundary: float = 0.1
@@ -73,7 +94,7 @@ class GeoPFParams:
     k_plane: float = 0.1
     k_cubic: float = 0.1
     k_cylinder: float = 0.1
-    margin: float = 0.05
+    margin: float = BASELINE_CONFIG.hand_margin_m
     max_steps: int = 200000
     seed: int = 0
     boundary_center: tuple = (0.0, 0.0, 0.0)

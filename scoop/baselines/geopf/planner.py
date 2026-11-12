@@ -6,7 +6,7 @@ from dataclasses import asdict
 import time
 import numpy as np
 from . import forces as f
-from scoop.config import GeoPFParams as Params
+from scoop.config import GeoPFParams as Params, BASELINE_CONFIG
 
 
 def obstacle_force(
@@ -78,7 +78,7 @@ def plan(start: Any, goal: Any, obstacles: Any, params: Any = None) -> Any:
             lower = upper = None
         prepared.append((obs, vertices, endpoints, lower, upper))
     status = "MAX_STEPS"
-    if np.linalg.norm(goal - p) <= 0.01:
+    if np.linalg.norm(goal - p) <= BASELINE_CONFIG.point_goal_tolerance_m:
         return (
             np.array(points),
             dict(
@@ -123,7 +123,7 @@ def plan(start: Any, goal: Any, obstacles: Any, params: Any = None) -> Any:
         p = p + 0.5 * acceleration * params.dt**2 + velocity * params.dt
         points.append(p.copy())
         e = np.linalg.norm(goal - p)
-        if e <= 0.01:
+        if e <= BASELINE_CONFIG.point_goal_tolerance_m:
             status = "REACHED"
             break
         if step % 100 == 0 and time.perf_counter() - start_clock > params.time_limit_s:

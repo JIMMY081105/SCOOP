@@ -1,13 +1,10 @@
 """Reproduce the frozen GeoPF-to-GELATO path and original full-arm tracker."""
 
 from __future__ import annotations
-
 import copy
 from pathlib import Path
-
 import mujoco
 import numpy as np
-
 from scoop._io import read, write
 from scoop.baselines import gelato_original as gelato
 from scoop.baselines.endpoints import repair as pin_endpoints
@@ -16,7 +13,7 @@ from scoop.baselines.geopf.planner import Params
 from scoop.baselines.initial import resample
 from scoop.baselines.shared_geometry import shared_geometry
 from scoop.baselines.speed_repair import repair as repair_speeds
-from scoop.config import HAND_RADIUS_M
+from scoop.config import HAND_RADIUS_M, BASELINE_CONFIG
 from scoop.paths import REPO
 from scoop.scene.geometry import Primitive
 from scoop.scene.payload import carried_pose
@@ -47,13 +44,15 @@ def initial_path(
         goal,
         obstacles,
         r_hand=HAND_RADIUS_M,
-        d_taper=0.05,
-        params=Params(time_limit_s=45.0),
+        d_taper=BASELINE_CONFIG.taper_distance_m,
+        params=Params(time_limit_s=BASELINE_CONFIG.initial_budget_s),
     )
     np.savez_compressed(output / "raw_route.npz", points=points)
     points = resample(points)
     duration = max(
-        0.2, float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum()) / 0.04
+        BASELINE_CONFIG.minimum_duration_s,
+        float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum())
+        / BASELINE_CONFIG.reference_speed_m_s,
     )
     clock = np.linspace(0, duration, len(points))
     np.savez_compressed(
@@ -74,7 +73,7 @@ def initial_path(
             legacy_cache_used=False,
         ),
     )
-    return points, duration, quat, joints
+    return (points, duration, quat, joints)
 
 
 def reshape_path(
@@ -99,7 +98,7 @@ def reshape_path(
     real = [Primitive.from_record(record) for record in records]
     start, _, _ = start_pose(Path(spec["scene"]), Path(spec["state"]))
     goal = np.asarray(spec["goal"])
-    if constraints and np.linalg.norm(goal - start) > 1e-8:
+    if constraints and np.linalg.norm(goal - start) > 1e-08:
         prepared = gelato.prepare_trajectory(points, duration=duration)
         with shared_geometry(real):
             original, raw = gelato.reshape(prepared, records, constraints)
@@ -112,9 +111,9 @@ def reshape_path(
     else:
         speed = gelato.compute_initial_speed(points, duration / (len(points) - 1))
         original = np.c_[points, speed, np.full(len(points), 50.0)]
-        raw, modified = original.copy(), original.copy()
+        raw, modified = (original.copy(), original.copy())
         times = np.linspace(0, duration, len(points))
-        audit, pins = dict(enabled=False), dict(triggered=False)
+        audit, pins = (dict(enabled=False), dict(triggered=False))
     np.savez_compressed(output / "raw_gelato.npz", traj_ori=original, traj=raw)
     np.savez_compressed(
         output / "planned.npz",
@@ -152,7 +151,7 @@ def track_path(spec: dict, output: str | Path) -> dict:
         orientation = np.asarray(spec["fixed_orientation"])
     spheres, _, manifest = generate(model, data, "medium")
     with np.load(output / "planned.npz") as archive:
-        positions, times = archive["robot_pos"].copy(), archive["time_s"].copy()
+        positions, times = (archive["robot_pos"].copy(), archive["time_s"].copy())
     parameters = read(REPO / "scoop/resources/tracking.json")
     parameters.update(
         method="nullspace",

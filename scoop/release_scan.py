@@ -8,6 +8,9 @@ from pathlib import Path
 import re
 import subprocess
 
+MAX_FILE_BYTES = 5_000_000
+MAX_FIXTURE_BYTES = 20_000_000
+
 
 def publishable_files(root: str | Path) -> list[Path]:
     """List tracked and nonignored new files, treating submodules as Git pointers."""
@@ -52,7 +55,7 @@ def scan(root: str | Path, *, files: list[Path] | None = None) -> dict:
         size = path.stat().st_size
         if relative.startswith("tests/fixtures/"):
             fixture_bytes += size
-        if size > 5 * 1024 * 1024:
+        if size > MAX_FILE_BYTES:
             large_files.append({"file": relative, "bytes": size})
         # Numeric NPZ witnesses are not credential-bearing text. ZIP headers and
         # compressed float bytes must not be interpreted as character strings.
@@ -73,7 +76,7 @@ def scan(root: str | Path, *, files: list[Path] | None = None) -> dict:
         passed=not secret_hits
         and not path_hits
         and not large_files
-        and fixture_bytes <= 20 * 1024 * 1024,
+        and fixture_bytes <= MAX_FIXTURE_BYTES,
         files_scanned=len(paths),
         secret_hits=secret_hits,
         secret_count=len(secret_hits),
@@ -81,6 +84,8 @@ def scan(root: str | Path, *, files: list[Path] | None = None) -> dict:
         host_path_count=len(path_hits),
         large_files=large_files,
         fixture_bytes=fixture_bytes,
+        maximum_file_bytes=MAX_FILE_BYTES,
+        maximum_fixture_bytes=MAX_FIXTURE_BYTES,
         scope="Publishable Git blobs, including byte-identical GELATO files; submodule contents are pinned upstream commits",
     )
 
