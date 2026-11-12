@@ -13,3 +13,7 @@ The outcome-informed protocol, code freeze, genuine AC and memory admissions, na
 ## Frozen development issues
 
 The [S6 results notes](results.md#s6-known-issues-and-constraint-limited-requests) explain unrequested speed changes, the retained native tracking failure, and constraint-limited faster requests. No further algorithm iteration or native rerun was made.
+
+## Future direction timing policy
+
+The [S7 clarification](results.md#s7-clarification-of-the-i21-left-speed-side-effect) explains why changed geometry and configured-speed retiming can raise average speed. A later direction-preference design must declare preservation of original average speed or duration, and reserve the GELATO speed ratio for speed preferences. This proposed policy is not implemented on this frozen development branch.

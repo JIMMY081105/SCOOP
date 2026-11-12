@@ -244,3 +244,18 @@ The frozen original alpha-zero-based correct-refusal marker remains 0; the S6 ex
 For I08 and I21 faster, every saved reference segment is bounded by the original 0.35rad/s joint limit. Their unchanged average speed is therefore consistent with a binding joint cap, not an applicable SLOW cap.
 
 The read-only explanatory audit verifies the saved retiming expression, cap clipping, unchanged bindings and actual speed ratios against the independent native-evidence check. Audit SHA256: `33feeca9b1acb195a6e7650a15cf683adf90799dc27a7bf88376cb5929b1b92e`. It performs zero new native executions and does not turn development observations into preregistered evidence.
+
+
+## S7 clarification of the I21-left speed side effect
+
+S7 accepts the saved-path audit and corrects the earlier S6 causal shorthand. The main cause of the observed speed increase is geometry-dependent retiming, not the small GELATO ratio r.
+
+After the leftward geometry change, saved reference path length grows from 0.030539664772m to 0.067249221584m (2.202029 times). Reference duration grows only from 2.316256769118s to 3.174779682509s (1.370651 times). The reference path-length/duration ratio therefore increases by 1.606556876; the independently measured actual native speed ratio is 1.609596518.
+
+SCOOP retimes the changed geometry at the configured base-speed target, subject to the original joint cap, rather than preserving the original execution's average speed or duration. The longer path and geometry-dependent joint timing therefore produce a higher average speed. Recorded r is 1.004905227337, and changing only r to 1 at fixed saved geometry changes reference speed by just 1.001777485371. It contributes only a small part of this effect. Reference-clock calculations are distinguished from actual native measurements and do not constitute another native counterfactual execution.
+
+A future direction-preference design should explicitly preserve the original average speed or duration according to a declared policy; r should apply only to speed preferences. To avoid an unrequested average-speed increase on a longer path, preserving average speed requires a correspondingly longer duration. This is a proposed correction to the S5 design, not an implemented or validated change.
+
+Only explanatory text changed. There was no code change, rerun, threshold or count change. I08-left's native failure, the original comparison table, the separate S6 four SLOW refusals, and all primary/H-D1/H-D2 counts remain unchanged. Results remain DEVELOPMENT / POST-HOC on previously seen cases. New scenes and tasks are required for independent evaluation before release consideration.
+
+Source for these values: the completed S6 explanatory audit, SHA256 `33feeca9b1acb195a6e7650a15cf683adf90799dc27a7bf88376cb5929b1b92e`. The original frozen code commit, raw native evidence and all previously published verification reports are preserved.
