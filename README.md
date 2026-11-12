@@ -28,7 +28,7 @@ $env:OPENBLAS_NUM_THREADS="1"
 $env:MKL_NUM_THREADS="1"
 $env:NUMBA_NUM_THREADS="1"
 $env:SCOOP_ENFORCE_RESOURCE_GATES="1"
-git submodule update --init third_party/opensplat3d third_party/geopf
+git -c core.longpaths=true submodule update --init third_party/opensplat3d third_party/geopf
 python --version
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[test]"
@@ -36,7 +36,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Run `python --version` with Python 3.12.6 selected. The asset command obtains pinned Panda files and copies the pinned exported object meshes, verifying every checksum. Offline scene queries use the supplied graph rules and NumPy.
+Run `python --version` with Python 3.12.6 selected. The command-scoped Git setting accommodates the upstream submodule's long filenames on Windows. The asset command obtains pinned Panda files and copies the pinned exported object meshes, verifying every checksum. Offline scene queries use the supplied graph rules and NumPy.
 
 ## 2. Run the complete example
 
