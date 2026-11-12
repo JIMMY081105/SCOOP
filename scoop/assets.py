@@ -28,21 +28,33 @@ def prepare_assets(output: str | Path | None = None, *, offline: bool = False) -
     directory.mkdir(parents=True, exist_ok=True)
     directory = directory.resolve()
     manifest = read(REPO / "scoop/resources/assets.json")
-
-    def obtain(item: dict) -> str:
-        """Fetch or reuse exactly one checksum-bound asset."""
+    # Resolve the entire manifest before workers can create missing parents.
+    # Concurrent mkdir/resolve on Windows can retain a device-path prefix on
+    # just one side of the containment comparison.
+    prepared: list[tuple[dict, Path]] = []
+    seen: set[Path] = set()
+    for item in manifest["assets"]:
         path = (directory / item["path"]).resolve()
         if not path.is_relative_to(directory) or path == directory:
             raise ValueError(
                 f"Asset path escapes the requested directory: {item['path']}"
             )
+        if path in seen:
+            raise ValueError(f"Duplicate asset destination: {item['path']}")
+        seen.add(path)
+        prepared.append((item, path))
+    for _, path in prepared:
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+    def obtain(prepared_item: tuple[dict, Path]) -> str:
+        """Fetch or reuse exactly one checksum-bound asset."""
+        item, path = prepared_item
         if (
             path.is_file()
             and path.stat().st_size == item["bytes"]
             and _digest(path) == item["sha256"]
         ):
             return item["path"]
-        path.parent.mkdir(parents=True, exist_ok=True)
         temporary = path.with_name(path.name + ".download")
         if "submodule_path" in item:
             source = REPO / item["submodule_path"]
@@ -77,7 +89,7 @@ def prepare_assets(output: str | Path | None = None, *, offline: bool = False) -
         return item["path"]
 
     with ThreadPoolExecutor(max_workers=4) as executor:
-        list(executor.map(obtain, manifest["assets"]))
+        list(executor.map(obtain, prepared))
     return directory
 
 

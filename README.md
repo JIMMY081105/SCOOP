@@ -72,6 +72,8 @@ Implement `scoop.language.client.JSONClient.complete_json()` to use another back
 
 Supply a graph directory containing `scene_graph.json`, `words.json` and `exported_objects.json`. Use robot-base coordinates, metres and scalar-first quaternions. The required fields and primitive-size conventions are in [scene graph format](docs/scene_graph_format.md).
 
+`--exports <exported_objects.json>` explicitly selects registration metadata stored elsewhere. A separate mesh directory does not override the graph's own registration file.
+
 Supply either:
 
 - `--sim-scene <directory>` with a Panda `scene.xml`, `settled_state.npz` and `scene_report.json`; or
@@ -105,7 +107,7 @@ Write an instruction that identifies one carried object and a destination, then 
 
 ## 6. Limits
 
-Evaluation is simulation-only. The carried object is rigidly attached to the hand; grasp and push dynamics are not evaluated. Results cover one reconstructed scene and rearrangements of that scene, with small task sets. State and semantic checks are sampled, not a continuous collision proof. The carrying-height convention and numerical settings are frozen in [config](scoop/config.py); new inputs must use the documented coordinate and table conventions.
+Evaluation is simulation-only. The carried object is rigidly attached to the hand; grasp and push dynamics are not evaluated. Results cover one reconstructed scene and rearrangements of that scene, with small task sets. State and semantic checks are sampled, not a continuous collision proof. The carrying-height convention and numerical settings are frozen in [config](scoop/config.py), with [source provenance](docs/configuration.md); new inputs must use the documented coordinate and table conventions.
 
 ## 7. Sources
 

@@ -1,4 +1,4 @@
-"""Frozen numerical settings from the source registration and scene parameters."""
+"""Frozen settings; source groups and hashes are listed in docs/configuration.md."""
 
 from __future__ import annotations
 from dataclasses import dataclass

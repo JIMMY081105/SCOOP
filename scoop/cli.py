@@ -39,12 +39,7 @@ def run(args: argparse.Namespace) -> dict:
     if output.exists() and any(output.iterdir()):
         raise FileExistsError("Choose an empty run output directory")
     output.mkdir(parents=True, exist_ok=True)
-    exports = (
-        args.mesh_scene.parent / "exported_objects.json"
-        if args.mesh_scene is not None
-        else None
-    )
-    graph = load(args.scene, exported_path=exports)
+    graph = load(args.scene, exported_path=getattr(args, "exports", None))
     packet = extract_instruction(
         args.instruction, graph, parser=args.parser, client=_cached_client(args.cache)
     )
@@ -223,6 +218,11 @@ def main(argv: list[str] | None = None) -> int:
         "--mesh-scene",
         type=Path,
         help="Exported object mesh scene to combine with the Panda",
+    )
+    command.add_argument(
+        "--exports",
+        type=Path,
+        help="Explicit object-registration metadata; defaults to the graph directory",
     )
     command.add_argument("--output", type=Path)
     command.add_argument("--seed", type=int, default=20261110)
