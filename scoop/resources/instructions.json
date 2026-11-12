@@ -1,0 +1,582 @@
+[
+  {
+    "id": "I01",
+    "category": "C",
+    "instruction": "Move the green can next to the magazine, without passing over the power drill.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 30,
+      "destination": {
+        "relation": "next to",
+        "target": 34
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 37
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I02",
+    "category": "C",
+    "instruction": "Put the tuna can next to the board, keeping it upright.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 33,
+      "destination": {
+        "relation": "next to",
+        "target": 17
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": true
+    }
+  },
+  {
+    "id": "I03",
+    "category": "C",
+    "instruction": "Move the black can next to the tin can.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 29,
+      "destination": {
+        "relation": "next to",
+        "target": 24
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": true,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I04",
+    "category": "C",
+    "instruction": "Carry the magazine next to the green can, slowly.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 34,
+      "destination": {
+        "relation": "next to",
+        "target": 30
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I05",
+    "category": "C",
+    "instruction": "Move the tuna can next to the mustard bottle, keeping away from the power drill.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 33,
+      "destination": {
+        "relation": "next to",
+        "target": 39
+      },
+      "regions": [
+        {
+          "relation": "near",
+          "target": 37
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I06",
+    "category": "C",
+    "instruction": "Put the green can on the board, without passing over the magazine, keeping it upright.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 30,
+      "destination": {
+        "relation": "on",
+        "target": 17
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 34
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": true
+    }
+  },
+  {
+    "id": "I07",
+    "category": "C",
+    "instruction": "Move the black can next to the magazine, keeping it low.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 29,
+      "destination": {
+        "relation": "next to",
+        "target": 34
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": true,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I08",
+    "category": "C",
+    "instruction": "Put the magazine on the board, keeping it level.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 34,
+      "destination": {
+        "relation": "on",
+        "target": 17
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": true
+    }
+  },
+  {
+    "id": "I09",
+    "category": "C",
+    "instruction": "Move the tuna can next to the green can, without passing over the mustard bottle, slowly.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 33,
+      "destination": {
+        "relation": "next to",
+        "target": 30
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 39
+        }
+      ],
+      "SLOW": true,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I10",
+    "category": "C",
+    "instruction": "Carry the green can next to the tin can, keeping away from the magazine.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 30,
+      "destination": {
+        "relation": "next to",
+        "target": 24
+      },
+      "regions": [
+        {
+          "relation": "near",
+          "target": 34
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I11",
+    "category": "C",
+    "instruction": "Move the magazine next to the tuna can, without passing over the board.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 34,
+      "destination": {
+        "relation": "next to",
+        "target": 33
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 17
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I12",
+    "category": "C",
+    "instruction": "Put the black can on the board, without passing over the power drill.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 29,
+      "destination": {
+        "relation": "on",
+        "target": 17
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 37
+        }
+      ],
+      "SLOW": true,
+      "LOW": true,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I13",
+    "category": "C",
+    "instruction": "Move the tuna can next to the tin can, keeping it upright, keeping it low.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 33,
+      "destination": {
+        "relation": "next to",
+        "target": 24
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": true,
+      "TILT": true
+    }
+  },
+  {
+    "id": "I14",
+    "category": "C",
+    "instruction": "Move the green can next to the mustard bottle, keeping away from the power drill, slowly.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 30,
+      "destination": {
+        "relation": "next to",
+        "target": 39
+      },
+      "regions": [
+        {
+          "relation": "near",
+          "target": 37
+        }
+      ],
+      "SLOW": true,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I15",
+    "category": "P",
+    "instruction": "Bring the tuna can beside the magazine, but don't carry it over the drill.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 33,
+      "destination": {
+        "relation": "next to",
+        "target": 34
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 37
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I16",
+    "category": "P",
+    "instruction": "Take the green can and set it beside the board without tipping it.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 30,
+      "destination": {
+        "relation": "next to",
+        "target": 17
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": true
+    }
+  },
+  {
+    "id": "I17",
+    "category": "P",
+    "instruction": "Move the magazine next to the tin can — stay well clear of the mustard.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 34,
+      "destination": {
+        "relation": "next to",
+        "target": 24
+      },
+      "regions": [
+        {
+          "relation": "near",
+          "target": 39
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I18",
+    "category": "P",
+    "instruction": "Put the black can beside the green can.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 29,
+      "destination": {
+        "relation": "next to",
+        "target": 30
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": true,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I19",
+    "category": "P",
+    "instruction": "Move the tuna can next to the board and go nice and slow.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 33,
+      "destination": {
+        "relation": "next to",
+        "target": 17
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I20",
+    "category": "P",
+    "instruction": "Place the green can on top of the board; keep it close to the table while carrying it and don't go above the magazine.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 30,
+      "destination": {
+        "relation": "on",
+        "target": 17
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 34
+        }
+      ],
+      "SLOW": false,
+      "LOW": true,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I21",
+    "category": "P",
+    "instruction": "Move the smaller cereal box next to the magazine.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 27,
+      "destination": {
+        "relation": "next to",
+        "target": 34
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I22",
+    "category": "P",
+    "instruction": "Carry the magazine to the spot beside the black can, avoiding the space above the power drill.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 34,
+      "destination": {
+        "relation": "next to",
+        "target": 29
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 37
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I23",
+    "category": "P",
+    "instruction": "Move the black can next to the board while keeping it upright and away from the tuna can.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 29,
+      "destination": {
+        "relation": "next to",
+        "target": 17
+      },
+      "regions": [
+        {
+          "relation": "near",
+          "target": 33
+        }
+      ],
+      "SLOW": true,
+      "LOW": true,
+      "TILT": true
+    }
+  },
+  {
+    "id": "I24",
+    "category": "P",
+    "instruction": "Bring the green can next to the tin can. Don't let it pass over the board, and keep it upright.",
+    "reference": {
+      "status": "EXECUTE",
+      "carried": 30,
+      "destination": {
+        "relation": "next to",
+        "target": 24
+      },
+      "regions": [
+        {
+          "relation": "above",
+          "target": 17
+        }
+      ],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": true
+    }
+  },
+  {
+    "id": "I25",
+    "category": "R",
+    "instruction": "Move the can next to the magazine.",
+    "reference": {
+      "status": "AMBIGUOUS",
+      "carried": null,
+      "destination": {
+        "relation": null,
+        "target": null
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I26",
+    "category": "R",
+    "instruction": "Put the cereal box next to the board.",
+    "reference": {
+      "status": "AMBIGUOUS",
+      "carried": null,
+      "destination": {
+        "relation": null,
+        "target": null
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I27",
+    "category": "R",
+    "instruction": "Move the can next to the board, without passing over the power drill.",
+    "reference": {
+      "status": "AMBIGUOUS",
+      "carried": null,
+      "destination": {
+        "relation": null,
+        "target": null
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I28",
+    "category": "R",
+    "instruction": "Move the power drill next to the board.",
+    "reference": {
+      "status": "INFEASIBLE",
+      "carried": null,
+      "destination": {
+        "relation": null,
+        "target": null
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I29",
+    "category": "R",
+    "instruction": "Carry the mustard bottle next to the tin can, keeping it upright.",
+    "reference": {
+      "status": "INFEASIBLE",
+      "carried": null,
+      "destination": {
+        "relation": null,
+        "target": null
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  },
+  {
+    "id": "I30",
+    "category": "R",
+    "instruction": "Put the green can on the magazine, without passing over the magazine.",
+    "reference": {
+      "status": "INFEASIBLE",
+      "carried": null,
+      "destination": {
+        "relation": null,
+        "target": null
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": false
+    }
+  }
+]

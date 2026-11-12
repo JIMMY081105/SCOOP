@@ -1,0 +1,52 @@
+{
+  "original_sha256": "a6978931133f52b73ec8aabd379e9ccb95d49a4d3f7e494ca639987ec80eb96b",
+  "frames": 13059,
+  "keys": [
+    "time_s",
+    "qpos"
+  ],
+  "chunks": [
+    {
+      "file": "states_000.npz",
+      "start": 0,
+      "frames": 2048,
+      "sha256": "3f1d1f0b423d36d839d99d386d18b78fb949c9ce8d1d0c5c482ac1cadacc2c31"
+    },
+    {
+      "file": "states_001.npz",
+      "start": 2048,
+      "frames": 2048,
+      "sha256": "9a4571c985163f0b90bdc492ba1a72b4f115dd8d4ab9f813f16a9b418ee06676"
+    },
+    {
+      "file": "states_002.npz",
+      "start": 4096,
+      "frames": 2048,
+      "sha256": "8ad7dc2b1d8a6da55821ad74fdd6b8d34df271fe238d1a10fb5a4dd20d56ee31"
+    },
+    {
+      "file": "states_003.npz",
+      "start": 6144,
+      "frames": 2048,
+      "sha256": "477705ad51583323998ea467974ac8d26d882ca04a1c5969d27ffc2b9f67ad6f"
+    },
+    {
+      "file": "states_004.npz",
+      "start": 8192,
+      "frames": 2048,
+      "sha256": "1aaf01c7a0439f10313a91ef96e5975018f66059821fc8c95606c48a056d86bc"
+    },
+    {
+      "file": "states_005.npz",
+      "start": 10240,
+      "frames": 2048,
+      "sha256": "3b2cdb77eface2d33e6775823e90a984dd07dd421a3d66865f1336d944d4c83a"
+    },
+    {
+      "file": "states_006.npz",
+      "start": 12288,
+      "frames": 771,
+      "sha256": "1b32def48804da99637414ebd15514d43c3a71c7d28c09cb7eb60e788838c9af"
+    }
+  ]
+}

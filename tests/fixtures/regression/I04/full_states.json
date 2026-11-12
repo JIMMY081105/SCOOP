@@ -1,0 +1,16 @@
+{
+  "original_sha256": "5a94e452dda1630a32c9f2c367c3ef5010b1a4e3d06c282ad890724f03c2e13a",
+  "frames": 1430,
+  "keys": [
+    "time_s",
+    "qpos"
+  ],
+  "chunks": [
+    {
+      "file": "states_000.npz",
+      "start": 0,
+      "frames": 1430,
+      "sha256": "5a94e452dda1630a32c9f2c367c3ef5010b1a4e3d06c282ad890724f03c2e13a"
+    }
+  ]
+}

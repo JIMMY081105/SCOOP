@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/JIMMY081105/3DGS-scene-graph-and-Gelato",
+  "commit": "c673dda59ddb93a11cda82b40304c790ed747987",
+  "path": "third_party/gelato/zero_shot/src",
+  "files": [
+    {
+      "path": "third_party/gelato/zero_shot/src/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "third_party/gelato/zero_shot/src/artificial_field.py",
+      "sha256": "71197e433dd018dbd883ce9ad20c72fcf7246bef5d9bbd5079f9aa3d03932c43",
+      "bytes": 17865
+    },
+    {
+      "path": "third_party/gelato/zero_shot/src/geo_artificial_field.py",
+      "sha256": "180298bf9fadefd7ae4960e8d490ee135576430e7ca6ad960015daa666573e47",
+      "bytes": 20435
+    },
+    {
+      "path": "third_party/gelato/zero_shot/src/geo_constrait.py",
+      "sha256": "b53feab33f496088600198aa67e7dd87e38a3f3c3577519a11a4f1c49529a4ef",
+      "bytes": 18229
+    },
+    {
+      "path": "third_party/gelato/zero_shot/src/json_obb.py",
+      "sha256": "b85ac4ba74b88144ed1ae380b65e3f87bf2a8aa1e0a4b4766fcf0a2062a76fc7",
+      "bytes": 28459
+    },
+    {
+      "path": "third_party/gelato/zero_shot/src/llm_function.py",
+      "sha256": "8c7b184c3d0eecb8da9a9645f8f0bfad23d916a0dc3adf56e25a11eb18473fe1",
+      "bytes": 13214
+    },
+    {
+      "path": "third_party/gelato/zero_shot/src/real_world_tool.py",
+      "sha256": "c053b79c9f76173f0cab7b912c92016b12c81daaed0ddd8f22454e521958c890",
+      "bytes": 15928
+    }
+  ],
+  "policy": "Byte-identical imported runtime closure. No upstream language client is instantiated."
+}

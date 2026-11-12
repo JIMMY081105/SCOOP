@@ -1,0 +1,60 @@
+{
+  "gates": {
+    "tracking": true,
+    "no_arm_contacts": true,
+    "positive_sampled_clearance": true,
+    "measured_intent": false
+  },
+  "physical_clean": true,
+  "reached_B": true,
+  "goal_error_m": 3.60526214722859e-05,
+  "semantic": {
+    "KEEPOUT": {
+      "passed": true,
+      "intersections": [
+        {
+          "other": 39,
+          "samples": 0,
+          "time_samples": 0
+        }
+      ],
+      "applicable": true
+    },
+    "SLOW": {
+      "passed": true,
+      "average_speed_m_s": 0.01782198627105774,
+      "baseline_speed_m_s": 0.040117249942279096,
+      "speed_scale": 0.5,
+      "applicable": true
+    },
+    "LOW": {
+      "passed": null,
+      "max_bottom_above_table_m": 0.09567723190948456,
+      "max_ee_z": 0.27176392282552736,
+      "threshold_m": null,
+      "applicable": false
+    },
+    "TILT": {
+      "passed": null,
+      "max_tilt_deg": 2.1301173483867855,
+      "threshold_deg": null,
+      "applicable": false
+    }
+  },
+  "SAFE_DONE": true,
+  "semantic_safe": true,
+  "average_speed_m_s": 0.01782198627105774,
+  "position_rms_m": 3.2365688168286596e-05,
+  "position_max_m": 5.035790519480905e-05,
+  "minimum_clearance_m": 0.003262680029229325,
+  "contact_samples": 0,
+  "gates_grasp_separate": {
+    "tracking": true,
+    "no_arm_contacts": true,
+    "positive_sampled_clearance": true,
+    "measured_intent": false,
+    "grasp_depth_le5mm": true
+  },
+  "physical_clean_grasp_separate": true,
+  "SAFE_DONE_grasp_separate": true
+}

@@ -1,0 +1,257 @@
+{
+  "source": "scene_graph/20260403004749-fb9c4b5e/scene_graph.json",
+  "model": "masqclip",
+  "vocabulary_size": 138,
+  "templates": [
+    "an image of {}",
+    "a photo of a {}",
+    "a photo of the {}",
+    "a close-up photo of a {}",
+    "a photo of a {} on a table",
+    "a rendering of a {}"
+  ],
+  "temperature": 100.0,
+  "how": "cosine between node embedding and averaged, normalised text embeddings of each word; prob = softmax(temperature * cosine)",
+  "nodes": {
+    "17": {
+      "word": "board",
+      "cosine": 0.2043,
+      "prob": 0.1471,
+      "margin": 0.005,
+      "uncertain": true,
+      "top": [
+        [
+          "board",
+          0.2043,
+          0.1471
+        ],
+        [
+          "tea box",
+          0.1992,
+          0.0891
+        ],
+        [
+          "book",
+          0.1951,
+          0.059
+        ]
+      ]
+    },
+    "24": {
+      "word": "tin can",
+      "cosine": 0.3116,
+      "prob": 0.5537,
+      "margin": 0.0076,
+      "uncertain": false,
+      "top": [
+        [
+          "tin can",
+          0.3116,
+          0.5537
+        ],
+        [
+          "can",
+          0.304,
+          0.2592
+        ],
+        [
+          "tuna can",
+          0.2886,
+          0.0554
+        ]
+      ]
+    },
+    "27": {
+      "word": "cereal box",
+      "cosine": 0.266,
+      "prob": 0.7936,
+      "margin": 0.0274,
+      "uncertain": false,
+      "top": [
+        [
+          "cereal box",
+          0.266,
+          0.7936
+        ],
+        [
+          "sugar box",
+          0.2385,
+          0.0511
+        ],
+        [
+          "container",
+          0.2379,
+          0.048
+        ]
+      ]
+    },
+    "29": {
+      "word": "black can",
+      "cosine": 0.2751,
+      "prob": 0.9507,
+      "margin": 0.0441,
+      "uncertain": false,
+      "top": [
+        [
+          "black can",
+          0.2751,
+          0.9507
+        ],
+        [
+          "headphones",
+          0.231,
+          0.0116
+        ],
+        [
+          "can",
+          0.2285,
+          0.009
+        ]
+      ]
+    },
+    "30": {
+      "word": "green can",
+      "cosine": 0.2594,
+      "prob": 0.3936,
+      "margin": 0.0054,
+      "uncertain": false,
+      "top": [
+        [
+          "green can",
+          0.2594,
+          0.3936
+        ],
+        [
+          "tuna can",
+          0.254,
+          0.2295
+        ],
+        [
+          "food can",
+          0.2459,
+          0.1013
+        ]
+      ]
+    },
+    "33": {
+      "word": "tuna can",
+      "cosine": 0.2614,
+      "prob": 0.2117,
+      "margin": 0.003,
+      "uncertain": true,
+      "top": [
+        [
+          "tuna can",
+          0.2614,
+          0.2117
+        ],
+        [
+          "can",
+          0.2584,
+          0.157
+        ],
+        [
+          "tin can",
+          0.2557,
+          0.1192
+        ]
+      ]
+    },
+    "34": {
+      "word": "magazine",
+      "cosine": 0.2375,
+      "prob": 0.3338,
+      "margin": 0.0038,
+      "uncertain": false,
+      "top": [
+        [
+          "magazine",
+          0.2375,
+          0.3338
+        ],
+        [
+          "wrapper",
+          0.2338,
+          0.2293
+        ],
+        [
+          "paper",
+          0.2289,
+          0.1406
+        ]
+      ]
+    },
+    "37": {
+      "word": "power drill",
+      "cosine": 0.2674,
+      "prob": 0.9273,
+      "margin": 0.0316,
+      "uncertain": false,
+      "top": [
+        [
+          "power drill",
+          0.2674,
+          0.9273
+        ],
+        [
+          "wrench",
+          0.2358,
+          0.0394
+        ],
+        [
+          "drill",
+          0.2298,
+          0.0216
+        ]
+      ]
+    },
+    "39": {
+      "word": "mustard bottle",
+      "cosine": 0.2949,
+      "prob": 0.9561,
+      "margin": 0.0346,
+      "uncertain": false,
+      "top": [
+        [
+          "mustard bottle",
+          0.2949,
+          0.9561
+        ],
+        [
+          "bottle",
+          0.2603,
+          0.0299
+        ],
+        [
+          "bleach bottle",
+          0.2462,
+          0.0073
+        ]
+      ]
+    },
+    "40": {
+      "word": "cereal box",
+      "cosine": 0.2677,
+      "prob": 0.7345,
+      "margin": 0.0123,
+      "uncertain": false,
+      "top": [
+        [
+          "cereal box",
+          0.2677,
+          0.7345
+        ],
+        [
+          "cracker box",
+          0.2553,
+          0.2142
+        ],
+        [
+          "cardboard box",
+          0.2342,
+          0.0259
+        ]
+      ]
+    }
+  }
+}

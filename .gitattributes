@@ -1,0 +1,2 @@
+# Preserve exact imported source bytes and frozen numerical witnesses.
+* -text

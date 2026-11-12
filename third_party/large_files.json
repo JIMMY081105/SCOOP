@@ -1,0 +1,15 @@
+{
+  "scope": "Unmodified pinned submodule files; no large blob is added to SCOOP history",
+  "files": [
+    {
+      "path": "third_party/opensplat3d/scene_graph/20260403004749-fb9c4b5e/scene_graph_viewer.html",
+      "bytes": 6375460,
+      "submodule_commit": "301c71cfa69ab5cb1727e28c7139cd1356bd101c"
+    },
+    {
+      "path": "third_party/opensplat3d/scene_graph/all_dense/scene_graph_viewer.html",
+      "bytes": 5871593,
+      "submodule_commit": "301c71cfa69ab5cb1727e28c7139cd1356bd101c"
+    }
+  ]
+}

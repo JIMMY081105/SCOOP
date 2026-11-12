@@ -1,0 +1,250 @@
+"""Run a complete local instruction, planning, execution and scoring pipeline."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+
+from scoop._io import read, sha, write
+from scoop.language.client import CachedClient, CodexClient, request_key
+from scoop.paths import GRAPH
+
+
+def _cached_client(path: Path | None):
+    if path is None:
+        return CodexClient()
+    record = read(path)
+    packet = record["prompt_packet"]
+    return CachedClient(
+        {request_key(packet["prompt"], packet["schema"]): record["cached_answer"]}
+    )
+
+
+def run(args: argparse.Namespace) -> dict:
+    """Execute one method using a shared initialized task and unchanged hard gates."""
+    from scoop.eval.execution import measure
+    from scoop.eval.payload import replay as payload_replay
+    from scoop.language.service import extract_instruction
+    from scoop.scene.graph import load
+    from scoop.sim.joint import execute
+    from scoop.tasks.spec import load_spec
+
+    output = Path(
+        args.output
+        or Path("runs") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
+    ).resolve()
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError("Choose an empty run output directory")
+    output.mkdir(parents=True, exist_ok=True)
+    exports = (
+        args.mesh_scene.parent / "exported_objects.json"
+        if args.mesh_scene is not None
+        else None
+    )
+    graph = load(args.scene, exported_path=exports)
+    packet = extract_instruction(
+        args.instruction, graph, parser=args.parser, client=_cached_client(args.cache)
+    )
+    write(output / "extraction.json", packet)
+    canonical = packet["compiled"]
+    if canonical["status"] != "EXECUTE":
+        result = dict(
+            status=canonical["status"],
+            SAFE_DONE=False,
+            native_executed=False,
+            reason=packet["answer"].get("reason"),
+            output=str(output),
+        )
+        write(output / "result.json", result)
+        return result
+    if args.task is not None:
+        spec = load_spec(args.task)
+        if spec["object_id"] != canonical["carried"]:
+            raise ValueError(
+                "The initialized task carries a different extracted object"
+            )
+        if "canonical" in spec and spec["canonical"] != canonical:
+            raise ValueError(
+                "The initialized task does not match the extracted hard constraints"
+            )
+    else:
+        from scoop.sim.build import build_scene
+        from scoop.tasks.build import build_task
+
+        scene = (
+            Path(args.sim_scene)
+            if args.sim_scene is not None
+            else build_scene(output / "scene", exported_assets=args.mesh_scene)
+        )
+        identity = hashlib.sha256(
+            (
+                sha(scene / "scene.xml")
+                + sha(scene / "settled_state.npz")
+                + json.dumps(canonical, sort_keys=True)
+            ).encode()
+        ).hexdigest()[:16]
+        construction, spec = build_task(identity, canonical, graph, scene)
+        write(output / "construction.json", construction)
+        if spec is None or construction["status"] != "FEASIBLE":
+            result = dict(
+                status="TASK_INFEASIBLE",
+                SAFE_DONE=False,
+                native_executed=False,
+                construction=construction,
+                output=str(output),
+            )
+            write(output / "result.json", result)
+            return result
+    spec.update(method=args.method, executor="joint")
+    if spec.get("baseline_speed") is None:
+        from scoop.baselines.pipeline import reshape_path, track_path
+
+        baseline = output / "matched_baseline"
+        baseline.mkdir()
+        matched = dict(spec, method="geopf")
+        write(baseline / "spec.json", matched)
+        reshape_path(matched, baseline, [])
+        track_path(matched, baseline)
+        execute(
+            Path(matched["scene"]),
+            baseline / "whole_reference.npz",
+            Path(matched["state"]),
+            baseline / "native",
+            q_reference=baseline / "whole_reference.npz",
+            object_id=matched["object_id"],
+            mode=matched["mode"],
+        )
+        spec["baseline_speed"] = measure(matched, baseline)["average_speed_m_s"]
+    write(output / "spec.json", spec)
+    if args.method == "scoop":
+        from scoop.planner.joint import plan
+
+        plan(output, args.seed)
+        planning = read(output / "joint_plan.json")
+        if planning["status"] != "PLANNED":
+            result = dict(
+                status=planning["status"],
+                SAFE_DONE=False,
+                native_executed=False,
+                planning=planning,
+                output=str(output),
+            )
+            write(output / "result.json", result)
+            return result
+    elif args.method in ("geopf", "gelato-rule", "gelato-native"):
+        from scoop.baselines import gelato_original as gelato
+        from scoop.baselines.pipeline import reshape_path, track_path
+
+        constraints = [] if args.method == "geopf" else spec["constraints"]
+        if args.method == "gelato-native":
+            names = [record["obj_name"] for record in spec["world"]]
+            if args.gelato_cache is not None:
+                cached = read(args.gelato_cache)
+                client = CachedClient(
+                    {
+                        request_key(
+                            gelato.parser_prompt(args.instruction, names),
+                            gelato.constraint_schema(names),
+                        ): cached
+                    }
+                )
+            else:
+                client = CodexClient()
+            constraints = gelato.parse_instruction(
+                args.instruction, names, client=client
+            )["constraints"]
+        reshape_path(spec, output, constraints)
+        track_path(spec, output)
+    else:
+        raise NotImplementedError(
+            "Hybrid is experimental and is introduced after the validated base release"
+        )
+    execute(
+        Path(spec["scene"]),
+        output / "whole_reference.npz",
+        Path(spec["state"]),
+        output / "native",
+        q_reference=output / "whole_reference.npz",
+        object_id=spec["object_id"],
+        mode=spec["mode"],
+    )
+    result = measure(spec, output)
+    write(output / "execution_result.json", result)
+    payload = payload_replay(output, output / "payload.json")
+    result.update(
+        payload_clean=payload["payload_clean"],
+        SAFE_DONE_plus_payload=result["SAFE_DONE"] and payload["payload_clean"],
+        native_executed=True,
+        output=str(output),
+        instruction=args.instruction,
+    )
+    write(output / "result.json", result)
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Expose the common five-method command and portable scene inputs."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    command = commands.add_parser(
+        "run", help="Extract, plan, execute and score one instruction"
+    )
+    command.add_argument(
+        "--scene",
+        type=Path,
+        default=GRAPH,
+        help="Local directory containing scene_graph.json and words.json",
+    )
+    command.add_argument("--instruction", required=True)
+    command.add_argument(
+        "--method",
+        choices=["scoop", "gelato-rule", "gelato-native", "geopf", "hybrid"],
+        default="scoop",
+    )
+    command.add_argument("--parser", choices=["llm", "rule"], default="llm")
+    command.add_argument(
+        "--cache", type=Path, help="An exact hard-extraction request and cached answer"
+    )
+    command.add_argument(
+        "--gelato-cache", type=Path, help="Cached native GELATO constraints"
+    )
+    command.add_argument(
+        "--task",
+        type=Path,
+        help="An initialized portable TaskSpec; skips reconstruction of its start state",
+    )
+    command.add_argument(
+        "--sim-scene", type=Path, help="An existing Panda scene with settled_state.npz"
+    )
+    command.add_argument(
+        "--mesh-scene",
+        type=Path,
+        help="Exported object mesh scene to combine with the Panda",
+    )
+    command.add_argument("--output", type=Path)
+    command.add_argument("--seed", type=int, default=20261110)
+    args = parser.parse_args(argv)
+    result = run(args)
+    print(
+        json.dumps(
+            {
+                key: result.get(key)
+                for key in [
+                    "status",
+                    "method",
+                    "SAFE_DONE",
+                    "SAFE_DONE_plus_payload",
+                    "output",
+                ]
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

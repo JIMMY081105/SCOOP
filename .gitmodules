@@ -1,0 +1,8 @@
+[submodule "third_party/opensplat3d"]
+	path = third_party/opensplat3d
+	url = https://github.com/koyo-8144/opensplat3d.git
+	branch = dev
+[submodule "third_party/geopf"]
+	path = third_party/geopf
+	url = https://github.com/YuheGong/GeoPF-Infusing-Geometry-into-Potential-Fields-for-Reactive-Planning-in-Non-trivial-Environments.git
+	branch = master

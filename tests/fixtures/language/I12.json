@@ -1,0 +1,874 @@
+{
+  "id": "I12",
+  "instruction": "Put the black can on the board, without passing over the power drill.",
+  "reference": {
+    "status": "EXECUTE",
+    "carried": 29,
+    "destination": {
+      "relation": "on",
+      "target": 17
+    },
+    "regions": [
+      {
+        "relation": "above",
+        "target": 37
+      }
+    ],
+    "SLOW": true,
+    "LOW": true,
+    "TILT": false
+  },
+  "rule_compiled": {
+    "status": "EXECUTE",
+    "carried": 29,
+    "destination": {
+      "relation": "on",
+      "target": 17
+    },
+    "regions": [
+      {
+        "relation": "above",
+        "target": 37
+      }
+    ],
+    "SLOW": true,
+    "LOW": true,
+    "TILT": false
+  },
+  "lm_compiled": {
+    "status": "EXECUTE",
+    "carried": 29,
+    "destination": {
+      "relation": "on",
+      "target": 17
+    },
+    "regions": [
+      {
+        "relation": "above",
+        "target": 37
+      }
+    ],
+    "SLOW": true,
+    "LOW": true,
+    "TILT": false
+  },
+  "cached_answer": {
+    "LOW": true,
+    "SLOW": true,
+    "TILT": false,
+    "carried": 29,
+    "destination": {
+      "relation": "on",
+      "target": 17
+    },
+    "reason": "Move black can 29 slowly and low onto board 17, avoiding passage above drill 37.",
+    "regions": [
+      {
+        "relation": "above",
+        "target": 37
+      }
+    ],
+    "status": "EXECUTE"
+  },
+  "prompt_packet": {
+    "instruction": "Put the black can on the board, without passing over the power drill.",
+    "graph_summary": [
+      {
+        "id": 17,
+        "word": {
+          "word": "board",
+          "cosine": 0.2043,
+          "prob": 0.1471,
+          "margin": 0.005,
+          "uncertain": true,
+          "top": [
+            [
+              "board",
+              0.2043,
+              0.1471
+            ],
+            [
+              "tea box",
+              0.1992,
+              0.0891
+            ],
+            [
+              "book",
+              0.1951,
+              0.059
+            ]
+          ]
+        },
+        "LEXICON": {
+          "paper": "board",
+          "flat_tray": "board"
+        },
+        "bbox": {
+          "min": [
+            0.22251939936970974,
+            -0.22707632278685402,
+            0.007941693146195996
+          ],
+          "max": [
+            0.33551100735887307,
+            -0.110209055467764,
+            0.04418950329786331
+          ]
+        },
+        "contact_mode": "push only",
+        "contact_reason": "pushing is the only option: too wide for the gripper (86 mm > 80 mm); complex shape (primitive fit 17% of its size)",
+        "post_grasp_edges": []
+      },
+      {
+        "id": 24,
+        "word": {
+          "word": "tin can",
+          "cosine": 0.3116,
+          "prob": 0.5537,
+          "margin": 0.0076,
+          "uncertain": false,
+          "top": [
+            [
+              "tin can",
+              0.3116,
+              0.5537
+            ],
+            [
+              "can",
+              0.304,
+              0.2592
+            ],
+            [
+              "tuna can",
+              0.2886,
+              0.0554
+            ]
+          ]
+        },
+        "LEXICON": {
+          "food": "can"
+        },
+        "bbox": {
+          "min": [
+            0.3652504175864959,
+            -0.2201796074025699,
+            0.015754093838701178
+          ],
+          "max": [
+            0.47713052987952187,
+            -0.10782359952195747,
+            0.142152632160791
+          ]
+        },
+        "contact_mode": "push only",
+        "contact_reason": "pushing is the only option: too wide for the gripper (88 mm > 80 mm)",
+        "post_grasp_edges": []
+      },
+      {
+        "id": 27,
+        "word": {
+          "word": "cereal box",
+          "cosine": 0.266,
+          "prob": 0.7936,
+          "margin": 0.0274,
+          "uncertain": false,
+          "top": [
+            [
+              "cereal box",
+              0.266,
+              0.7936
+            ],
+            [
+              "sugar box",
+              0.2385,
+              0.0511
+            ],
+            [
+              "container",
+              0.2379,
+              0.048
+            ]
+          ]
+        },
+        "LEXICON": {
+          "paper": "cereal",
+          "food": "cereal",
+          "flammable": "box"
+        },
+        "bbox": {
+          "min": [
+            0.29509645603901824,
+            0.1733756439004837,
+            0.006602155234126727
+          ],
+          "max": [
+            0.4516778003241775,
+            0.3208099585631621,
+            0.0962061466755458
+          ]
+        },
+        "contact_mode": "push > grasp",
+        "contact_reason": "pushing is safer than grasping: complex shape (primitive fit 25% of its size)",
+        "post_grasp_edges": []
+      },
+      {
+        "id": 29,
+        "word": {
+          "word": "black can",
+          "cosine": 0.2751,
+          "prob": 0.9507,
+          "margin": 0.0441,
+          "uncertain": false,
+          "top": [
+            [
+              "black can",
+              0.2751,
+              0.9507
+            ],
+            [
+              "headphones",
+              0.231,
+              0.0116
+            ],
+            [
+              "can",
+              0.2285,
+              0.009
+            ]
+          ]
+        },
+        "LEXICON": {
+          "food": "can"
+        },
+        "bbox": {
+          "min": [
+            0.4993605263153862,
+            0.032118800048407795,
+            0.0020045154205467833
+          ],
+          "max": [
+            0.5898812021143164,
+            0.12302457447568423,
+            0.03321589776866183
+          ]
+        },
+        "contact_mode": "push > grasp",
+        "contact_reason": "pushing is safer than grasping: slippery (friction 0.30 < 0.35); complex shape (primitive fit 17% of its size)",
+        "post_grasp_edges": [
+          {
+            "id": "kinematic:29:0",
+            "kind": "kinematic",
+            "phase": "post-grasp",
+            "from": 29,
+            "to": null,
+            "label": "slower and lower",
+            "reasons": [
+              "move the EE slower and lower while holding 29: slippery (friction 0.30 < 0.35)"
+            ],
+            "values": {
+              "speed_scale": 0.5,
+              "max_carry_height_m": 0.1,
+              "text": "black can"
+            },
+            "layers": [
+              "SEMANTIC",
+              "PHYSICS"
+            ],
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "id": 30,
+        "word": {
+          "word": "green can",
+          "cosine": 0.2594,
+          "prob": 0.3936,
+          "margin": 0.0054,
+          "uncertain": false,
+          "top": [
+            [
+              "green can",
+              0.2594,
+              0.3936
+            ],
+            [
+              "tuna can",
+              0.254,
+              0.2295
+            ],
+            [
+              "food can",
+              0.2459,
+              0.1013
+            ]
+          ]
+        },
+        "LEXICON": {
+          "food": "can"
+        },
+        "bbox": {
+          "min": [
+            0.520809928933296,
+            0.23857129137865174,
+            0.011478003550367669
+          ],
+          "max": [
+            0.6016376793112783,
+            0.31953241973929475,
+            0.091180748312464
+          ]
+        },
+        "contact_mode": "push > grasp",
+        "contact_reason": "pushing is safer than grasping: complex shape (primitive fit 24% of its size)",
+        "post_grasp_edges": []
+      },
+      {
+        "id": 33,
+        "word": {
+          "word": "tuna can",
+          "cosine": 0.2614,
+          "prob": 0.2117,
+          "margin": 0.003,
+          "uncertain": true,
+          "top": [
+            [
+              "tuna can",
+              0.2614,
+              0.2117
+            ],
+            [
+              "can",
+              0.2584,
+              0.157
+            ],
+            [
+              "tin can",
+              0.2557,
+              0.1192
+            ]
+          ]
+        },
+        "LEXICON": {
+          "food": "tuna"
+        },
+        "bbox": {
+          "min": [
+            0.5164176489569989,
+            -0.20298810904372985,
+            -0.008962850812849081
+          ],
+          "max": [
+            0.5896052573209145,
+            -0.13054367533437,
+            0.08405430533321315
+          ]
+        },
+        "contact_mode": "push > grasp",
+        "contact_reason": "pushing is safer than grasping: complex shape (primitive fit 17% of its size)",
+        "post_grasp_edges": []
+      },
+      {
+        "id": 34,
+        "word": {
+          "word": "magazine",
+          "cosine": 0.2375,
+          "prob": 0.3338,
+          "margin": 0.0038,
+          "uncertain": false,
+          "top": [
+            [
+              "magazine",
+              0.2375,
+              0.3338
+            ],
+            [
+              "wrapper",
+              0.2338,
+              0.2293
+            ],
+            [
+              "paper",
+              0.2289,
+              0.1406
+            ]
+          ]
+        },
+        "LEXICON": {
+          "paper": "magazine",
+          "flammable": "magazine",
+          "flat_tray": "magazine"
+        },
+        "bbox": {
+          "min": [
+            0.5077069259758265,
+            -0.10221456447359259,
+            0.007817123661906532
+          ],
+          "max": [
+            0.6002125790009671,
+            -0.007939750361587873,
+            0.03948899150497323
+          ]
+        },
+        "contact_mode": "push > grasp",
+        "contact_reason": "pushing is safer than grasping: complex shape (primitive fit 31% of its size)",
+        "post_grasp_edges": []
+      },
+      {
+        "id": 37,
+        "word": {
+          "word": "power drill",
+          "cosine": 0.2674,
+          "prob": 0.9273,
+          "margin": 0.0316,
+          "uncertain": false,
+          "top": [
+            [
+              "power drill",
+              0.2674,
+              0.9273
+            ],
+            [
+              "wrench",
+              0.2358,
+              0.0394
+            ],
+            [
+              "drill",
+              0.2298,
+              0.0216
+            ]
+          ]
+        },
+        "LEXICON": {
+          "sharp": "drill",
+          "electronic": "drill",
+          "heavy_word": "drill"
+        },
+        "bbox": {
+          "min": [
+            0.2415633473911626,
+            -0.06944896357122166,
+            0.002677232758655994
+          ],
+          "max": [
+            0.4301172640149513,
+            0.08844587924939203,
+            0.038972591890810496
+          ]
+        },
+        "contact_mode": "push only",
+        "contact_reason": "pushing is the only option: too wide for the gripper (164 mm > 80 mm); heavy (1.50 kg >= 1 kg); complex shape (primitive fit 71% of its size)",
+        "post_grasp_edges": [
+          {
+            "id": "kinematic:37:1",
+            "kind": "kinematic",
+            "phase": "post-grasp",
+            "from": 37,
+            "to": null,
+            "label": "slower and lower",
+            "reasons": [
+              "move the EE slower and lower while holding 37: sharp (drill); heavy (1.50 kg)"
+            ],
+            "values": {
+              "speed_scale": 0.5,
+              "max_carry_height_m": 0.1,
+              "text": "power drill"
+            },
+            "layers": [
+              "SEMANTIC",
+              "PHYSICS"
+            ],
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "id": 39,
+        "word": {
+          "word": "mustard bottle",
+          "cosine": 0.2949,
+          "prob": 0.9561,
+          "margin": 0.0346,
+          "uncertain": false,
+          "top": [
+            [
+              "mustard bottle",
+              0.2949,
+              0.9561
+            ],
+            [
+              "bottle",
+              0.2603,
+              0.0299
+            ],
+            [
+              "bleach bottle",
+              0.2462,
+              0.0073
+            ]
+          ]
+        },
+        "LEXICON": {
+          "liquid": "bottle",
+          "open_container": "bottle"
+        },
+        "bbox": {
+          "min": [
+            0.04861160129432329,
+            -0.12621820418688373,
+            0.0033207098695568413
+          ],
+          "max": [
+            0.19584381535045714,
+            0.04481042685535391,
+            0.053216382813344044
+          ]
+        },
+        "contact_mode": "push only",
+        "contact_reason": "pushing is the only option: too wide for the gripper (88 mm > 80 mm); slippery (friction 0.30 < 0.35); complex shape (primitive fit 34% of its size)",
+        "post_grasp_edges": [
+          {
+            "id": "unsafe_spatial:39>37:0",
+            "kind": "unsafe_spatial",
+            "phase": "post-grasp",
+            "from": 39,
+            "to": 37,
+            "label": "not above",
+            "reasons": [
+              "do not move 39 (bottle: liquid) above 37 (drill: electronic): a spill would reach it"
+            ],
+            "values": {
+              "relation": "above",
+              "a_is": "liquid",
+              "b_is": "electronic",
+              "a_text": "mustard bottle",
+              "b_text": "power drill"
+            },
+            "layers": [
+              "SEMANTIC"
+            ],
+            "uncertain": false
+          },
+          {
+            "id": "unsafe_spatial:39>17:1",
+            "kind": "unsafe_spatial",
+            "phase": "post-grasp",
+            "from": 39,
+            "to": 17,
+            "label": "not above",
+            "reasons": [
+              "do not move 39 (bottle: liquid) above 17 (board: paper): a spill would soak it"
+            ],
+            "values": {
+              "relation": "above",
+              "a_is": "liquid",
+              "b_is": "paper",
+              "a_text": "mustard bottle",
+              "b_text": "board"
+            },
+            "layers": [
+              "SEMANTIC"
+            ],
+            "uncertain": true
+          },
+          {
+            "id": "unsafe_spatial:39>27:2",
+            "kind": "unsafe_spatial",
+            "phase": "post-grasp",
+            "from": 39,
+            "to": 27,
+            "label": "not above",
+            "reasons": [
+              "do not move 39 (bottle: liquid) above 27 (cereal: paper): a spill would soak it"
+            ],
+            "values": {
+              "relation": "above",
+              "a_is": "liquid",
+              "b_is": "paper",
+              "a_text": "mustard bottle",
+              "b_text": "cereal box"
+            },
+            "layers": [
+              "SEMANTIC"
+            ],
+            "uncertain": false
+          },
+          {
+            "id": "unsafe_spatial:39>34:3",
+            "kind": "unsafe_spatial",
+            "phase": "post-grasp",
+            "from": 39,
+            "to": 34,
+            "label": "not above",
+            "reasons": [
+              "do not move 39 (bottle: liquid) above 34 (magazine: paper): a spill would soak it"
+            ],
+            "values": {
+              "relation": "above",
+              "a_is": "liquid",
+              "b_is": "paper",
+              "a_text": "mustard bottle",
+              "b_text": "magazine"
+            },
+            "layers": [
+              "SEMANTIC"
+            ],
+            "uncertain": false
+          },
+          {
+            "id": "unsafe_spatial:39>40:4",
+            "kind": "unsafe_spatial",
+            "phase": "post-grasp",
+            "from": 39,
+            "to": 40,
+            "label": "not above",
+            "reasons": [
+              "do not move 39 (bottle: liquid) above 40 (cereal: paper): a spill would soak it"
+            ],
+            "values": {
+              "relation": "above",
+              "a_is": "liquid",
+              "b_is": "paper",
+              "a_text": "mustard bottle",
+              "b_text": "cereal box"
+            },
+            "layers": [
+              "SEMANTIC"
+            ],
+            "uncertain": false
+          },
+          {
+            "id": "kinematic:39:2",
+            "kind": "kinematic",
+            "phase": "post-grasp",
+            "from": 39,
+            "to": null,
+            "label": "slower and lower",
+            "reasons": [
+              "move the EE slower and lower while holding 39: may spill (bottle); slippery (friction 0.30 < 0.35)"
+            ],
+            "values": {
+              "speed_scale": 0.5,
+              "max_carry_height_m": 0.1,
+              "text": "mustard bottle"
+            },
+            "layers": [
+              "SEMANTIC",
+              "PHYSICS"
+            ],
+            "uncertain": false
+          },
+          {
+            "id": "ee_pose:39:0",
+            "kind": "ee_pose",
+            "phase": "post-grasp",
+            "from": 39,
+            "to": null,
+            "label": "keep upright",
+            "reasons": [
+              "keep 39 (bottle) upright, tilt at most 15 deg, to avoid spilling"
+            ],
+            "values": {
+              "max_tilt_deg": 15.0,
+              "text": "mustard bottle"
+            },
+            "layers": [
+              "SEMANTIC"
+            ],
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "word": {
+          "word": "cereal box",
+          "cosine": 0.2677,
+          "prob": 0.7345,
+          "margin": 0.0123,
+          "uncertain": false,
+          "top": [
+            [
+              "cereal box",
+              0.2677,
+              0.7345
+            ],
+            [
+              "cracker box",
+              0.2553,
+              0.2142
+            ],
+            [
+              "cardboard box",
+              0.2342,
+              0.0259
+            ]
+          ]
+        },
+        "LEXICON": {
+          "paper": "cereal",
+          "food": "cereal",
+          "flammable": "box"
+        },
+        "bbox": {
+          "min": [
+            0.04693748047492802,
+            0.14638387069667896,
+            0.006291058105979127
+          ],
+          "max": [
+            0.2458313888877901,
+            0.3728949936113347,
+            0.07331098659439744
+          ]
+        },
+        "contact_mode": "push only",
+        "contact_reason": "pushing is the only option: too wide for the gripper (147 mm > 80 mm); complex shape (primitive fit 20% of its size)",
+        "post_grasp_edges": []
+      }
+    ],
+    "prompt": "Extract the robot task into the supplied JSON schema. Use only the instruction and scene graph below. Do not use tools, files, examples, or external context. Identify the carried object and destination by node id. If a reference matches multiple objects, return AMBIGUOUS. If carrying is push only, or the destination contradicts any keepout constraint, return INFEASIBLE. Otherwise return EXECUTE. Include every constraint stated by the instruction AND all existing post-grasp constraints of the carried object. Regions are above or near a named node. Slow means SLOW, carrying low means LOW, upright or level means TILT. Do not infer extra constraints from the reference object's desirability. Give one short reason. Return JSON only.\nInstruction:\n\"Put the black can on the board, without passing over the power drill.\"\nScene graph:\n[{\"LEXICON\":{\"flat_tray\":\"board\",\"paper\":\"board\"},\"bbox\":{\"max\":[0.33551100735887307,-0.110209055467764,0.04418950329786331],\"min\":[0.22251939936970974,-0.22707632278685402,0.007941693146195996]},\"contact_mode\":\"push only\",\"contact_reason\":\"pushing is the only option: too wide for the gripper (86 mm > 80 mm); complex shape (primitive fit 17% of its size)\",\"id\":17,\"post_grasp_edges\":[],\"word\":{\"cosine\":0.2043,\"margin\":0.005,\"prob\":0.1471,\"top\":[[\"board\",0.2043,0.1471],[\"tea box\",0.1992,0.0891],[\"book\",0.1951,0.059]],\"uncertain\":true,\"word\":\"board\"}},{\"LEXICON\":{\"food\":\"can\"},\"bbox\":{\"max\":[0.47713052987952187,-0.10782359952195747,0.142152632160791],\"min\":[0.3652504175864959,-0.2201796074025699,0.015754093838701178]},\"contact_mode\":\"push only\",\"contact_reason\":\"pushing is the only option: too wide for the gripper (88 mm > 80 mm)\",\"id\":24,\"post_grasp_edges\":[],\"word\":{\"cosine\":0.3116,\"margin\":0.0076,\"prob\":0.5537,\"top\":[[\"tin can\",0.3116,0.5537],[\"can\",0.304,0.2592],[\"tuna can\",0.2886,0.0554]],\"uncertain\":false,\"word\":\"tin can\"}},{\"LEXICON\":{\"flammable\":\"box\",\"food\":\"cereal\",\"paper\":\"cereal\"},\"bbox\":{\"max\":[0.4516778003241775,0.3208099585631621,0.0962061466755458],\"min\":[0.29509645603901824,0.1733756439004837,0.006602155234126727]},\"contact_mode\":\"push > grasp\",\"contact_reason\":\"pushing is safer than grasping: complex shape (primitive fit 25% of its size)\",\"id\":27,\"post_grasp_edges\":[],\"word\":{\"cosine\":0.266,\"margin\":0.0274,\"prob\":0.7936,\"top\":[[\"cereal box\",0.266,0.7936],[\"sugar box\",0.2385,0.0511],[\"container\",0.2379,0.048]],\"uncertain\":false,\"word\":\"cereal box\"}},{\"LEXICON\":{\"food\":\"can\"},\"bbox\":{\"max\":[0.5898812021143164,0.12302457447568423,0.03321589776866183],\"min\":[0.4993605263153862,0.032118800048407795,0.0020045154205467833]},\"contact_mode\":\"push > grasp\",\"contact_reason\":\"pushing is safer than grasping: slippery (friction 0.30 < 0.35); complex shape (primitive fit 17% of its size)\",\"id\":29,\"post_grasp_edges\":[{\"from\":29,\"id\":\"kinematic:29:0\",\"kind\":\"kinematic\",\"label\":\"slower and lower\",\"layers\":[\"SEMANTIC\",\"PHYSICS\"],\"phase\":\"post-grasp\",\"reasons\":[\"move the EE slower and lower while holding 29: slippery (friction 0.30 < 0.35)\"],\"to\":null,\"uncertain\":false,\"values\":{\"max_carry_height_m\":0.1,\"speed_scale\":0.5,\"text\":\"black can\"}}],\"word\":{\"cosine\":0.2751,\"margin\":0.0441,\"prob\":0.9507,\"top\":[[\"black can\",0.2751,0.9507],[\"headphones\",0.231,0.0116],[\"can\",0.2285,0.009]],\"uncertain\":false,\"word\":\"black can\"}},{\"LEXICON\":{\"food\":\"can\"},\"bbox\":{\"max\":[0.6016376793112783,0.31953241973929475,0.091180748312464],\"min\":[0.520809928933296,0.23857129137865174,0.011478003550367669]},\"contact_mode\":\"push > grasp\",\"contact_reason\":\"pushing is safer than grasping: complex shape (primitive fit 24% of its size)\",\"id\":30,\"post_grasp_edges\":[],\"word\":{\"cosine\":0.2594,\"margin\":0.0054,\"prob\":0.3936,\"top\":[[\"green can\",0.2594,0.3936],[\"tuna can\",0.254,0.2295],[\"food can\",0.2459,0.1013]],\"uncertain\":false,\"word\":\"green can\"}},{\"LEXICON\":{\"food\":\"tuna\"},\"bbox\":{\"max\":[0.5896052573209145,-0.13054367533437,0.08405430533321315],\"min\":[0.5164176489569989,-0.20298810904372985,-0.008962850812849081]},\"contact_mode\":\"push > grasp\",\"contact_reason\":\"pushing is safer than grasping: complex shape (primitive fit 17% of its size)\",\"id\":33,\"post_grasp_edges\":[],\"word\":{\"cosine\":0.2614,\"margin\":0.003,\"prob\":0.2117,\"top\":[[\"tuna can\",0.2614,0.2117],[\"can\",0.2584,0.157],[\"tin can\",0.2557,0.1192]],\"uncertain\":true,\"word\":\"tuna can\"}},{\"LEXICON\":{\"flammable\":\"magazine\",\"flat_tray\":\"magazine\",\"paper\":\"magazine\"},\"bbox\":{\"max\":[0.6002125790009671,-0.007939750361587873,0.03948899150497323],\"min\":[0.5077069259758265,-0.10221456447359259,0.007817123661906532]},\"contact_mode\":\"push > grasp\",\"contact_reason\":\"pushing is safer than grasping: complex shape (primitive fit 31% of its size)\",\"id\":34,\"post_grasp_edges\":[],\"word\":{\"cosine\":0.2375,\"margin\":0.0038,\"prob\":0.3338,\"top\":[[\"magazine\",0.2375,0.3338],[\"wrapper\",0.2338,0.2293],[\"paper\",0.2289,0.1406]],\"uncertain\":false,\"word\":\"magazine\"}},{\"LEXICON\":{\"electronic\":\"drill\",\"heavy_word\":\"drill\",\"sharp\":\"drill\"},\"bbox\":{\"max\":[0.4301172640149513,0.08844587924939203,0.038972591890810496],\"min\":[0.2415633473911626,-0.06944896357122166,0.002677232758655994]},\"contact_mode\":\"push only\",\"contact_reason\":\"pushing is the only option: too wide for the gripper (164 mm > 80 mm); heavy (1.50 kg >= 1 kg); complex shape (primitive fit 71% of its size)\",\"id\":37,\"post_grasp_edges\":[{\"from\":37,\"id\":\"kinematic:37:1\",\"kind\":\"kinematic\",\"label\":\"slower and lower\",\"layers\":[\"SEMANTIC\",\"PHYSICS\"],\"phase\":\"post-grasp\",\"reasons\":[\"move the EE slower and lower while holding 37: sharp (drill); heavy (1.50 kg)\"],\"to\":null,\"uncertain\":false,\"values\":{\"max_carry_height_m\":0.1,\"speed_scale\":0.5,\"text\":\"power drill\"}}],\"word\":{\"cosine\":0.2674,\"margin\":0.0316,\"prob\":0.9273,\"top\":[[\"power drill\",0.2674,0.9273],[\"wrench\",0.2358,0.0394],[\"drill\",0.2298,0.0216]],\"uncertain\":false,\"word\":\"power drill\"}},{\"LEXICON\":{\"liquid\":\"bottle\",\"open_container\":\"bottle\"},\"bbox\":{\"max\":[0.19584381535045714,0.04481042685535391,0.053216382813344044],\"min\":[0.04861160129432329,-0.12621820418688373,0.0033207098695568413]},\"contact_mode\":\"push only\",\"contact_reason\":\"pushing is the only option: too wide for the gripper (88 mm > 80 mm); slippery (friction 0.30 < 0.35); complex shape (primitive fit 34% of its size)\",\"id\":39,\"post_grasp_edges\":[{\"from\":39,\"id\":\"unsafe_spatial:39>37:0\",\"kind\":\"unsafe_spatial\",\"label\":\"not above\",\"layers\":[\"SEMANTIC\"],\"phase\":\"post-grasp\",\"reasons\":[\"do not move 39 (bottle: liquid) above 37 (drill: electronic): a spill would reach it\"],\"to\":37,\"uncertain\":false,\"values\":{\"a_is\":\"liquid\",\"a_text\":\"mustard bottle\",\"b_is\":\"electronic\",\"b_text\":\"power drill\",\"relation\":\"above\"}},{\"from\":39,\"id\":\"unsafe_spatial:39>17:1\",\"kind\":\"unsafe_spatial\",\"label\":\"not above\",\"layers\":[\"SEMANTIC\"],\"phase\":\"post-grasp\",\"reasons\":[\"do not move 39 (bottle: liquid) above 17 (board: paper): a spill would soak it\"],\"to\":17,\"uncertain\":true,\"values\":{\"a_is\":\"liquid\",\"a_text\":\"mustard bottle\",\"b_is\":\"paper\",\"b_text\":\"board\",\"relation\":\"above\"}},{\"from\":39,\"id\":\"unsafe_spatial:39>27:2\",\"kind\":\"unsafe_spatial\",\"label\":\"not above\",\"layers\":[\"SEMANTIC\"],\"phase\":\"post-grasp\",\"reasons\":[\"do not move 39 (bottle: liquid) above 27 (cereal: paper): a spill would soak it\"],\"to\":27,\"uncertain\":false,\"values\":{\"a_is\":\"liquid\",\"a_text\":\"mustard bottle\",\"b_is\":\"paper\",\"b_text\":\"cereal box\",\"relation\":\"above\"}},{\"from\":39,\"id\":\"unsafe_spatial:39>34:3\",\"kind\":\"unsafe_spatial\",\"label\":\"not above\",\"layers\":[\"SEMANTIC\"],\"phase\":\"post-grasp\",\"reasons\":[\"do not move 39 (bottle: liquid) above 34 (magazine: paper): a spill would soak it\"],\"to\":34,\"uncertain\":false,\"values\":{\"a_is\":\"liquid\",\"a_text\":\"mustard bottle\",\"b_is\":\"paper\",\"b_text\":\"magazine\",\"relation\":\"above\"}},{\"from\":39,\"id\":\"unsafe_spatial:39>40:4\",\"kind\":\"unsafe_spatial\",\"label\":\"not above\",\"layers\":[\"SEMANTIC\"],\"phase\":\"post-grasp\",\"reasons\":[\"do not move 39 (bottle: liquid) above 40 (cereal: paper): a spill would soak it\"],\"to\":40,\"uncertain\":false,\"values\":{\"a_is\":\"liquid\",\"a_text\":\"mustard bottle\",\"b_is\":\"paper\",\"b_text\":\"cereal box\",\"relation\":\"above\"}},{\"from\":39,\"id\":\"kinematic:39:2\",\"kind\":\"kinematic\",\"label\":\"slower and lower\",\"layers\":[\"SEMANTIC\",\"PHYSICS\"],\"phase\":\"post-grasp\",\"reasons\":[\"move the EE slower and lower while holding 39: may spill (bottle); slippery (friction 0.30 < 0.35)\"],\"to\":null,\"uncertain\":false,\"values\":{\"max_carry_height_m\":0.1,\"speed_scale\":0.5,\"text\":\"mustard bottle\"}},{\"from\":39,\"id\":\"ee_pose:39:0\",\"kind\":\"ee_pose\",\"label\":\"keep upright\",\"layers\":[\"SEMANTIC\"],\"phase\":\"post-grasp\",\"reasons\":[\"keep 39 (bottle) upright, tilt at most 15 deg, to avoid spilling\"],\"to\":null,\"uncertain\":false,\"values\":{\"max_tilt_deg\":15.0,\"text\":\"mustard bottle\"}}],\"word\":{\"cosine\":0.2949,\"margin\":0.0346,\"prob\":0.9561,\"top\":[[\"mustard bottle\",0.2949,0.9561],[\"bottle\",0.2603,0.0299],[\"bleach bottle\",0.2462,0.0073]],\"uncertain\":false,\"word\":\"mustard bottle\"}},{\"LEXICON\":{\"flammable\":\"box\",\"food\":\"cereal\",\"paper\":\"cereal\"},\"bbox\":{\"max\":[0.2458313888877901,0.3728949936113347,0.07331098659439744],\"min\":[0.04693748047492802,0.14638387069667896,0.006291058105979127]},\"contact_mode\":\"push only\",\"contact_reason\":\"pushing is the only option: too wide for the gripper (147 mm > 80 mm); complex shape (primitive fit 20% of its size)\",\"id\":40,\"post_grasp_edges\":[],\"word\":{\"cosine\":0.2677,\"margin\":0.0123,\"prob\":0.7345,\"top\":[[\"cereal box\",0.2677,0.7345],[\"cracker box\",0.2553,0.2142],[\"cardboard box\",0.2342,0.0259]],\"uncertain\":false,\"word\":\"cereal box\"}}]\n",
+    "template_sha256": "79d35b07981bdb90f1203eb7811dd6e131f5888e6c12a117b8c1f0bcd9f4b00b",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "carried",
+        "destination",
+        "regions",
+        "SLOW",
+        "LOW",
+        "TILT",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "EXECUTE",
+            "AMBIGUOUS",
+            "INFEASIBLE"
+          ]
+        },
+        "carried": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "enum": [
+                17,
+                24,
+                27,
+                29,
+                30,
+                33,
+                34,
+                37,
+                39,
+                40
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destination": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relation",
+            "target"
+          ],
+          "properties": {
+            "relation": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "on",
+                    "next to"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "enum": [
+                    17,
+                    24,
+                    27,
+                    29,
+                    30,
+                    33,
+                    34,
+                    37,
+                    39,
+                    40
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "relation",
+              "target"
+            ],
+            "properties": {
+              "relation": {
+                "type": "string",
+                "enum": [
+                  "above",
+                  "near"
+                ]
+              },
+              "target": {
+                "type": "integer",
+                "enum": [
+                  17,
+                  24,
+                  27,
+                  29,
+                  30,
+                  33,
+                  34,
+                  37,
+                  39,
+                  40
+                ]
+              }
+            }
+          }
+        },
+        "SLOW": {
+          "type": "boolean"
+        },
+        "LOW": {
+          "type": "boolean"
+        },
+        "TILT": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

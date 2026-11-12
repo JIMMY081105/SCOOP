@@ -1,0 +1,1 @@
+"""SCOOP language."""
