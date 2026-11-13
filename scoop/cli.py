@@ -103,11 +103,18 @@ def run(args: argparse.Namespace) -> dict:
         from scoop.sim.build import build_scene
         from scoop.tasks.build import build_task
 
-        scene = (
-            Path(args.sim_scene)
-            if args.sim_scene is not None
-            else build_scene(output / "scene", exported_assets=args.mesh_scene)
-        )
+        if getattr(graph, "stored_post_contact", False) and args.sim_scene is None:
+            from scoop.scene.mesh_import import build_mesh_scene
+
+            if args.mesh_scene is None:
+                raise ValueError("A stored post-contact graph needs its own exported mesh scene")
+            scene = build_mesh_scene(output / "scene", args.mesh_scene)
+        else:
+            scene = (
+                Path(args.sim_scene)
+                if args.sim_scene is not None
+                else build_scene(output / "scene", exported_assets=args.mesh_scene)
+            )
         identity = hashlib.sha256(
             (
                 sha(scene / "scene.xml")

@@ -135,7 +135,10 @@ def insert_constraints(g: Any, value: Any, source: Any) -> Any:
     original = [
         copy.deepcopy(e)
         for e in g.edges()
-        if e["from"] == obj and e.get("phase") == "post-grasp"
+        if e["from"] == obj and (
+            e.get("phase") == "post-grasp"
+            or (getattr(g, "stored_post_contact", False) and e.get("phase") == "post-contact")
+        )
     ]
     new.data["constraints"]["edges"] = [
         e
@@ -170,10 +173,17 @@ def insert_constraints(g: Any, value: Any, source: Any) -> Any:
             dict(relation=r["relation"]),
         )
     values = {}
+    inherited_how = g.plan(obj)["how"] if getattr(g, "stored_post_contact", False) else None
     if c["SLOW"]:
-        values["speed_scale"] = CONFIG.language_speed_scale
+        values["speed_scale"] = (
+            inherited_how["speed_scale"] if inherited_how is not None and inherited_how["speed_scale"] < 1
+            else CONFIG.language_speed_scale
+        )
     if c["LOW"]:
-        values["max_carry_height_m"] = CONFIG.language_height_m
+        values["max_carry_height_m"] = (
+            inherited_how["max_carry_height_m"] if inherited_how is not None and inherited_how.get("max_carry_height_m") is not None
+            else CONFIG.language_height_m
+        )
     if values:
         add(
             "kinematic",
@@ -185,7 +195,10 @@ def insert_constraints(g: Any, value: Any, source: Any) -> Any:
         )
     if c["TILT"]:
         add(
-            "ee_pose", None, "keep upright", dict(max_tilt_deg=CONFIG.language_tilt_deg)
+            "ee_pose", None, "keep upright", dict(max_tilt_deg=(
+                inherited_how["max_tilt_deg"] if inherited_how is not None and inherited_how.get("max_tilt_deg") is not None
+                else CONFIG.language_tilt_deg
+            ))
         )
     new.data["extracted_constraints"] = dict(
         provenance=source, inherited_edges=original, canonical=c
@@ -293,7 +306,10 @@ def graph_summary(g: Any) -> Any:
             post_grasp_edges=[
                 e
                 for e in g.edges()
-                if e["from"] == n["id"] and e["phase"] == "post-grasp"
+                if e["from"] == n["id"] and (
+                    e["phase"] == "post-grasp"
+                    or (getattr(g, "stored_post_contact", False) and e["phase"] == "post-contact")
+                )
             ],
         )
         for n in sorted(g.data["nodes"], key=lambda n: n["id"])

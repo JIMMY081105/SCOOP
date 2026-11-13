@@ -76,6 +76,15 @@ class Graph:
             self.raw.get("constraints") or self.compute(self.data, self.words)
         )
         self.backend = "Pinned offline scene query and constraint rules"
+        self.stored_post_contact = any(
+            edge.get("phase") == "post-contact"
+            for edge in self.data["constraints"].get("edges", [])
+        )
+        if self.stored_post_contact:
+            from scoop.scene.stored import StoredQuery
+
+            self.query = StoredQuery(self.query)
+            self.backend = "Saved post-contact constraint edges; no rule recomputation"
 
     def edges(self, kind: Any = None) -> Any:
         """Edges using the frozen runtime contract."""
