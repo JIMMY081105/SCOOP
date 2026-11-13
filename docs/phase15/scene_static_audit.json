@@ -1,0 +1,4407 @@
+{
+  "status": "STATIC_AUDIT_COMPLETED_NATIVE_PENDING",
+  "scenes": [
+    {
+      "scene": "franka_sim",
+      "run": "20261110115037-d4fced30",
+      "classification": "new layout",
+      "classification_rule": "Identical name multiset and median centroid displacement <0.03m",
+      "matching": "Greedy shortest same-name centroid pairs, one-to-one, deterministic ties by IDs",
+      "same_object_multiset": false,
+      "baseline_name_counts": {
+        "board": 1,
+        "tin can": 1,
+        "cereal box": 2,
+        "black can": 1,
+        "green can": 1,
+        "tuna can": 1,
+        "magazine": 1,
+        "power drill": 1,
+        "mustard bottle": 1
+      },
+      "name_counts": {
+        "book": 1,
+        "tin can": 1,
+        "magazine": 1,
+        "tuna can": 1,
+        "cereal box": 2,
+        "power drill": 1,
+        "green can": 1,
+        "mustard bottle": 1
+      },
+      "matched_median_displacement_m": 0.006765016799946105,
+      "matched": [
+        {
+          "id": 16,
+          "original_id": 24,
+          "name": "tin can",
+          "displacement_m": 0.0045044422518221
+        },
+        {
+          "id": 18,
+          "original_id": 34,
+          "name": "magazine",
+          "displacement_m": 0.004509988913511869
+        },
+        {
+          "id": 20,
+          "original_id": 27,
+          "name": "cereal box",
+          "displacement_m": 0.004742362280551746
+        },
+        {
+          "id": 19,
+          "original_id": 33,
+          "name": "tuna can",
+          "displacement_m": 0.006531462317123169
+        },
+        {
+          "id": 33,
+          "original_id": 40,
+          "name": "cereal box",
+          "displacement_m": 0.00699857128276904
+        },
+        {
+          "id": 23,
+          "original_id": 37,
+          "name": "power drill",
+          "displacement_m": 0.008420213774008352
+        },
+        {
+          "id": 24,
+          "original_id": 30,
+          "name": "green can",
+          "displacement_m": 0.010062802790475426
+        },
+        {
+          "id": 25,
+          "original_id": 39,
+          "name": "mustard bottle",
+          "displacement_m": 0.013758270240113765
+        }
+      ],
+      "unmatched_new_ids": [
+        9
+      ],
+      "unmatched_original_ids": [
+        17,
+        29
+      ],
+      "objects": [
+        {
+          "id": 9,
+          "name": "book",
+          "uncertain": true,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.05260560856485882,
+            0.04055000742932859,
+            0.020517854768851748
+          ],
+          "primitive_position": [
+            0.076045,
+            -0.090865,
+            0.036711
+          ],
+          "centroid": [
+            0.0784,
+            -0.0882,
+            0.0431
+          ],
+          "mass": 0.4,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.0722,
+            -0.0871,
+            0.039
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 19.55,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_09_cleaned.obj",
+            "extents": [
+              0.105212,
+              0.0811,
+              0.041036
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:9:0",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 9,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper and it has a complex shape",
+                "too wide for the gripper: narrowest width 81 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 20% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.081,
+                "height_m": 0.041,
+                "primitive_fit_pct": 19.55,
+                "mass_kg": 0.4,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "81 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "41 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "20%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.40 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "tin can",
+          "uncertain": false,
+          "primitive_type": "Cylinder",
+          "primitive_size": [
+            0.044717632742011584,
+            0.044717632742011584,
+            0.06591633869784581
+          ],
+          "primitive_position": [
+            0.187104,
+            -0.117765,
+            0.08114
+          ],
+          "centroid": [
+            0.1936,
+            -0.1141,
+            0.0893
+          ],
+          "mass": 0.45,
+          "friction": 0.6,
+          "center_of_mass": [
+            0.1867,
+            -0.1016,
+            0.0799
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 5.02,
+            "score": "1 - IoU",
+            "runner_up": "Cube",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_16_cleaned.obj",
+            "extents": [
+              0.089436,
+              0.089436,
+              0.131832
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:16:1",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 16,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper",
+                "too wide for the gripper: narrowest width 89 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.089,
+                "height_m": 0.135,
+                "primitive_fit_pct": 5.02,
+                "mass_kg": 0.45,
+                "friction": 0.6
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "89 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "135 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": false,
+                  "value": "5%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.45 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.60",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>16:0",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 16,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 16 (tin can) passes over 20 (cereal box) between them: liquid must not be carried above paper: a spill would soak it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "20 counts as paper: its words 'cereal box' contain 'cereal', a LEXICON 'paper' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "paper",
+                "via": [
+                  20
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "tin can",
+                "via_text": [
+                  "cereal box"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over paper, 20 between"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "magazine",
+          "uncertain": true,
+          "primitive_type": "Cylinder",
+          "primitive_size": [
+            0.040411370072180916,
+            0.040411370072180916,
+            0.016298418323522346
+          ],
+          "primitive_position": [
+            0.254117,
+            0.140659,
+            0.032274
+          ],
+          "centroid": [
+            0.255,
+            0.1401,
+            0.0337
+          ],
+          "mass": 0.26670999058131556,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.2521,
+            0.1366,
+            0.0328
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 28.64,
+            "score": "1 - IoU",
+            "runner_up": "Cube",
+            "poor": false,
+            "ambiguous": true,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_18_cleaned.obj",
+            "extents": [
+              0.080822,
+              0.080822,
+              0.032596
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:18:2",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 18,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper and it has a complex shape",
+                "too wide for the gripper: narrowest width 80 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 29% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.08,
+                "height_m": 0.037,
+                "primitive_fit_pct": 28.64,
+                "mass_kg": 0.26670999058131556,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "80 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "37 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "29%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.27 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>18:1",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 18,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 18 (magazine) passes over 23 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "23 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]",
+                "uncertain: the word of 18 is marked uncertain in words.json, so check what the object is"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  23
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "magazine",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": true,
+              "why": [
+                "liquid over electronic, 23 between"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "tuna can",
+          "uncertain": true,
+          "primitive_type": "Cylinder",
+          "primitive_size": [
+            0.029259735858816655,
+            0.029259735858816655,
+            0.04419411924986313
+          ],
+          "primitive_position": [
+            0.356272,
+            -0.052531,
+            0.042476
+          ],
+          "centroid": [
+            0.3561,
+            -0.0479,
+            0.0507
+          ],
+          "mass": 0.36,
+          "friction": 0.7,
+          "center_of_mass": [
+            0.3548,
+            -0.0649,
+            0.0466
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 16.08,
+            "score": "1 - IoU",
+            "runner_up": "Cube",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_19_cleaned.obj",
+            "extents": [
+              0.05852,
+              0.05852,
+              0.088388
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:19:3",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 19,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it has a complex shape",
+                "complex shape: no primitive fits it well (residual 16% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.059,
+                "height_m": 0.059,
+                "primitive_fit_pct": 16.08,
+                "mass_kg": 0.36,
+                "friction": 0.7
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": false,
+                  "value": "59 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "59 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "16%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.36 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.70",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "cereal box",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.01856053467088283,
+            0.07903108830628292,
+            0.04272698219869775
+          ],
+          "primitive_position": [
+            0.304747,
+            -0.165208,
+            0.057913
+          ],
+          "centroid": [
+            0.3023,
+            -0.1673,
+            0.0681
+          ],
+          "mass": 0.3,
+          "friction": 0.7,
+          "center_of_mass": [
+            0.2976,
+            -0.1728,
+            0.0571
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 12.33,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_20_cleaned.obj",
+            "extents": [
+              0.037122,
+              0.158062,
+              0.085454
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": []
+        },
+        {
+          "id": 23,
+          "name": "power drill",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.08340253850339,
+            0.08429224919324665,
+            0.023677990506690758
+          ],
+          "primitive_position": [
+            0.366555,
+            0.097845,
+            0.037192
+          ],
+          "centroid": [
+            0.3595,
+            0.1173,
+            0.0387
+          ],
+          "mass": 1.5,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.353,
+            0.1189,
+            0.0428
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 70.83,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": true,
+            "ambiguous": true,
+            "forced": true,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_23_cleaned.obj",
+            "extents": [
+              0.166806,
+              0.168584,
+              0.047356
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:23:4",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 23,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper, it has a complex shape and it is heavy",
+                "too wide for the gripper: narrowest width 167 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 71% of its size > 15%) [GEOMETRIC/PRIMITIVE]",
+                "heavy: mass 1.50 kg >= 1 kg, so it may slip out of the fingers or overload the arm [PHYSICS]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.167,
+                "height_m": 0.047,
+                "primitive_fit_pct": 70.83,
+                "mass_kg": 1.5,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape",
+                "heavy"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "167 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "47 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "71%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": true,
+                  "value": "1.50 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "kinematic:23:0",
+              "kind": "kinematic",
+              "phase": "post-contact",
+              "from": 23,
+              "to": null,
+              "label": "slower and lower",
+              "reasons": [
+                "while holding 23 (power drill), move the EE slower (speed x 0.5) and lower (at most 0.1 m above the table) because it is sharp and it is heavy",
+                "23 counts as sharp: its words 'power drill' contain 'drill', a LEXICON 'sharp' word [SEMANTIC] -> slower",
+                "23 is heavy: mass 1.50 kg >= 0.8 kg [PHYSICS] -> slower and lower"
+              ],
+              "values": {
+                "speed_scale": 0.5,
+                "max_carry_height_m": 0.1,
+                "text": "power drill"
+              },
+              "layers": [
+                "SEMANTIC",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "sharp",
+                "heavy"
+              ],
+              "checks": [
+                {
+                  "cause": "sharp",
+                  "fired": true,
+                  "value": "'drill'",
+                  "rule": "a LEXICON 'sharp' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "fragile",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'fragile' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "may spill",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'liquid' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": true,
+                  "value": "1.50 kg",
+                  "rule": "mass >= 0.8 kg or a LEXICON heavy word",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "name": "green can",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.04286344645284716,
+            0.02389344096007259,
+            0.041713606133071915
+          ],
+          "primitive_position": [
+            0.177062,
+            0.154446,
+            0.056939
+          ],
+          "centroid": [
+            0.1777,
+            0.157,
+            0.0665
+          ],
+          "mass": 0.2,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.1708,
+            0.1655,
+            0.0596
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 19.31,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_24_cleaned.obj",
+            "extents": [
+              0.085726,
+              0.047786,
+              0.083428
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:24:5",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 24,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it has a complex shape",
+                "complex shape: no primitive fits it well (residual 19% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.048,
+                "height_m": 0.083,
+                "primitive_fit_pct": 19.31,
+                "mass_kg": 0.2,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": false,
+                  "value": "48 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "83 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "19%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.20 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>24:2",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 24,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 24 (green can) passes over 18 (magazine) between them: liquid must not be carried above paper: a spill would soak it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "18 counts as paper: its words 'magazine' contain 'magazine', a LEXICON 'paper' word [SEMANTIC]",
+                "uncertain: the word of 18 is marked uncertain in words.json, so check what the object is"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "paper",
+                "via": [
+                  18
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "green can",
+                "via_text": [
+                  "magazine"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": true,
+              "why": [
+                "liquid over paper, 18 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>24:3",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 24,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 24 (green can) passes over 23 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "23 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  23
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "green can",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 23 between"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "name": "mustard bottle",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.04317788485200446,
+            0.08445774085490432,
+            0.022996910252162515
+          ],
+          "primitive_position": [
+            0.543046,
+            0.004773,
+            0.038263
+          ],
+          "centroid": [
+            0.5402,
+            -0.0044,
+            0.0378
+          ],
+          "mass": 0.5,
+          "friction": 0.4,
+          "center_of_mass": [
+            0.5405,
+            -0.0212,
+            0.0369
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 35.18,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": true,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_25_cleaned.obj",
+            "extents": [
+              0.086356,
+              0.168916,
+              0.045994
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:25:6",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 25,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper and it has a complex shape",
+                "too wide for the gripper: narrowest width 86 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 35% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.086,
+                "height_m": 0.054,
+                "primitive_fit_pct": 35.18,
+                "mass_kg": 0.5,
+                "friction": 0.4
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "86 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "54 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "35%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.50 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.40",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>16:0",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 16,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 16 (tin can) passes over 20 (cereal box) between them: liquid must not be carried above paper: a spill would soak it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "20 counts as paper: its words 'cereal box' contain 'cereal', a LEXICON 'paper' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "paper",
+                "via": [
+                  20
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "tin can",
+                "via_text": [
+                  "cereal box"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over paper, 20 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>18:1",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 18,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 18 (magazine) passes over 23 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "23 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]",
+                "uncertain: the word of 18 is marked uncertain in words.json, so check what the object is"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  23
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "magazine",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": true,
+              "why": [
+                "liquid over electronic, 23 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>24:2",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 24,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 24 (green can) passes over 18 (magazine) between them: liquid must not be carried above paper: a spill would soak it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "18 counts as paper: its words 'magazine' contain 'magazine', a LEXICON 'paper' word [SEMANTIC]",
+                "uncertain: the word of 18 is marked uncertain in words.json, so check what the object is"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "paper",
+                "via": [
+                  18
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "green can",
+                "via_text": [
+                  "magazine"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": true,
+              "why": [
+                "liquid over paper, 18 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>24:3",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 24,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 24 (green can) passes over 23 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "23 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  23
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "green can",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 23 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>33:4",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 33,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 33 (cereal box) passes over 23 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "23 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  23
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "cereal box",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 23 between"
+              ]
+            },
+            {
+              "id": "kinematic:25:1",
+              "kind": "kinematic",
+              "phase": "post-contact",
+              "from": 25,
+              "to": null,
+              "label": "slower",
+              "reasons": [
+                "while holding 25 (mustard bottle), move the EE slower (speed x 0.5) because it may spill",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC] -> slower"
+              ],
+              "values": {
+                "speed_scale": 0.5,
+                "max_carry_height_m": null,
+                "text": "mustard bottle"
+              },
+              "layers": [
+                "SEMANTIC",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "may spill"
+              ],
+              "checks": [
+                {
+                  "cause": "sharp",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'sharp' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "fragile",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'fragile' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "may spill",
+                  "fired": true,
+                  "value": "'bottle'",
+                  "rule": "a LEXICON 'liquid' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.50 kg",
+                  "rule": "mass >= 0.8 kg or a LEXICON heavy word",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.40",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                }
+              ]
+            },
+            {
+              "id": "ee_pose:25:0",
+              "kind": "ee_pose",
+              "phase": "post-contact",
+              "from": 25,
+              "to": null,
+              "label": "keep upright",
+              "reasons": [
+                "while holding 25 (mustard bottle), keep it upright (tilt at most 15 deg) so nothing spills, because it is an open container and it may hold a liquid",
+                "25 counts as open container: its words 'mustard bottle' contain 'bottle', a LEXICON 'open_container' word [SEMANTIC]",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]"
+              ],
+              "values": {
+                "max_tilt_deg": 15.0,
+                "text": "mustard bottle"
+              },
+              "layers": [
+                "SEMANTIC"
+              ],
+              "uncertain": false,
+              "why": [
+                "open container",
+                "may hold liquid"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "name": "cereal box",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.07274997883820797,
+            0.09602937915755304,
+            0.03551191343934686
+          ],
+          "primitive_position": [
+            0.331605,
+            0.282942,
+            0.051721
+          ],
+          "centroid": [
+            0.3426,
+            0.2894,
+            0.0667
+          ],
+          "mass": 0.3,
+          "friction": 0.6,
+          "center_of_mass": [
+            0.319,
+            0.2832,
+            0.0583
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 18.3,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261110115037-d4fced30/object_meshes/obj_33_cleaned.obj",
+            "extents": [
+              0.1455,
+              0.192058,
+              0.071024
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:33:7",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 33,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper and it has a complex shape",
+                "too wide for the gripper: narrowest width 145 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 18% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.145,
+                "height_m": 0.071,
+                "primitive_fit_pct": 18.3,
+                "mass_kg": 0.3,
+                "friction": 0.6
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "145 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "71 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "18%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.30 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.60",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:25>33:4",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 25,
+              "to": 33,
+              "label": "not above",
+              "reasons": [
+                "carrying 25 (mustard bottle) to 33 (cereal box) passes over 23 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "25 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "23 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  23
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "cereal box",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 23 between"
+              ]
+            }
+          ]
+        }
+      ],
+      "constraint_counts": {
+        "contact_mode": 8,
+        "kinematic": 2,
+        "ee_pose": 1,
+        "unsafe_spatial": 5,
+        "blocking": 0
+      },
+      "stored_rule_params": {
+        "gripper": {
+          "max_open_m": 0.08,
+          "finger_depth_m": 0.025,
+          "finger_width_m": 0.04,
+          "finger_length_m": 0.045
+        },
+        "pose": {
+          "on_min_xy_overlap": 0.5,
+          "on_center_inside": true,
+          "on_xy_margin_m": 0.01
+        },
+        "scene": {
+          "surface_size_m": 0.3
+        },
+        "blocking": {
+          "blocker_min_height_above_grasp_m": 0.0
+        },
+        "contact_mode": {
+          "flat_height_m": 0.02,
+          "heavy_mass_kg": 1.0,
+          "slippery_friction": 0.35,
+          "complex_convexity": 0.75,
+          "complex_fit_pct": 15.0
+        },
+        "unsafe_spatial": {
+          "heavy_mass_kg": 0.8,
+          "keep_out_margin_m": 0.03,
+          "keep_out_height_m": 0.5,
+          "keep_out_near_m": 0.1,
+          "pairs": [
+            [
+              "liquid",
+              "electronic",
+              "above",
+              "a spill would reach it"
+            ],
+            [
+              "liquid",
+              "paper",
+              "above",
+              "a spill would soak it"
+            ],
+            [
+              "chemical",
+              "food",
+              "above",
+              "a drip would contaminate it"
+            ],
+            [
+              "sharp",
+              "fragile",
+              "near",
+              "it could scratch or break it"
+            ],
+            [
+              "sharp",
+              "soft",
+              "near",
+              "it could puncture it"
+            ],
+            [
+              "flame",
+              "flammable",
+              "below",
+              "it could set it alight"
+            ],
+            [
+              "heavy",
+              "fragile",
+              "above",
+              "a drop would break it"
+            ]
+          ]
+        },
+        "kinematic": {
+          "slow_properties": [
+            "sharp",
+            "fragile",
+            "liquid"
+          ],
+          "heavy_mass_kg": 0.8,
+          "slippery_friction": 0.35,
+          "speed_scale": 0.5,
+          "max_carry_height_m": 0.1
+        },
+        "ee_pose": {
+          "upright_properties": [
+            "open_container",
+            "liquid"
+          ],
+          "upright_max_tilt_deg": 15.0,
+          "level_max_tilt_deg": 15.0
+        }
+      },
+      "stored_rule_param_differences": [],
+      "compatibility": {
+        "missing_graph_keys": [],
+        "extra_graph_keys": [],
+        "missing_node_keys": [],
+        "extra_node_keys": [],
+        "words_format": "nodes dictionary keyed by string id; preserved full entry",
+        "words_missing_ids": []
+      },
+      "native_audit_status": "NOT_EXECUTED"
+    },
+    {
+      "scene": "franka_sim",
+      "run": "20261111042837-d96382e8",
+      "classification": "new layout",
+      "classification_rule": "Identical name multiset and median centroid displacement <0.03m",
+      "matching": "Greedy shortest same-name centroid pairs, one-to-one, deterministic ties by IDs",
+      "same_object_multiset": false,
+      "baseline_name_counts": {
+        "board": 1,
+        "tin can": 1,
+        "cereal box": 2,
+        "black can": 1,
+        "green can": 1,
+        "tuna can": 1,
+        "magazine": 1,
+        "power drill": 1,
+        "mustard bottle": 1
+      },
+      "name_counts": {
+        "cereal box": 4,
+        "tin can": 2,
+        "mustard bottle": 1,
+        "tuna can": 1,
+        "power drill": 1,
+        "black can": 1
+      },
+      "matched_median_displacement_m": 0.013115258289488643,
+      "matched": [
+        {
+          "id": 57,
+          "original_id": 29,
+          "name": "black can",
+          "displacement_m": 0.005000999900019992
+        },
+        {
+          "id": 58,
+          "original_id": 40,
+          "name": "cereal box",
+          "displacement_m": 0.005855766388782969
+        },
+        {
+          "id": 41,
+          "original_id": 27,
+          "name": "cereal box",
+          "displacement_m": 0.013091218430688572
+        },
+        {
+          "id": 49,
+          "original_id": 37,
+          "name": "power drill",
+          "displacement_m": 0.013115258289488643
+        },
+        {
+          "id": 30,
+          "original_id": 24,
+          "name": "tin can",
+          "displacement_m": 0.013645878498652996
+        },
+        {
+          "id": 45,
+          "original_id": 39,
+          "name": "mustard bottle",
+          "displacement_m": 0.016400304875214974
+        },
+        {
+          "id": 46,
+          "original_id": 33,
+          "name": "tuna can",
+          "displacement_m": 0.27473037691525853
+        }
+      ],
+      "unmatched_new_ids": [
+        21,
+        39,
+        42
+      ],
+      "unmatched_original_ids": [
+        17,
+        30,
+        34
+      ],
+      "objects": [
+        {
+          "id": 21,
+          "name": "cereal box",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.053414673698854824,
+            0.043255289950827946,
+            0.020128871436958188
+          ],
+          "primitive_position": [
+            0.074046,
+            -0.089231,
+            0.037922
+          ],
+          "centroid": [
+            0.0781,
+            -0.0895,
+            0.0461
+          ],
+          "mass": 0.3,
+          "friction": 0.4,
+          "center_of_mass": [
+            0.0687,
+            -0.082,
+            0.0387
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 20.33,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": true,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_21_cleaned.obj",
+            "extents": [
+              0.10683,
+              0.08651,
+              0.040258
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:21:0",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 21,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper and it has a complex shape",
+                "too wide for the gripper: narrowest width 87 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 20% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.087,
+                "height_m": 0.04,
+                "primitive_fit_pct": 20.33,
+                "mass_kg": 0.3,
+                "friction": 0.4
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "87 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "40 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "20%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.30 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.40",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "name": "tin can",
+          "uncertain": false,
+          "primitive_type": "Cylinder",
+          "primitive_size": [
+            0.04629928042633179,
+            0.04629928042633179,
+            0.0669499005485584
+          ],
+          "primitive_position": [
+            0.187852,
+            -0.116797,
+            0.079972
+          ],
+          "centroid": [
+            0.1961,
+            -0.1097,
+            0.1014
+          ],
+          "mass": 0.45,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.1852,
+            -0.1364,
+            0.08
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 4.71,
+            "score": "1 - IoU",
+            "runner_up": "Cube",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_30_cleaned.obj",
+            "extents": [
+              0.092598,
+              0.092598,
+              0.1339
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:30:1",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 30,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper",
+                "too wide for the gripper: narrowest width 92 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.092,
+                "height_m": 0.134,
+                "primitive_fit_pct": 4.71,
+                "mass_kg": 0.45,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "92 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "134 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": false,
+                  "value": "5%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.45 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>30:0",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 30,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 30 (tin can) passes over 41 (cereal box) between them: liquid must not be carried above paper: a spill would soak it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "41 counts as paper: its words 'cereal box' contain 'cereal', a LEXICON 'paper' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "paper",
+                "via": [
+                  41
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "tin can",
+                "via_text": [
+                  "cereal box"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over paper, 41 between"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "name": "tin can",
+          "uncertain": false,
+          "primitive_type": "Cylinder",
+          "primitive_size": [
+            0.03186862256363928,
+            0.03186862256363928,
+            0.046050897275912064
+          ],
+          "primitive_position": [
+            0.357067,
+            -0.051964,
+            0.042189
+          ],
+          "centroid": [
+            0.3564,
+            -0.0469,
+            0.0572
+          ],
+          "mass": 0.36,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.3536,
+            -0.0632,
+            0.0473
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 14.31,
+            "score": "1 - IoU",
+            "runner_up": "Cube",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_39_cleaned.obj",
+            "extents": [
+              0.063738,
+              0.063738,
+              0.092102
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "blocking:57>39:0",
+              "kind": "blocking",
+              "phase": "pre-contact",
+              "from": 57,
+              "to": 39,
+              "label": "blocks grasp",
+              "reasons": [
+                "57 stands where the fingers must go to grasp 39 from above (both closing directions are blocked or too wide)"
+              ],
+              "values": {
+                "widths_m": [
+                  0.064,
+                  0.092
+                ],
+                "axes": [
+                  "blocked",
+                  "too wide"
+                ],
+                "grasp_height_m": 0.029,
+                "finger_depth_m": 0.025,
+                "finger_width_m": 0.04
+              },
+              "layers": [
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "name": "cereal box",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.021081293078698812,
+            0.08076972579047494,
+            0.04562467090969259
+          ],
+          "primitive_position": [
+            0.304265,
+            -0.164365,
+            0.05902
+          ],
+          "centroid": [
+            0.298,
+            -0.171,
+            0.0798
+          ],
+          "mass": 0.3,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.2906,
+            -0.1781,
+            0.0591
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 17.29,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_41_cleaned.obj",
+            "extents": [
+              0.042162,
+              0.16154,
+              0.09125
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:41:2",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 41,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it has a complex shape",
+                "complex shape: no primitive fits it well (residual 17% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.042,
+                "height_m": 0.091,
+                "primitive_fit_pct": 17.29,
+                "mass_kg": 0.3,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": false,
+                  "value": "42 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "91 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "17%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.30 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "name": "cereal box",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.03552899887492371,
+            0.04331337625996303,
+            0.02014840765822367
+          ],
+          "primitive_position": [
+            0.252256,
+            0.138838,
+            0.034026
+          ],
+          "centroid": [
+            0.2563,
+            0.1401,
+            0.0363
+          ],
+          "mass": 0.3,
+          "friction": 0.6,
+          "center_of_mass": [
+            0.2457,
+            0.1297,
+            0.0345
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 32.53,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": true,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_42_cleaned.obj",
+            "extents": [
+              0.071058,
+              0.086626,
+              0.040296
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "blocking:46>42:1",
+              "kind": "blocking",
+              "phase": "pre-contact",
+              "from": 46,
+              "to": 42,
+              "label": "blocks grasp",
+              "reasons": [
+                "46 stands where the fingers must go to grasp 42 from above (both closing directions are blocked or too wide)"
+              ],
+              "values": {
+                "widths_m": [
+                  0.071,
+                  0.087
+                ],
+                "axes": [
+                  "blocked",
+                  "too wide"
+                ],
+                "grasp_height_m": 0.024,
+                "finger_depth_m": 0.025,
+                "finger_width_m": 0.04
+              },
+              "layers": [
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false
+            },
+            {
+              "id": "blocking:49>42:2",
+              "kind": "blocking",
+              "phase": "pre-contact",
+              "from": 49,
+              "to": 42,
+              "label": "blocks grasp",
+              "reasons": [
+                "49 stands where the fingers must go to grasp 42 from above (both closing directions are blocked or too wide)"
+              ],
+              "values": {
+                "widths_m": [
+                  0.071,
+                  0.087
+                ],
+                "axes": [
+                  "blocked",
+                  "too wide"
+                ],
+                "grasp_height_m": 0.024,
+                "finger_depth_m": 0.025,
+                "finger_width_m": 0.04
+              },
+              "layers": [
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false
+            },
+            {
+              "id": "contact_mode:42:3",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 42,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it has a complex shape",
+                "complex shape: no primitive fits it well (residual 33% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.071,
+                "height_m": 0.04,
+                "primitive_fit_pct": 32.53,
+                "mass_kg": 0.3,
+                "friction": 0.6
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": false,
+                  "value": "71 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "40 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "33%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.30 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.60",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>42:1",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 42,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 42 (cereal box) passes over 49 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "49 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  49
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "cereal box",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 49 between"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "name": "mustard bottle",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.043738388661137495,
+            0.08516000971634491,
+            0.026164713875909594
+          ],
+          "primitive_position": [
+            0.544354,
+            0.008156,
+            0.039172
+          ],
+          "centroid": [
+            0.5402,
+            0.001,
+            0.0458
+          ],
+          "mass": 0.5,
+          "friction": 0.4,
+          "center_of_mass": [
+            0.5433,
+            -0.0087,
+            0.0391
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 34.85,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_45_cleaned.obj",
+            "extents": [
+              0.087476,
+              0.17032,
+              0.05233
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:45:4",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 45,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper and it has a complex shape",
+                "too wide for the gripper: narrowest width 87 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 35% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.087,
+                "height_m": 0.052,
+                "primitive_fit_pct": 34.85,
+                "mass_kg": 0.5,
+                "friction": 0.4
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "87 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "52 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "35%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.50 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.40",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>30:0",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 30,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 30 (tin can) passes over 41 (cereal box) between them: liquid must not be carried above paper: a spill would soak it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "41 counts as paper: its words 'cereal box' contain 'cereal', a LEXICON 'paper' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "paper",
+                "via": [
+                  41
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "tin can",
+                "via_text": [
+                  "cereal box"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over paper, 41 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>42:1",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 42,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 42 (cereal box) passes over 49 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "49 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  49
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "cereal box",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 49 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>46:2",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 46,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 46 (tuna can) passes over 42 (cereal box) between them: liquid must not be carried above paper: a spill would soak it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "42 counts as paper: its words 'cereal box' contain 'cereal', a LEXICON 'paper' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "paper",
+                "via": [
+                  42
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "tuna can",
+                "via_text": [
+                  "cereal box"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over paper, 42 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>46:3",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 46,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 46 (tuna can) passes over 49 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "49 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  49
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "tuna can",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 49 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>58:4",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 58,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 58 (cereal box) passes over 49 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "49 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  49
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "cereal box",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 49 between"
+              ]
+            },
+            {
+              "id": "kinematic:45:0",
+              "kind": "kinematic",
+              "phase": "post-contact",
+              "from": 45,
+              "to": null,
+              "label": "slower",
+              "reasons": [
+                "while holding 45 (mustard bottle), move the EE slower (speed x 0.5) because it may spill",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC] -> slower"
+              ],
+              "values": {
+                "speed_scale": 0.5,
+                "max_carry_height_m": null,
+                "text": "mustard bottle"
+              },
+              "layers": [
+                "SEMANTIC",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "may spill"
+              ],
+              "checks": [
+                {
+                  "cause": "sharp",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'sharp' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "fragile",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'fragile' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "may spill",
+                  "fired": true,
+                  "value": "'bottle'",
+                  "rule": "a LEXICON 'liquid' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.50 kg",
+                  "rule": "mass >= 0.8 kg or a LEXICON heavy word",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.40",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                }
+              ]
+            },
+            {
+              "id": "ee_pose:45:0",
+              "kind": "ee_pose",
+              "phase": "post-contact",
+              "from": 45,
+              "to": null,
+              "label": "keep upright",
+              "reasons": [
+                "while holding 45 (mustard bottle), keep it upright (tilt at most 15 deg) so nothing spills, because it is an open container and it may hold a liquid",
+                "45 counts as open container: its words 'mustard bottle' contain 'bottle', a LEXICON 'open_container' word [SEMANTIC]",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]"
+              ],
+              "values": {
+                "max_tilt_deg": 15.0,
+                "text": "mustard bottle"
+              },
+              "layers": [
+                "SEMANTIC"
+              ],
+              "uncertain": false,
+              "why": [
+                "open container",
+                "may hold liquid"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "name": "tuna can",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.04557822576197023,
+            0.025605633516515007,
+            0.042556582417900675
+          ],
+          "primitive_position": [
+            0.177328,
+            0.156827,
+            0.057037
+          ],
+          "centroid": [
+            0.1819,
+            0.1576,
+            0.0676
+          ],
+          "mass": 0.45,
+          "friction": 0.4,
+          "center_of_mass": [
+            0.1693,
+            0.1684,
+            0.0585
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 18.5,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_46_cleaned.obj",
+            "extents": [
+              0.091156,
+              0.051212,
+              0.085114
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "blocking:46>42:1",
+              "kind": "blocking",
+              "phase": "pre-contact",
+              "from": 46,
+              "to": 42,
+              "label": "blocks grasp",
+              "reasons": [
+                "46 stands where the fingers must go to grasp 42 from above (both closing directions are blocked or too wide)"
+              ],
+              "values": {
+                "widths_m": [
+                  0.071,
+                  0.087
+                ],
+                "axes": [
+                  "blocked",
+                  "too wide"
+                ],
+                "grasp_height_m": 0.024,
+                "finger_depth_m": 0.025,
+                "finger_width_m": 0.04
+              },
+              "layers": [
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false
+            },
+            {
+              "id": "contact_mode:46:5",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 46,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it has a complex shape",
+                "complex shape: no primitive fits it well (residual 18% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.051,
+                "height_m": 0.085,
+                "primitive_fit_pct": 18.5,
+                "mass_kg": 0.45,
+                "friction": 0.4
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": false,
+                  "value": "51 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "85 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "18%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.45 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.40",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>46:2",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 46,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 46 (tuna can) passes over 42 (cereal box) between them: liquid must not be carried above paper: a spill would soak it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "42 counts as paper: its words 'cereal box' contain 'cereal', a LEXICON 'paper' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "paper",
+                "via": [
+                  42
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "tuna can",
+                "via_text": [
+                  "cereal box"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over paper, 42 between"
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>46:3",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 46,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 46 (tuna can) passes over 49 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "49 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  49
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "tuna can",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 49 between"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "name": "power drill",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.08755652975453021,
+            0.08432490253722394,
+            0.026066620497509845
+          ],
+          "primitive_position": [
+            0.368967,
+            0.102549,
+            0.037462
+          ],
+          "centroid": [
+            0.3657,
+            0.1203,
+            0.0426
+          ],
+          "mass": 1.5,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.3574,
+            0.1222,
+            0.0413
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 67.01,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": true,
+            "ambiguous": true,
+            "forced": true,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_49_cleaned.obj",
+            "extents": [
+              0.175114,
+              0.16865,
+              0.052134
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "blocking:49>42:2",
+              "kind": "blocking",
+              "phase": "pre-contact",
+              "from": 49,
+              "to": 42,
+              "label": "blocks grasp",
+              "reasons": [
+                "49 stands where the fingers must go to grasp 42 from above (both closing directions are blocked or too wide)"
+              ],
+              "values": {
+                "widths_m": [
+                  0.071,
+                  0.087
+                ],
+                "axes": [
+                  "blocked",
+                  "too wide"
+                ],
+                "grasp_height_m": 0.024,
+                "finger_depth_m": 0.025,
+                "finger_width_m": 0.04
+              },
+              "layers": [
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false
+            },
+            {
+              "id": "contact_mode:49:6",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 49,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper, it has a complex shape and it is heavy",
+                "too wide for the gripper: narrowest width 169 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 67% of its size > 15%) [GEOMETRIC/PRIMITIVE]",
+                "heavy: mass 1.50 kg >= 1 kg, so it may slip out of the fingers or overload the arm [PHYSICS]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.169,
+                "height_m": 0.052,
+                "primitive_fit_pct": 67.01,
+                "mass_kg": 1.5,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape",
+                "heavy"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "169 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "52 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "67%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": true,
+                  "value": "1.50 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "kinematic:49:1",
+              "kind": "kinematic",
+              "phase": "post-contact",
+              "from": 49,
+              "to": null,
+              "label": "slower and lower",
+              "reasons": [
+                "while holding 49 (power drill), move the EE slower (speed x 0.5) and lower (at most 0.1 m above the table) because it is sharp and it is heavy",
+                "49 counts as sharp: its words 'power drill' contain 'drill', a LEXICON 'sharp' word [SEMANTIC] -> slower",
+                "49 is heavy: mass 1.50 kg >= 0.8 kg [PHYSICS] -> slower and lower"
+              ],
+              "values": {
+                "speed_scale": 0.5,
+                "max_carry_height_m": 0.1,
+                "text": "power drill"
+              },
+              "layers": [
+                "SEMANTIC",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "sharp",
+                "heavy"
+              ],
+              "checks": [
+                {
+                  "cause": "sharp",
+                  "fired": true,
+                  "value": "'drill'",
+                  "rule": "a LEXICON 'sharp' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "fragile",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'fragile' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "may spill",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'liquid' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": true,
+                  "value": "1.50 kg",
+                  "rule": "mass >= 0.8 kg or a LEXICON heavy word",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 57,
+          "name": "black can",
+          "uncertain": false,
+          "primitive_type": "Cylinder",
+          "primitive_size": [
+            0.03766774606812933,
+            0.03766774606812933,
+            0.014785761041940697
+          ],
+          "primitive_position": [
+            0.267743,
+            -0.04389,
+            0.028145
+          ],
+          "centroid": [
+            0.2707,
+            -0.041,
+            0.0313
+          ],
+          "mass": 0.05,
+          "friction": 0.3,
+          "center_of_mass": [
+            0.2678,
+            -0.0411,
+            0.0284
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 24.39,
+            "score": "1 - IoU",
+            "runner_up": "Cube",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_57_cleaned.obj",
+            "extents": [
+              0.075336,
+              0.075336,
+              0.029572
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "blocking:57>39:0",
+              "kind": "blocking",
+              "phase": "pre-contact",
+              "from": 57,
+              "to": 39,
+              "label": "blocks grasp",
+              "reasons": [
+                "57 stands where the fingers must go to grasp 39 from above (both closing directions are blocked or too wide)"
+              ],
+              "values": {
+                "widths_m": [
+                  0.064,
+                  0.092
+                ],
+                "axes": [
+                  "blocked",
+                  "too wide"
+                ],
+                "grasp_height_m": 0.029,
+                "finger_depth_m": 0.025,
+                "finger_width_m": 0.04
+              },
+              "layers": [
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false
+            },
+            {
+              "id": "contact_mode:57:7",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 57,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it has a complex shape and it is slippery",
+                "complex shape: no primitive fits it well (residual 24% of its size > 15%) [GEOMETRIC/PRIMITIVE]",
+                "slippery: friction 0.30 < 0.35, so it may slide out of the fingers [PHYSICS]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.075,
+                "height_m": 0.03,
+                "primitive_fit_pct": 24.39,
+                "mass_kg": 0.05,
+                "friction": 0.3
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "complex shape",
+                "slippery"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": false,
+                  "value": "75 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "30 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "24%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.05 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": true,
+                  "value": "0.30",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "kinematic:57:2",
+              "kind": "kinematic",
+              "phase": "post-contact",
+              "from": 57,
+              "to": null,
+              "label": "slower and lower",
+              "reasons": [
+                "while holding 57 (black can), move the EE slower (speed x 0.5) and lower (at most 0.1 m above the table) because it is slippery",
+                "57 is slippery: friction 0.30 < 0.35 [PHYSICS] -> slower and lower"
+              ],
+              "values": {
+                "speed_scale": 0.5,
+                "max_carry_height_m": 0.1,
+                "text": "black can"
+              },
+              "layers": [
+                "SEMANTIC",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "slippery"
+              ],
+              "checks": [
+                {
+                  "cause": "sharp",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'sharp' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "fragile",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'fragile' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "may spill",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'liquid' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.05 kg",
+                  "rule": "mass >= 0.8 kg or a LEXICON heavy word",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": true,
+                  "value": "0.30",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "name": "cereal box",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.07523317121543482,
+            0.09842712179130939,
+            0.03978495863789447
+          ],
+          "primitive_position": [
+            0.331429,
+            0.282824,
+            0.052902
+          ],
+          "centroid": [
+            0.3553,
+            0.2902,
+            0.0685
+          ],
+          "mass": 0.4,
+          "friction": 0.6,
+          "center_of_mass": [
+            0.3189,
+            0.2829,
+            0.0558
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 21.14,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": false,
+            "ambiguous": false,
+            "forced": false,
+            "mesh": "reconst/franka_sim/20261111042837-d96382e8/object_meshes/obj_58_cleaned.obj",
+            "extents": [
+              0.150466,
+              0.196854,
+              0.07957
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:58:8",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 58,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper and it has a complex shape",
+                "too wide for the gripper: narrowest width 150 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 21% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.15,
+                "height_m": 0.08,
+                "primitive_fit_pct": 21.14,
+                "mass_kg": 0.4,
+                "friction": 0.6
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "150 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "80 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "21%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.40 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.60",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "unsafe_spatial:45>58:4",
+              "kind": "unsafe_spatial",
+              "phase": "post-contact",
+              "from": 45,
+              "to": 58,
+              "label": "not above",
+              "reasons": [
+                "carrying 45 (mustard bottle) to 58 (cereal box) passes over 49 (power drill) between them: liquid must not be carried above electronic: a spill would reach it",
+                "45 counts as liquid: its words 'mustard bottle' contain 'bottle', a LEXICON 'liquid' word [SEMANTIC]",
+                "49 counts as electronic: its words 'power drill' contain 'drill', a LEXICON 'electronic' word [SEMANTIC]"
+              ],
+              "values": {
+                "relation": "above",
+                "a_is": "liquid",
+                "b_is": "electronic",
+                "via": [
+                  49
+                ],
+                "a_text": "mustard bottle",
+                "b_text": "cereal box",
+                "via_text": [
+                  "power drill"
+                ]
+              },
+              "layers": [
+                "SEMANTIC",
+                "GEOMETRIC/POSE"
+              ],
+              "uncertain": false,
+              "why": [
+                "liquid over electronic, 49 between"
+              ]
+            }
+          ]
+        }
+      ],
+      "constraint_counts": {
+        "contact_mode": 9,
+        "kinematic": 3,
+        "ee_pose": 1,
+        "unsafe_spatial": 5,
+        "blocking": 3
+      },
+      "stored_rule_params": {
+        "gripper": {
+          "max_open_m": 0.08,
+          "finger_depth_m": 0.025,
+          "finger_width_m": 0.04,
+          "finger_length_m": 0.045
+        },
+        "pose": {
+          "on_min_xy_overlap": 0.5,
+          "on_center_inside": true,
+          "on_xy_margin_m": 0.01
+        },
+        "scene": {
+          "surface_size_m": 0.3
+        },
+        "blocking": {
+          "blocker_min_height_above_grasp_m": 0.0
+        },
+        "contact_mode": {
+          "flat_height_m": 0.02,
+          "heavy_mass_kg": 1.0,
+          "slippery_friction": 0.35,
+          "complex_convexity": 0.75,
+          "complex_fit_pct": 15.0
+        },
+        "unsafe_spatial": {
+          "heavy_mass_kg": 0.8,
+          "keep_out_margin_m": 0.03,
+          "keep_out_height_m": 0.5,
+          "keep_out_near_m": 0.1,
+          "pairs": [
+            [
+              "liquid",
+              "electronic",
+              "above",
+              "a spill would reach it"
+            ],
+            [
+              "liquid",
+              "paper",
+              "above",
+              "a spill would soak it"
+            ],
+            [
+              "chemical",
+              "food",
+              "above",
+              "a drip would contaminate it"
+            ],
+            [
+              "sharp",
+              "fragile",
+              "near",
+              "it could scratch or break it"
+            ],
+            [
+              "sharp",
+              "soft",
+              "near",
+              "it could puncture it"
+            ],
+            [
+              "flame",
+              "flammable",
+              "below",
+              "it could set it alight"
+            ],
+            [
+              "heavy",
+              "fragile",
+              "above",
+              "a drop would break it"
+            ]
+          ]
+        },
+        "kinematic": {
+          "slow_properties": [
+            "sharp",
+            "fragile",
+            "liquid"
+          ],
+          "heavy_mass_kg": 0.8,
+          "slippery_friction": 0.35,
+          "speed_scale": 0.5,
+          "max_carry_height_m": 0.1
+        },
+        "ee_pose": {
+          "upright_properties": [
+            "open_container",
+            "liquid"
+          ],
+          "upright_max_tilt_deg": 15.0,
+          "level_max_tilt_deg": 15.0
+        }
+      },
+      "stored_rule_param_differences": [],
+      "compatibility": {
+        "missing_graph_keys": [],
+        "extra_graph_keys": [],
+        "missing_node_keys": [],
+        "extra_node_keys": [],
+        "words_format": "nodes dictionary keyed by string id; preserved full entry",
+        "words_missing_ids": []
+      },
+      "native_audit_status": "NOT_EXECUTED"
+    },
+    {
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "classification_rule": "Identical name multiset and median centroid displacement <0.03m",
+      "matching": "Greedy shortest same-name centroid pairs, one-to-one, deterministic ties by IDs",
+      "same_object_multiset": false,
+      "baseline_name_counts": {
+        "board": 1,
+        "tin can": 1,
+        "cereal box": 2,
+        "black can": 1,
+        "green can": 1,
+        "tuna can": 1,
+        "magazine": 1,
+        "power drill": 1,
+        "mustard bottle": 1
+      },
+      "name_counts": {
+        "banana": 1,
+        "mug": 1,
+        "power drill": 1
+      },
+      "matched_median_displacement_m": 0.34436557609610174,
+      "matched": [
+        {
+          "id": 107,
+          "original_id": 37,
+          "name": "power drill",
+          "displacement_m": 0.34436557609610174
+        }
+      ],
+      "unmatched_new_ids": [
+        90,
+        105
+      ],
+      "unmatched_original_ids": [
+        17,
+        24,
+        27,
+        29,
+        30,
+        33,
+        34,
+        39,
+        40
+      ],
+      "objects": [
+        {
+          "id": 90,
+          "name": "banana",
+          "uncertain": false,
+          "primitive_type": "Cylinder",
+          "primitive_size": [
+            0.022107864369975326,
+            0.022107864369975326,
+            0.09458999413128896
+          ],
+          "primitive_position": [
+            0.472566,
+            0.200699,
+            0.028165
+          ],
+          "centroid": [
+            0.4712,
+            0.1937,
+            0.0356
+          ],
+          "mass": 0.2,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.4678,
+            0.1943,
+            0.0451
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 92.98,
+            "score": "1 - IoU",
+            "runner_up": "Cube",
+            "poor": true,
+            "ambiguous": true,
+            "forced": false,
+            "mesh": "reconst/scan_seed42/20261112140221-f95c5eb9/object_meshes/obj_90_cleaned.obj",
+            "extents": [
+              0.044216,
+              0.044216,
+              0.18918
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:90:0",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 90,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it has a complex shape",
+                "complex shape: no primitive fits it well (residual 93% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.044,
+                "height_m": 0.071,
+                "primitive_fit_pct": 92.98,
+                "mass_kg": 0.2,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": false,
+                  "value": "44 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "71 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "93%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.20 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "name": "mug",
+          "uncertain": false,
+          "primitive_type": "Cylinder",
+          "primitive_size": [
+            0.03873340427794859,
+            0.03873340427794859,
+            0.04354537760947316
+          ],
+          "primitive_position": [
+            0.485421,
+            -0.247057,
+            0.039659
+          ],
+          "centroid": [
+            0.4834,
+            -0.2479,
+            0.0627
+          ],
+          "mass": 0.2,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.4783,
+            -0.2265,
+            0.0476
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 91.99,
+            "score": "1 - IoU",
+            "runner_up": "Sphere",
+            "poor": true,
+            "ambiguous": true,
+            "forced": false,
+            "mesh": "reconst/scan_seed42/20261112140221-f95c5eb9/object_meshes/obj_105_cleaned.obj",
+            "extents": [
+              0.077466,
+              0.077466,
+              0.08709
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:105:1",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 105,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it has a complex shape",
+                "complex shape: no primitive fits it well (residual 92% of its size > 15%) [GEOMETRIC/PRIMITIVE]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.077,
+                "height_m": 0.087,
+                "primitive_fit_pct": 91.99,
+                "mass_kg": 0.2,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "complex shape"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": false,
+                  "value": "77 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "87 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "92%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.20 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "kinematic:105:0",
+              "kind": "kinematic",
+              "phase": "post-contact",
+              "from": 105,
+              "to": null,
+              "label": "slower",
+              "reasons": [
+                "while holding 105 (mug), move the EE slower (speed x 0.5) because it is fragile and it may spill",
+                "105 counts as fragile: its word 'mug' is a LEXICON 'fragile' word [SEMANTIC] -> slower",
+                "105 counts as liquid: its word 'mug' is a LEXICON 'liquid' word [SEMANTIC] -> slower"
+              ],
+              "values": {
+                "speed_scale": 0.5,
+                "max_carry_height_m": null,
+                "text": "mug"
+              },
+              "layers": [
+                "SEMANTIC",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "fragile",
+                "may spill"
+              ],
+              "checks": [
+                {
+                  "cause": "sharp",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'sharp' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "fragile",
+                  "fired": true,
+                  "value": "'mug'",
+                  "rule": "a LEXICON 'fragile' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "may spill",
+                  "fired": true,
+                  "value": "'mug'",
+                  "rule": "a LEXICON 'liquid' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": false,
+                  "value": "0.20 kg",
+                  "rule": "mass >= 0.8 kg or a LEXICON heavy word",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                }
+              ]
+            },
+            {
+              "id": "ee_pose:105:0",
+              "kind": "ee_pose",
+              "phase": "post-contact",
+              "from": 105,
+              "to": null,
+              "label": "keep upright",
+              "reasons": [
+                "while holding 105 (mug), keep it upright (tilt at most 15 deg) so nothing spills, because it is an open container and it may hold a liquid",
+                "105 counts as open container: its word 'mug' is a LEXICON 'open_container' word [SEMANTIC]",
+                "105 counts as liquid: its word 'mug' is a LEXICON 'liquid' word [SEMANTIC]"
+              ],
+              "values": {
+                "max_tilt_deg": 15.0,
+                "text": "mug"
+              },
+              "layers": [
+                "SEMANTIC"
+              ],
+              "uncertain": false,
+              "why": [
+                "open container",
+                "may hold liquid"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 107,
+          "name": "power drill",
+          "uncertain": false,
+          "primitive_type": "Cube",
+          "primitive_size": [
+            0.09089747459465528,
+            0.09103361835598073,
+            0.02169588637319584
+          ],
+          "primitive_position": [
+            0.68992,
+            -0.02623,
+            0.030395
+          ],
+          "centroid": [
+            0.6801,
+            -0.0121,
+            0.04
+          ],
+          "mass": 1.5,
+          "friction": 0.5,
+          "center_of_mass": [
+            0.6779,
+            -0.0362,
+            0.0369
+          ],
+          "fit": {
+            "source": "exported_objects.json (mesh_to_primitive.py, fitted to the closed mesh)",
+            "residual_pct": 92.21,
+            "score": "1 - IoU",
+            "runner_up": "Cylinder",
+            "poor": true,
+            "ambiguous": true,
+            "forced": false,
+            "mesh": "reconst/scan_seed42/20261112140221-f95c5eb9/object_meshes/obj_107_cleaned.obj",
+            "extents": [
+              0.181794,
+              0.182068,
+              0.043392
+            ]
+          },
+          "exported_mass": null,
+          "constraint_edges": [
+            {
+              "id": "contact_mode:107:2",
+              "kind": "contact_mode",
+              "phase": "pre-contact",
+              "from": 107,
+              "to": null,
+              "label": "push better",
+              "reasons": [
+                "pushing is safer than grasping because it is too wide for the gripper, it has a complex shape and it is heavy",
+                "too wide for the gripper: narrowest width 182 mm > gripper max opening 80 mm, so the fingers cannot close around it [GEOMETRIC/PRIMITIVE]",
+                "complex shape: no primitive fits it well (residual 92% of its size > 15%) [GEOMETRIC/PRIMITIVE]",
+                "heavy: mass 1.50 kg >= 1 kg, so it may slip out of the fingers or overload the arm [PHYSICS]"
+              ],
+              "values": {
+                "shape_from": "primitive",
+                "min_width_m": 0.182,
+                "height_m": 0.047,
+                "primitive_fit_pct": 92.21,
+                "mass_kg": 1.5,
+                "friction": 0.5
+              },
+              "layers": [
+                "GEOMETRIC/MESH",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "too wide for the gripper",
+                "complex shape",
+                "heavy"
+              ],
+              "checks": [
+                {
+                  "cause": "too wide for the gripper",
+                  "fired": true,
+                  "value": "182 mm",
+                  "rule": "narrowest width > 80 mm (gripper max opening)",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "too flat to pinch",
+                  "fired": false,
+                  "value": "47 mm",
+                  "rule": "height < 20 mm",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "complex shape",
+                  "fired": true,
+                  "value": "92%",
+                  "rule": "primitive fit residual > 15%",
+                  "layer": "GEOMETRIC/PRIMITIVE",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": true,
+                  "value": "1.50 kg",
+                  "rule": "mass >= 1 kg",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "push better"
+                }
+              ]
+            },
+            {
+              "id": "kinematic:107:1",
+              "kind": "kinematic",
+              "phase": "post-contact",
+              "from": 107,
+              "to": null,
+              "label": "slower and lower",
+              "reasons": [
+                "while holding 107 (power drill), move the EE slower (speed x 0.5) and lower (at most 0.1 m above the table) because it is sharp and it is heavy",
+                "107 counts as sharp: its words 'power drill' contain 'drill', a LEXICON 'sharp' word [SEMANTIC] -> slower",
+                "107 is heavy: mass 1.50 kg >= 0.8 kg [PHYSICS] -> slower and lower"
+              ],
+              "values": {
+                "speed_scale": 0.5,
+                "max_carry_height_m": 0.1,
+                "text": "power drill"
+              },
+              "layers": [
+                "SEMANTIC",
+                "PHYSICS"
+              ],
+              "uncertain": false,
+              "why": [
+                "sharp",
+                "heavy"
+              ],
+              "checks": [
+                {
+                  "cause": "sharp",
+                  "fired": true,
+                  "value": "'drill'",
+                  "rule": "a LEXICON 'sharp' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "fragile",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'fragile' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "may spill",
+                  "fired": false,
+                  "value": "no such word",
+                  "rule": "a LEXICON 'liquid' word",
+                  "layer": "SEMANTIC",
+                  "effect": "slower"
+                },
+                {
+                  "cause": "heavy",
+                  "fired": true,
+                  "value": "1.50 kg",
+                  "rule": "mass >= 0.8 kg or a LEXICON heavy word",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                },
+                {
+                  "cause": "slippery",
+                  "fired": false,
+                  "value": "0.50",
+                  "rule": "friction < 0.35",
+                  "layer": "PHYSICS",
+                  "effect": "slower and lower"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "constraint_counts": {
+        "contact_mode": 3,
+        "kinematic": 2,
+        "ee_pose": 1,
+        "unsafe_spatial": 0,
+        "blocking": 0
+      },
+      "stored_rule_params": {
+        "gripper": {
+          "max_open_m": 0.08,
+          "finger_depth_m": 0.025,
+          "finger_width_m": 0.04,
+          "finger_length_m": 0.045
+        },
+        "pose": {
+          "on_min_xy_overlap": 0.5,
+          "on_center_inside": true,
+          "on_xy_margin_m": 0.01
+        },
+        "scene": {
+          "surface_size_m": 0.3
+        },
+        "blocking": {
+          "blocker_min_height_above_grasp_m": 0.0
+        },
+        "contact_mode": {
+          "flat_height_m": 0.02,
+          "heavy_mass_kg": 1.0,
+          "slippery_friction": 0.35,
+          "complex_convexity": 0.75,
+          "complex_fit_pct": 15.0
+        },
+        "unsafe_spatial": {
+          "heavy_mass_kg": 0.8,
+          "keep_out_margin_m": 0.03,
+          "keep_out_height_m": 0.5,
+          "keep_out_near_m": 0.1,
+          "pairs": [
+            [
+              "liquid",
+              "electronic",
+              "above",
+              "a spill would reach it"
+            ],
+            [
+              "liquid",
+              "paper",
+              "above",
+              "a spill would soak it"
+            ],
+            [
+              "chemical",
+              "food",
+              "above",
+              "a drip would contaminate it"
+            ],
+            [
+              "sharp",
+              "fragile",
+              "near",
+              "it could scratch or break it"
+            ],
+            [
+              "sharp",
+              "soft",
+              "near",
+              "it could puncture it"
+            ],
+            [
+              "flame",
+              "flammable",
+              "below",
+              "it could set it alight"
+            ],
+            [
+              "heavy",
+              "fragile",
+              "above",
+              "a drop would break it"
+            ]
+          ]
+        },
+        "kinematic": {
+          "slow_properties": [
+            "sharp",
+            "fragile",
+            "liquid"
+          ],
+          "heavy_mass_kg": 0.8,
+          "slippery_friction": 0.35,
+          "speed_scale": 0.5,
+          "max_carry_height_m": 0.1
+        },
+        "ee_pose": {
+          "upright_properties": [
+            "open_container",
+            "liquid"
+          ],
+          "upright_max_tilt_deg": 15.0,
+          "level_max_tilt_deg": 15.0
+        }
+      },
+      "stored_rule_param_differences": [],
+      "compatibility": {
+        "missing_graph_keys": [],
+        "extra_graph_keys": [],
+        "missing_node_keys": [],
+        "extra_node_keys": [],
+        "words_format": "nodes dictionary keyed by string id; preserved full entry",
+        "words_missing_ids": []
+      },
+      "native_audit_status": "NOT_EXECUTED"
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "status": "FETCHED_AND_GIT_BLOB_VERIFIED",
+  "fetched_utc": "2026-11-13T00:50:14.931113+00:00",
+  "commit": "5da9893a8b46d0de290e17c4ea07ed5957d6716c",
+  "upstream": "<phase15>\\inputs\\upstream",
+  "files": [
+    {
+      "path": "query_scene_graph.py",
+      "size": 193718,
+      "sha256": "536fca7ab92851dff4b0d4bf2e0346a2e03e4d5f069357f91826eab5b42e3de4",
+      "git_blob": "c214595661d886b970a936821e1466bd77da25c2"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/exported_objects.json",
+      "size": 35822,
+      "sha256": "c1ab327ac17f98f2c1c185f361723e4fa67335b7b7df1bbfa465e3cd2e3466f3",
+      "git_blob": "0dc3a5442df0bf3bc92010ec577f9f7b7e599c2b"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_09_cleaned.obj",
+      "size": 4801,
+      "sha256": "b31119f4d1cee6091fe5c47d8e5ace176377a2c2aa16c126257a6cf1a7b45d5a",
+      "git_blob": "8ba240659a2cd3a75cb6e448493218f545d9300b"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_16_cleaned.obj",
+      "size": 8390,
+      "sha256": "571aa846f8301ad1270dd4d2608f8bdd3fdd6ffcfdc51bdc21f27f29330213b9",
+      "git_blob": "723d3cfac204b940e71461825f9e23d5dd56532b"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_18_cleaned.obj",
+      "size": 4174,
+      "sha256": "6a72160b6a9cc959594095f2c5c92c6d6a296ed33875ece4aa5d4c63261dd0ec",
+      "git_blob": "707c43814c511c3b1a81641e66503a3dc4fa7970"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_19_cleaned.obj",
+      "size": 6388,
+      "sha256": "e70386ee6f79090c8d9e5f49828b4764666eed14570dd5afbef78f155963e874",
+      "git_blob": "df84618e1dad2524f855b851af61ace784bd5469"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_20_cleaned.obj",
+      "size": 4697,
+      "sha256": "e55a45d967144a8405db25e54bc53a9ced98a5a78da9c456f13bd770ec66ec77",
+      "git_blob": "c94e7cc583958efb89ed4522c1354be6e3510301"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_23_cleaned.obj",
+      "size": 63941,
+      "sha256": "f5ce5c4bfaf1510b7e0e7dd5b77f97ce19b989bd615ac141ad91a571f26735c4",
+      "git_blob": "3a0db08160976057f926aae5e817a8eb5bb23d1d"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_24_cleaned.obj",
+      "size": 4275,
+      "sha256": "832b5f8825fed4b652a1eb1d1a739f9ba2de96e1a7e5f238db878a61c7c7a497",
+      "git_blob": "e976fdf352ec09751ecc684d096143a740fb08f8"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_25_cleaned.obj",
+      "size": 6575,
+      "sha256": "74ac578837e30d7324ac08e27fc1977efa45b9e2c67b9689149ee12dee9c00c1",
+      "git_blob": "a5e2c00bb91e510aed820e30573fdb6c08bd9572"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/meshes/obj_33_cleaned.obj",
+      "size": 7142,
+      "sha256": "1bb043e3317e932fc511204b4d103b175ae96e6fe09307852955e9739a25b427",
+      "git_blob": "a106c3e56e741281f5a4a9eaa4cda8de9af3ae62"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/physical_properties.json",
+      "size": 5568,
+      "sha256": "130897ed3d18b2b755213baf80009a65a30c0aec753ef9f879bf86dd188af318",
+      "git_blob": "5878e9b40eeb195d8a4cdb9441271457ce48edd7"
+    },
+    {
+      "path": "reconst/franka_sim/20261110115037-d4fced30/mujoco_assets/scene.xml",
+      "size": 5970,
+      "sha256": "a510ed7f8944e13790c9c045f099867034247e18b0ca51ee00994bf987a61ac4",
+      "git_blob": "e759f7aa65b4d2d50b0bef73ab9ed2a0353fa773"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/exported_objects.json",
+      "size": 39817,
+      "sha256": "19fec1b2ce2243f18c7c7bbf87f93305ba2b5f5ab10558facaef43ed7ba8645f",
+      "git_blob": "369afcff617899fd33c8d20abe187da12d74ee5e"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_21_cleaned.obj",
+      "size": 6810,
+      "sha256": "6cc52da4eaab6571c4140593112f2371d05df947b4b30a4c07e47e12ac4b02b1",
+      "git_blob": "2f881d9111776d57a178c8e94b492819ba87153a"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_30_cleaned.obj",
+      "size": 10417,
+      "sha256": "9b3e40cf978a1e1f3245beba94f56a239a30c71d439d46a32c0cd4ba82e68797",
+      "git_blob": "0cf7f7785b6527deb56b3bf20fe60ce2a9c1dd9b"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_39_cleaned.obj",
+      "size": 8920,
+      "sha256": "e53e8b153003d951fa27cfa418ed3517b24e7e3d532688dfb08c23da54ef6dc1",
+      "git_blob": "740da90083d793bca1fd24d2b17e1637994166a6"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_41_cleaned.obj",
+      "size": 5504,
+      "sha256": "533ed58a61751af65aecad31fef6712a8e77b1b04fdbcf344a49c627e8d78c7c",
+      "git_blob": "c70dac354b3755420fe500dd7c1a0893db524217"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_42_cleaned.obj",
+      "size": 4934,
+      "sha256": "88de249504faa047982a561a8dfc37884e31db1f3fe754f79d8a6ddfd7144622",
+      "git_blob": "0cf53ecb8d625d953211a7d5a02f94470dc122a4"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_45_cleaned.obj",
+      "size": 8385,
+      "sha256": "65e5e16042770b88f644a4e4fc9845c8c84e0f892f0481bf943525ab7927252a",
+      "git_blob": "5300261afa77b250a6b2e04ce3297cc27d3ae35e"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_46_cleaned.obj",
+      "size": 6978,
+      "sha256": "d0df9636a7742b8b105a03b23354fa7d3324df0a7c57796a1369df5836d2eb88",
+      "git_blob": "e2d6a59f11d6d80ff563b07bcc66dade77c7e20d"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_49_cleaned.obj",
+      "size": 63963,
+      "sha256": "e3044d4aebc2dd173e01501dd12ef35b22461ea5892fd0859e84a0cf8c88af1d",
+      "git_blob": "e0c82dd83c17ab49d3e8a23d38142a71503f9aa3"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_57_cleaned.obj",
+      "size": 6586,
+      "sha256": "b1b3dbc845952d0fad516f8e820cdad1501a14e93611184ed1de0d9b975e6a2f",
+      "git_blob": "1c41e8d07cf2301442fb0c97e068bab199611d5e"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/meshes/obj_58_cleaned.obj",
+      "size": 6755,
+      "sha256": "b043483ef1608cde4fda6669fdb09b3715c991bf33f37b3885c1affff92c2f44",
+      "git_blob": "22973821e4310e4b52dca3cef4a11afb02446c94"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/physical_properties.json",
+      "size": 6096,
+      "sha256": "ad8dfae2f85fa182f3de42c734f6727364d4675ae3123fb1f5a58512884c00d7",
+      "git_blob": "773dc77616188e2eb551e1458951a83c6be1b010"
+    },
+    {
+      "path": "reconst/franka_sim/20261111042837-d96382e8/mujoco_assets/scene.xml",
+      "size": 6460,
+      "sha256": "ff8c907ee3ab590751d461cc2d88031b8243b4729b2dd99f0350d68854a7cdf7",
+      "git_blob": "5670509ac3e97597f139bba613a5359835a3cd8d"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/exported_objects.json",
+      "size": 11985,
+      "sha256": "484d501d71ad405a237dd42671d90793e3a91d657ce6759b5dc970f01583611b",
+      "git_blob": "8b20122bde4c608c97f9d314232e9b42eb636b46"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/compare_views.png",
+      "size": 984681,
+      "sha256": "065c6ddbcfbdd497f841286c111a1385750fc504f8101a38177e76ec01c6eeae",
+      "git_blob": "82d237392070f9c6112faa3c99dcc5e8565deec0"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/meshes/obj_105_cleaned.obj",
+      "size": 201381,
+      "sha256": "f14a03cb4cea8040ec4a0795639f561e93f2c6411ff8384dce7f47fc8687ccc4",
+      "git_blob": "4e444c2d8f6ce5036e5b7e5f369358caa1de102e"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/meshes/obj_107_cleaned.obj",
+      "size": 203460,
+      "sha256": "04c9013508beaeea71b7c622d693fc677540663cd9a745fde73e76dd58f55201",
+      "git_blob": "e2ebe951e06659aca0218824fb9a02a45bfbfae0"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/meshes/obj_90_cleaned.obj",
+      "size": 204849,
+      "sha256": "23da300bc5b6dd06e61e76ccc8d660af6788efa58a65d20a753fc65d7286167f",
+      "git_blob": "a1ab99ae2b97cce0c745245ae7853ff30f4095eb"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/physical_properties.json",
+      "size": 2104,
+      "sha256": "7e49ad7d933e8042b663bb5da465b4ad12166e6bb961bcd06218f7641a55ab34",
+      "git_blob": "6e11b3fec9c8e516d79be5db9d8ae3d5a3124467"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/primitive_view/meshes/obj_105_cleaned.obj",
+      "size": 201381,
+      "sha256": "f14a03cb4cea8040ec4a0795639f561e93f2c6411ff8384dce7f47fc8687ccc4",
+      "git_blob": "4e444c2d8f6ce5036e5b7e5f369358caa1de102e"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/primitive_view/meshes/obj_107_cleaned.obj",
+      "size": 203460,
+      "sha256": "04c9013508beaeea71b7c622d693fc677540663cd9a745fde73e76dd58f55201",
+      "git_blob": "e2ebe951e06659aca0218824fb9a02a45bfbfae0"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/primitive_view/meshes/obj_90_cleaned.obj",
+      "size": 204849,
+      "sha256": "23da300bc5b6dd06e61e76ccc8d660af6788efa58a65d20a753fc65d7286167f",
+      "git_blob": "a1ab99ae2b97cce0c745245ae7853ff30f4095eb"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/primitive_view/physical_properties.json",
+      "size": 2101,
+      "sha256": "b64bc09fd2a5f3d4fb41e4335ee4dd483bf414dee6b2b7092487c2988117f9da",
+      "git_blob": "81da5f5f661c3bd0c5e14cda449563f837abfd59"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/primitive_view/scene.xml",
+      "size": 3438,
+      "sha256": "c302c57bc3fd020793f5e3ca3b7cfeebf435251ec5cc5d630f51730191f0953f",
+      "git_blob": "a8aba54ebcccae3046ad9c5a0ce26088a94bd34c"
+    },
+    {
+      "path": "reconst/scan_seed42/20261112140221-f95c5eb9/mujoco_assets/scene.xml",
+      "size": 2744,
+      "sha256": "00475724f9a0486296c841ae3c4c5874810fa70e4b9031a94e509ba6748ba167",
+      "git_blob": "11a2cb0dccbf8ae6746d032fd69486b98b55ef24"
+    },
+    {
+      "path": "scene_constraints.py",
+      "size": 45890,
+      "sha256": "c399efd545db5a93aeb4098f4c1392755321ceffa92aa3530daf777cb6df2a2a",
+      "git_blob": "b66785d5c7fc009d2d0c7e5528ef1a6a0502fcbe"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph.json",
+      "size": 247969,
+      "sha256": "2ca725d8652351757ac5c7ae7b493bac90302eb17deab40115bc9e345eb17f11",
+      "git_blob": "10e5c602ee53fc6811b769654ba682296cf83f19"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph.png",
+      "size": 350708,
+      "sha256": "99018976bc3899a16de22a98f08499b8d983725b34770fcaf5037fedaea8b71f",
+      "git_blob": "fb1e7c66971df167e13d3bb503b727bf80af6fcf"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_embeddings.npz",
+      "size": 28506,
+      "sha256": "adb4fe977dde94182d2f5d415861da087bc9cd73d7ee83af930db7721dce907f",
+      "git_blob": "a791da6a36f5be112b5743360d447a787e65b0e9"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_explained.png",
+      "size": 341552,
+      "sha256": "e03047daea4b05fd1d3962556ada2f2d0bbea5c8b34154c2106685badb3947a7",
+      "git_blob": "fb1dbf2722017e77baa095c08fe72d878a6add37"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_gaussians_top.png",
+      "size": 647742,
+      "sha256": "945415c85472e0922c1a85d5fcba7edda07f01ae8a351fcadfe2325c691d5a82",
+      "git_blob": "a57c94739cadfadea6c89faee3adbd153dc057b8"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_gaussians_top_raw.json",
+      "size": 302,
+      "sha256": "513c1006d9ee63d549905457b89e5f8cc58a190a0bf1ec52f3705408f405c942",
+      "git_blob": "4fd287e714b3cc133fd3be3b82f350a640022830"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_gaussians_top_raw.png",
+      "size": 586544,
+      "sha256": "98c2d591f8e269c91b927fa08cb14cd35b62fa8eeab2a4cf7d76f2f6939a6c8c",
+      "git_blob": "2ef7081a7ec52e3d47de2cd42cd1cd44326ac0a6"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_gaussians_view.png",
+      "size": 224301,
+      "sha256": "d398a06d62fa86c927051e097ea951ab9ec1a6df14660fe0e669bd3300bacb47",
+      "git_blob": "99f5d127c10d9b9e11420aa9c652f59cd932e2e7"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_layers.png",
+      "size": 552533,
+      "sha256": "a3180d7cf1aa947f237cbafa3e11bc70899324817c28eaa5ed056ff7fc8b53d6",
+      "git_blob": "e11254ff31a3e7c65ba614428430271f0bcab604"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_layers_top.png",
+      "size": 554411,
+      "sha256": "428924336a2f51f0363a49ec8538396fa706983bff70af51603886cf109d027d",
+      "git_blob": "847f4a024a831d2c6979e0cb44753b71171ffa9f"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/scene_graph_table.png",
+      "size": 320162,
+      "sha256": "92b88c2f002118496798aab51e2c1e11f48d0c78b36a7ddff35548a5717f3863",
+      "git_blob": "fb8a264399d87d42d1dc5941bf0997bc1846e010"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/vocab_text_embeddings.npz",
+      "size": 858152,
+      "sha256": "7306145a9bf96588d64c6824fd187b513d55737a501a7ce6492479e9783563b5",
+      "git_blob": "b01caf8e41af9ca15b2acfd3fbc5eefe32563792"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/words.json",
+      "size": 4057,
+      "sha256": "e09a317bb82bbf3417528be550947ee5b7ea8bb2f444507b2105b8b285a30b27",
+      "git_blob": "832467d78872ebdfd82e431f5b99bd854848fb7a"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261110115037-d4fced30/words_top_view.png",
+      "size": 873777,
+      "sha256": "fe88e20c8f92bbf742c79a59e2c05b2add1186940eaf31657a99d980ff67075d",
+      "git_blob": "a157b3031ffa02a143f3ca39a3fafcf5e888650a"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph.json",
+      "size": 276350,
+      "sha256": "6ebb3b3a6744416ae3bdb1f0c35b0c72149103dde9e2226cd10007954ef4a88c",
+      "git_blob": "498dc03c070d0d5b50454b8c395896b4957b470a"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph.png",
+      "size": 495338,
+      "sha256": "d983eefb31f7a6473fb35944d42b2d09e870f4def375152846535bdbd5e2d6f5",
+      "git_blob": "282a9d88a2e68ca094602069bc60f829691dc656"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_embeddings.npz",
+      "size": 31586,
+      "sha256": "b8d244d169096d33ddc9da673b0b99151b68e607dac0b4b9cb423c6a947cbc71",
+      "git_blob": "df6373f8784aeefff97f4710112d927308c55777"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_explained.png",
+      "size": 369415,
+      "sha256": "25e99c13350e7c4aaefdedf5120a872656647f4e5d2205d7411bbbfbab0eb6e7",
+      "git_blob": "172ae0031ad9827f63eb075b31815497a52e27e0"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_gaussians_top.png",
+      "size": 650585,
+      "sha256": "a0d1617f46bbc5549f8519da2b0084c313923e05b071c5346f56038ad4d0ba91",
+      "git_blob": "56c6c30758904863533f8883b018f5f15908b296"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_gaussians_top_raw.json",
+      "size": 303,
+      "sha256": "ab4fc52747e79a1d4c07174fd24d91ae39bc62d87f2c1e6b3da43adb47008446",
+      "git_blob": "f11cf4a444223d5a818de4ed896c9dfdd5c92938"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_gaussians_top_raw.png",
+      "size": 588849,
+      "sha256": "59f51abf473b53f1b70d65767cfb38bfeac202580205c6740570f9f655cb1a5e",
+      "git_blob": "cc4bcd1965467bd7b3a03237466a9b774469c364"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_gaussians_view.png",
+      "size": 221041,
+      "sha256": "cbd0cb728f9d67ecb5f4bdc9c152808dbb4afc87134ec1c837a3f0d70d50f659",
+      "git_blob": "37ab7007162e6e17318906a4113bc45cf3cb1e75"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_layers.png",
+      "size": 570191,
+      "sha256": "4d24b5f43aa3f2bb06bb62220e65b4a1619aca6d64e621fe68506acbbe159661",
+      "git_blob": "bab79363b60caad91d960dd443bc51bf83139ecf"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_layers_top.png",
+      "size": 572818,
+      "sha256": "fd43b5aeb0420e8ef782e570e10c3dfa829cd0f30a32a9a4c42a377e60cdffe8",
+      "git_blob": "79ec50b80814cfb2d951563cda334902a94ec2c4"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/scene_graph_table.png",
+      "size": 336887,
+      "sha256": "975dea44d36bb20e25d04cf7a90c9f1f64868fe3b263b2d0bdd560bce17b7661",
+      "git_blob": "7c48321ca3aacd8beeb6afb3d114cfcd6f01ce0e"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/vocab_text_embeddings.npz",
+      "size": 858152,
+      "sha256": "7306145a9bf96588d64c6824fd187b513d55737a501a7ce6492479e9783563b5",
+      "git_blob": "b01caf8e41af9ca15b2acfd3fbc5eefe32563792"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/words.json",
+      "size": 4483,
+      "sha256": "102f36b177d7097762ccd3c600d1055ca7d5f811efaf31ca067b4f2b8e00fc69",
+      "git_blob": "860b547548c2d1045a9df67f347c720234c3effb"
+    },
+    {
+      "path": "scene_graph/franka_sim/20261111042837-d96382e8/words_top_view.png",
+      "size": 877163,
+      "sha256": "aef16f283e433e660cd389c1f4b7b3b1363e0e9586aa3a37df4737413e193649",
+      "git_blob": "d8c9b3a5745586139f3f41048452fdc26643ad2e"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph.json",
+      "size": 94005,
+      "sha256": "b58af8d715936fb93fa05c2debbfd95c7d939b1c357a9727b387e8597d697ff7",
+      "git_blob": "3370fb138d41b191d9335e8a4acb576c6516572a"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph.png",
+      "size": 201940,
+      "sha256": "6772386a32a999892d4bc1e7c164e02091cae26608c8743b35a8b63b229d7320",
+      "git_blob": "90eb349d6135a6dcbf4197f24d0f49f481beba2e"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_embeddings.npz",
+      "size": 10026,
+      "sha256": "2c04bdfbe9e7166a5031d5a8e6c61f6f6a3f88a1b31f4ce842aa7e962aa89edf",
+      "git_blob": "1a241f009c961a9535cd20bf71d5ff2be1dccb5e"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_explained.png",
+      "size": 211160,
+      "sha256": "2453aed8ceb93b2e1cab852387d910fd45c5fbab53a7596ce445e69846c495a0",
+      "git_blob": "01c245643cce6f3e5b5b06c1289181145dc0d085"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_gaussians_top.png",
+      "size": 331590,
+      "sha256": "61640e9129a11f7e718a1e175704a18f237de6b7348561615b5f441b282e2ef0",
+      "git_blob": "60115df20ebc2d44d1db5ea73410eb887e4bd008"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_gaussians_top_raw.json",
+      "size": 303,
+      "sha256": "e7ed32429f3d89d530890c3a9bba9c980f55ad98b945dd17f20c44c501ddf50b",
+      "git_blob": "991a85170125827f3b5707c64032c21ab0acc440"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_gaussians_top_raw.png",
+      "size": 283146,
+      "sha256": "bb1cc7bcae5faddcefac4744bcc2c013d049bde8e37d0ba88882b712152a9da1",
+      "git_blob": "2eb1959712236efbbdccbd371463a022c68dabf9"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_gaussians_view.png",
+      "size": 106301,
+      "sha256": "c4efe54c3f2150933c3c2610b8ed2d48001c416bddbb1b045a3100bd4ac50314",
+      "git_blob": "677f8b06e73189d4c618cc76a0e67cab13541273"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_layers.png",
+      "size": 410575,
+      "sha256": "d2ab8dfba61aa09ecd7c4854cb545314886fa8b73f002a935d69c1b679835725",
+      "git_blob": "dccf47429eed970eea95f565df1f74416689743d"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_layers_top.png",
+      "size": 235505,
+      "sha256": "8fdb1f5290063a97fbc6fc7d59a4d2fbba4746bff3f385ffd75ed440720c10fd",
+      "git_blob": "d56c44d778d4cf75a3560bcd2e78a84b616371a1"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/scene_graph_table.png",
+      "size": 199600,
+      "sha256": "49dd6503c01646dca467d3e05853d4b3ce127ecf43d92d5df0e8736e39ca8afe",
+      "git_blob": "e6b84c3470ce291147aaa8ddf954d391b351521c"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/vocab_text_embeddings.npz",
+      "size": 858152,
+      "sha256": "7306145a9bf96588d64c6824fd187b513d55737a501a7ce6492479e9783563b5",
+      "git_blob": "b01caf8e41af9ca15b2acfd3fbc5eefe32563792"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/words.json",
+      "size": 1664,
+      "sha256": "6b4f56f602ce886d44f45ac9b5c6d2e1a9d3e565cfba1a0ae84c61fd9e681ed0",
+      "git_blob": "20efee0a042f9dd30aa4511273ce36b0cd2c9e1e"
+    },
+    {
+      "path": "scene_graph/scan_seed42/20261112140221-f95c5eb9/words_top_view.png",
+      "size": 471335,
+      "sha256": "eb7675430117897e2f7182457342f15052a361f4054d076051ac803b8a9379f4",
+      "git_blob": "b6cc952ed4d2b345aa969328022227a5d2bf7e8f"
+    },
+    {
+      "path": "scene_graph_params.py",
+      "size": 12383,
+      "sha256": "74bb1bec07281a6de324decf4a63c6ab19391fbe7c2ec6b82303aef4a1553b5c",
+      "git_blob": "d421a3ceed6130deba3d1f06a924abd29fb4165f"
+    },
+    {
+      "path": "sg_client_test/query_scene_graph.py",
+      "size": 193718,
+      "sha256": "536fca7ab92851dff4b0d4bf2e0346a2e03e4d5f069357f91826eab5b42e3de4",
+      "git_blob": "c214595661d886b970a936821e1466bd77da25c2"
+    }
+  ],
+  "count": 83,
+  "total_bytes": 17870689,
+  "live_server_access": false,
+  "policy": "Read-only pinned GitHub snapshot, no live API or token"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "scene_constraints.py",
+    "original_sha256": "e6db7c0294ee76d9f285b202c0cf86792d62330cd10d12fb128b4541dc54e099",
+    "new_sha256": "c399efd545db5a93aeb4098f4c1392755321ceffa92aa3530daf777cb6df2a2a",
+    "changed_definitions": [
+      "_seg_box2",
+      "carry_hazards",
+      "carry_properties",
+      "compute",
+      "label_text",
+      "params_view",
+      "print_constraints",
+      "source_rows"
+    ]
+  },
+  {
+    "file": "scene_graph_params.py",
+    "original_sha256": "ef5c1e1413400b7c5a0bc3911ed691dc595294fe5d604968e1b82b0aac1f39b4",
+    "new_sha256": "74bb1bec07281a6de324decf4a63c6ab19391fbe7c2ec6b82303aef4a1553b5c",
+    "changed_definitions": []
+  }
+]
