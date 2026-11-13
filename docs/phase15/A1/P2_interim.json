@@ -1,0 +1,81 @@
+{
+  "status": "VERIFIED",
+  "P2": {
+    "denominator": 6,
+    "first": "SCOOP-LM",
+    "second": "GELATO-native",
+    "first_success": 5,
+    "second_success": 2,
+    "both_success": 2,
+    "first_only": 3,
+    "second_only": 0,
+    "both_failure": 1,
+    "discordant_tasks": [
+      {
+        "task_id": "V8_S3_C0002",
+        "first_success": true,
+        "second_success": false
+      },
+      {
+        "task_id": "V8_S3_C0004",
+        "first_success": true,
+        "second_success": false
+      },
+      {
+        "task_id": "V8_S3_C0009",
+        "first_success": true,
+        "second_success": false
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "P3": {
+    "denominator": 6,
+    "exact": 6,
+    "refusals": 0,
+    "rows": [
+      {
+        "task_id": "V8_S3_C0000",
+        "exact": true,
+        "refusal": false,
+        "compiled_matches": true
+      },
+      {
+        "task_id": "V8_S3_C0002",
+        "exact": true,
+        "refusal": false,
+        "compiled_matches": true
+      },
+      {
+        "task_id": "V8_S3_C0004",
+        "exact": true,
+        "refusal": false,
+        "compiled_matches": true
+      },
+      {
+        "task_id": "V8_S3_C0007",
+        "exact": true,
+        "refusal": false,
+        "compiled_matches": true
+      },
+      {
+        "task_id": "V8_S3_C0009",
+        "exact": true,
+        "refusal": false,
+        "compiled_matches": true
+      },
+      {
+        "task_id": "V8_S3_C0011",
+        "exact": true,
+        "refusal": false,
+        "compiled_matches": true
+      }
+    ]
+  },
+  "actual_model_attempt_count": 12,
+  "logical_requests": 12,
+  "technical_retries": 0,
+  "prereg_sha256": "3449b1e0b9d5f162f9b66f3338ac01062b6a26363a26d5a368784f450857b255",
+  "source_sha256": "9477b608f17369e891f3259ef406be5a7e945d6bb9eccf6bab85ce0f2ef86a13",
+  "scope": "All six frozen scan tasks; shared hard extraction cache plus a separate native-format request per instruction; no resampling or semantic retry. Hybrid comparisons remain pending."
+}
