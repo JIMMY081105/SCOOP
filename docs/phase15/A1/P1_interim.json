@@ -1,0 +1,481 @@
+{
+  "status": "INDEPENDENTLY_VERIFIED_P1",
+  "P1": {
+    "denominator": 6,
+    "first": "SCOOP-ref",
+    "second": "GELATO-rule",
+    "first_success": 5,
+    "second_success": 2,
+    "both_success": 2,
+    "first_only": 3,
+    "second_only": 0,
+    "both_failure": 1,
+    "discordant_tasks": [
+      {
+        "task_id": "V8_S3_C0002",
+        "first_success": true,
+        "second_success": false
+      },
+      {
+        "task_id": "V8_S3_C0004",
+        "first_success": true,
+        "second_success": false
+      },
+      {
+        "task_id": "V8_S3_C0009",
+        "first_success": true,
+        "second_success": false
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "prereg_sha256": "3449b1e0b9d5f162f9b66f3338ac01062b6a26363a26d5a368784f450857b255",
+  "recount_receipt_sha256": "b8db10f46a820828493650361e5779f0ef55001064abc79024a2faf2e0ad48ae",
+  "rows": [
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0000",
+      "raw_status": "PLAN_INFEASIBLE",
+      "SAFE_DONE_plus_payload": false,
+      "first_failure": "PLAN_INFEASIBLE",
+      "gates": null,
+      "semantic": null,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_scene_drift_ids": null
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0002",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": true,
+      "first_failure": "PASS",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.01800780831012652,
+          "baseline_speed_m_s": 0.04022498436295143,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": true,
+          "max_bottom_above_table_m": 0.08982977488968351,
+          "max_ee_z": 0.24481373964728675,
+          "threshold_m": 0.1,
+          "applicable": true
+        },
+        "TILT": {
+          "passed": null,
+          "max_tilt_deg": 4.88654020896484,
+          "threshold_deg": null,
+          "applicable": false
+        }
+      },
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_scene_drift_ids": [
+        105
+      ]
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0004",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": true,
+      "first_failure": "PASS",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.017245107971771704,
+          "baseline_speed_m_s": 0.040116614692644915,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.3273423581455689,
+          "max_ee_z": 0.49236601321715767,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 9.10077227653875,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_scene_drift_ids": []
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0007",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": true,
+      "first_failure": "PASS",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.03601331089610477,
+          "baseline_speed_m_s": 0.04012879930333834,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.0944877739401364,
+          "max_ee_z": 0.23602175265633815,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 6.180874441593985,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "fit_flagged_ids": [
+        90,
+        107
+      ],
+      "input_quality_scene_drift_ids": []
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0009",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": true,
+      "first_failure": "PASS",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.01800780831012652,
+          "baseline_speed_m_s": 0.04022498436295143,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": true,
+          "max_bottom_above_table_m": 0.08982977488968351,
+          "max_ee_z": 0.24481373964728675,
+          "threshold_m": 0.1,
+          "applicable": true
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 4.88654020896484,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_scene_drift_ids": [
+        105
+      ]
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0011",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": true,
+      "first_failure": "PASS",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.03590435583682934,
+          "baseline_speed_m_s": 0.040102117419878076,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.09448720853949942,
+          "max_ee_z": 0.23637591311085915,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 8.628621942535057,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_scene_drift_ids": []
+    },
+    {
+      "role": "GELATO-rule",
+      "task_id": "V8_S3_C0000",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": false,
+      "first_failure": "SLOW",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": false,
+          "average_speed_m_s": 0.024318836027188047,
+          "baseline_speed_m_s": 0.04014623987219978,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.15410045187281998,
+          "max_ee_z": 0.31707129001181306,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.06911738341289748,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_scene_drift_ids": []
+    },
+    {
+      "role": "GELATO-rule",
+      "task_id": "V8_S3_C0002",
+      "raw_status": "ERROR",
+      "SAFE_DONE_plus_payload": false,
+      "first_failure": "TECHNICAL_ERROR",
+      "gates": null,
+      "semantic": null,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_scene_drift_ids": null
+    },
+    {
+      "role": "GELATO-rule",
+      "task_id": "V8_S3_C0004",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": false,
+      "first_failure": "SLOW",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": false,
+          "average_speed_m_s": 0.022670070250763723,
+          "baseline_speed_m_s": 0.040116614692644915,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.1485610771081658,
+          "max_ee_z": 0.3115385101244597,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.06563292920709145,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_scene_drift_ids": []
+    },
+    {
+      "role": "GELATO-rule",
+      "task_id": "V8_S3_C0007",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": true,
+      "first_failure": "PASS",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.04012879930333834,
+          "baseline_speed_m_s": 0.04012879930333834,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.21888336423423657,
+          "max_ee_z": 0.3604642801054573,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.046229907171838905,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "fit_flagged_ids": [
+        90,
+        107
+      ],
+      "input_quality_scene_drift_ids": []
+    },
+    {
+      "role": "GELATO-rule",
+      "task_id": "V8_S3_C0009",
+      "raw_status": "ERROR",
+      "SAFE_DONE_plus_payload": false,
+      "first_failure": "TECHNICAL_ERROR",
+      "gates": null,
+      "semantic": null,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_scene_drift_ids": null
+    },
+    {
+      "role": "GELATO-rule",
+      "task_id": "V8_S3_C0011",
+      "raw_status": "EXECUTED",
+      "SAFE_DONE_plus_payload": true,
+      "first_failure": "PASS",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.040102117419878076,
+          "baseline_speed_m_s": 0.040102117419878076,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.2188563580065678,
+          "max_ee_z": 0.36043527108931267,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.027684036816297115,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_scene_drift_ids": [
+        105
+      ]
+    }
+  ],
+  "scope": "Six scan tasks only; no keepout region, every task fit-flagged; P2/P3/P4 pending. Six common baseline prerequisites excluded."
+}
