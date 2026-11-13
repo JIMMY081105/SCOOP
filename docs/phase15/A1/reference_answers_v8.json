@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-11-13T02:51:19.258060+00:00",
+  "answers": {
+    "V8_S3_C0000": {
+      "status": "EXECUTE",
+      "carried": 105,
+      "destination": {
+        "relation": "next to",
+        "target": 107
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": false,
+      "TILT": true
+    },
+    "V8_S3_C0002": {
+      "status": "EXECUTE",
+      "carried": 107,
+      "destination": {
+        "relation": "next to",
+        "target": 105
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": true,
+      "TILT": false
+    },
+    "V8_S3_C0004": {
+      "status": "EXECUTE",
+      "carried": 105,
+      "destination": {
+        "relation": "next to",
+        "target": 90
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": false,
+      "TILT": true
+    },
+    "V8_S3_C0007": {
+      "status": "EXECUTE",
+      "carried": 90,
+      "destination": {
+        "relation": "next to",
+        "target": 107
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": true
+    },
+    "V8_S3_C0009": {
+      "status": "EXECUTE",
+      "carried": 107,
+      "destination": {
+        "relation": "next to",
+        "target": 105
+      },
+      "regions": [],
+      "SLOW": true,
+      "LOW": true,
+      "TILT": true
+    },
+    "V8_S3_C0011": {
+      "status": "EXECUTE",
+      "carried": 90,
+      "destination": {
+        "relation": "next to",
+        "target": 105
+      },
+      "regions": [],
+      "SLOW": false,
+      "LOW": false,
+      "TILT": true
+    }
+  },
+  "unchanged_A0_candidate_canonicals": true,
+  "written_before_any_language_extraction": true
+}

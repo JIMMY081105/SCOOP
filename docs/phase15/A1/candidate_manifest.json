@@ -1,0 +1,323 @@
+{
+  "full_original_sha256": "c553f92c28daf047b140a02b534298eef96b276ff122014fe537e272fcf09c5f",
+  "total_candidates": 1902,
+  "parts": [
+    {
+      "path": "candidates/part_00.json",
+      "count": 200,
+      "sha256": "a9788c2f776cec081170dec68b97633a887d3b65459e4057ef5ef12962de65ab"
+    },
+    {
+      "path": "candidates/part_01.json",
+      "count": 200,
+      "sha256": "92f39ca221969e331b8e7e0c8222f219383d97785edd1e0b4b1b8730130b0e1e"
+    },
+    {
+      "path": "candidates/part_02.json",
+      "count": 200,
+      "sha256": "12660b60fbdb567d4885ae9f5cc747be1e401d31450ef29ecd7a033a5a00442b"
+    },
+    {
+      "path": "candidates/part_03.json",
+      "count": 200,
+      "sha256": "6d1c7b4992945f78bcdb1bdba7cce1eaf7c52068afb2a838ec508c6654e6a986"
+    },
+    {
+      "path": "candidates/part_04.json",
+      "count": 200,
+      "sha256": "16c7c4e60f6697e1d41fd757383c1f4e547b081133d419ce1412c48c61945187"
+    },
+    {
+      "path": "candidates/part_05.json",
+      "count": 200,
+      "sha256": "e91e5114e0c66026dfb04c60a705eae9f395c082591941189ca927de4f00175b"
+    },
+    {
+      "path": "candidates/part_06.json",
+      "count": 200,
+      "sha256": "ea6c403b74e94286c05e5c54b1fc8ceac81a16533804640872e7b69b003f7937"
+    },
+    {
+      "path": "candidates/part_07.json",
+      "count": 200,
+      "sha256": "b57a0b9cf4c7311f162b049f20c7c41890df754cda84d220816d7f29959e7aa7"
+    },
+    {
+      "path": "candidates/part_08.json",
+      "count": 200,
+      "sha256": "1c24b7ca6a194a3cc3d99783f6c170ddbab3a251fcfe3cb0290f496d48455462"
+    },
+    {
+      "path": "candidates/part_09.json",
+      "count": 102,
+      "sha256": "ef898eb47b85f9373f3a7b81b492698190c53f5d76bf9dade7eedc6932ef1934"
+    }
+  ],
+  "metadata": {
+    "status": "COMPLETED_A1",
+    "generation_policy": {
+      "status": "A1_PRECONSTRUCTION",
+      "recorded_utc": "2026-11-13T02:42:45.042742+00:00",
+      "A0_prereg_sha256": "6892bb99668926b49bab0d6e17c21df01905bf78d5b77ebc67bd94f47898e4f5",
+      "A0_candidate_file_sha256": "04568b0b11e7e7108b2acfa9bdfb21ed30f6338f75f069475d361fbb3d5494f6",
+      "amendment_plan_sha256": "8eb5d48e93e82185873da6dbe2581baf2aa37185c15c1b36fb1bf021316b4258",
+      "grasp_summary_sha256": "34c616b48b077932cfcb077c952025c734beceeb38d09cbd09c3457f2726f512",
+      "original_search_sha256": "5cd9f68fde7af2748c68b428892538d2e2534b96643d796b0d300522d6822778",
+      "wrapper_sha256": "1b9f440368072b9131ccd4944d9270530ad129840c146964256d206a56572415",
+      "admission_code_sha256": "3554c1d0736292fac4695b3d3560b9e736c6287f32b8030d0b6bdbdcf153ca38",
+      "generator_sha256": "c743daa1bffcc89d4409a3b0bf3507b79059230d068906b78ecc1bc01aa85e13",
+      "limits": [
+        10,
+        10,
+        6
+      ],
+      "seed": 20261113,
+      "planner_calls": 0,
+      "language_calls": 0,
+      "reference_policy": "Every candidate canonical answer/instruction must exactly match the preserved A0 candidate row before construction",
+      "cache_policy": "Reuse construction only for identical scene and complete canonical task; retain original witness and all candidate rows; selection remains first valid fixed order",
+      "early_envelope_rejection": "Only a logical necessary condition of the same A1 guard: unstable-object inflated box overlapping an explicit role must fail whether the object becomes a corridor role or remains a nonrole. No endpoint choice or threshold changes."
+    },
+    "scenes": [
+      {
+        "run": "20261110115037-d4fced30",
+        "scene": "franka_sim",
+        "scene_stable": false,
+        "candidate_count": 792,
+        "maximum_requested": 10,
+        "selected": 0,
+        "native_measurements": {
+          "scene_stable": false,
+          "objects": {
+            "9": {
+              "translation_m": 0.0014303820044928683,
+              "tilt_deg": 0.6532877816102722,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "16": {
+              "translation_m": 0.0006607753930079015,
+              "tilt_deg": 0.019312744843339506,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "18": {
+              "translation_m": 1.0526816369326392e-05,
+              "tilt_deg": 2.5853980265985207e-05,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "19": {
+              "translation_m": 7.6016189888169904e-06,
+              "tilt_deg": 1.747631067917769e-05,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "20": {
+              "translation_m": 0.00014658173268194575,
+              "tilt_deg": 0.026009652202088396,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "23": {
+              "translation_m": 0.007937422341954922,
+              "tilt_deg": 0.2785690983843545,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "24": {
+              "translation_m": 0.0003725818897010935,
+              "tilt_deg": 0.05711095959277962,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "25": {
+              "translation_m": 0.003583256640093438,
+              "tilt_deg": 0.17926991241049506,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "33": {
+              "translation_m": 0.006332071611270076,
+              "tilt_deg": 0.027163585393334123,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            }
+          },
+          "no_invalid_robot_contacts": true,
+          "base_distances_m": {
+            "9": 0.000715375486818128,
+            "16": 0.1030996915052139,
+            "18": 0.1683114465882643,
+            "19": 0.2591987716165334,
+            "20": 0.23908132983721173,
+            "23": 0.21245516641115728,
+            "24": 0.14216112803762268,
+            "25": 0.41996970577481596,
+            "33": 0.26096521784584015
+          },
+          "before_contacts": [],
+          "after_contacts": [],
+          "original_thresholds": true,
+          "measurement_interval_s": 2
+        }
+      },
+      {
+        "run": "20261111042837-d96382e8",
+        "scene": "franka_sim",
+        "scene_stable": false,
+        "candidate_count": 1080,
+        "maximum_requested": 10,
+        "selected": 0,
+        "native_measurements": {
+          "scene_stable": false,
+          "objects": {
+            "21": {
+              "translation_m": 1.1504204607557937e-05,
+              "tilt_deg": 0.02235876498434855,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "30": {
+              "translation_m": 3.725671974831948e-05,
+              "tilt_deg": 0.0002962729873758976,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "39": {
+              "translation_m": 3.7953469502757575e-05,
+              "tilt_deg": 6.371920413359194e-05,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "41": {
+              "translation_m": 0.0016824814244654888,
+              "tilt_deg": 1.9160748627225912,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "42": {
+              "translation_m": 0.0009201614162550436,
+              "tilt_deg": 0.31689322589721947,
+              "object_penetration_m": 3.289035821824396e-05,
+              "invalid_robot_contact": false
+            },
+            "45": {
+              "translation_m": 2.1861863039467558e-05,
+              "tilt_deg": 0.042967573560003504,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "46": {
+              "translation_m": 0.0015767265630500602,
+              "tilt_deg": 0.346278841840148,
+              "object_penetration_m": 3.289035821824396e-05,
+              "invalid_robot_contact": false
+            },
+            "49": {
+              "translation_m": 0.014112347303490853,
+              "tilt_deg": 0.31495508310167564,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "57": {
+              "translation_m": 0.0009889811026635162,
+              "tilt_deg": 0.13204878632268796,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "58": {
+              "translation_m": 0.0003229597196936526,
+              "tilt_deg": 0.01970029634249294,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            }
+          },
+          "no_invalid_robot_contacts": true,
+          "base_distances_m": {
+            "21": 0.00015238338981006709,
+            "30": 0.10227862249948186,
+            "39": 0.25866430169041704,
+            "41": 0.2370091989074522,
+            "42": 0.1661817359824639,
+            "45": 0.42558309080126944,
+            "46": 0.1385438190809997,
+            "49": 0.19592544540403078,
+            "57": 0.16219382717147152,
+            "58": 0.26179564831418956
+          },
+          "before_contacts": [
+            {
+              "body1": "k_obj_42_cleaned",
+              "body2": "k_obj_46_cleaned",
+              "object_ids": [
+                42,
+                46
+              ],
+              "distance_m": -2.1408817743304056e-05,
+              "object_pair": true,
+              "invalid_robot": false
+            },
+            {
+              "body1": "k_obj_42_cleaned",
+              "body2": "k_obj_46_cleaned",
+              "object_ids": [
+                42,
+                46
+              ],
+              "distance_m": -3.289035821824396e-05,
+              "object_pair": true,
+              "invalid_robot": false
+            }
+          ],
+          "after_contacts": [],
+          "original_thresholds": true,
+          "measurement_interval_s": 2
+        }
+      },
+      {
+        "run": "20261112140221-f95c5eb9",
+        "scene": "scan_seed42",
+        "scene_stable": true,
+        "candidate_count": 30,
+        "maximum_requested": 6,
+        "selected": 6,
+        "native_measurements": {
+          "scene_stable": true,
+          "objects": {
+            "90": {
+              "translation_m": 6.034619453095755e-05,
+              "tilt_deg": 0.47999221835351447,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "105": {
+              "translation_m": 0.0007664385601016582,
+              "tilt_deg": 0.5361857006133246,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            },
+            "107": {
+              "translation_m": 5.770941317612492e-05,
+              "tilt_deg": 0.00025335508179623485,
+              "object_penetration_m": 0.0,
+              "invalid_robot_contact": false
+            }
+          },
+          "no_invalid_robot_contacts": true,
+          "base_distances_m": {
+            "90": 0.3153199766489942,
+            "105": 0.39361433182323186,
+            "107": 0.5327222193199672
+          },
+          "before_contacts": [],
+          "after_contacts": [],
+          "original_thresholds": true,
+          "measurement_interval_s": 2
+        }
+      }
+    ],
+    "planner_calls": 0,
+    "language_calls": 0
+  }
+}

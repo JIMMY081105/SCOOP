@@ -1,0 +1,19 @@
+{
+  "full_suite": {
+    "passed": 77,
+    "failed": 1,
+    "receipt_sha256": "5bf5932d6fb563401b1ccc8d7107ddf55f725b3722382540df70400ba0db63f7",
+    "only_failure": "R7 progress prose matched the model-credential prefix; original scanner retained"
+  },
+  "correction": {
+    "file": "examples/phase15_A1/a1_prepare_grasps.py",
+    "scope": "Progress prose only",
+    "previous_bytes_reconstructed_sha256": "d33d6d1ab8bd1c8f8e27e6addcda7d752c7bca3fe6d3ac56b3c9a54243fdcbc0",
+    "corrected_sha256": "a839e45d45c491f9f5e1f602f64534ce47e9268389b942cbae152d4aea558f0e",
+    "targeted_tests_passed": 5,
+    "receipt_sha256": "a79cf8e8c85ec3dee79002126614755d5a7c73ea1de49ac2937a8973cb4e60a0"
+  },
+  "worker_preflight_receipt_sha256": "bfc5a3efebb45b7aca413c5e073166b5aed7c71a6a360531ded85cc508c84711",
+  "A0_full_suite_passed": 78,
+  "A0_registration_unchanged": true
+}

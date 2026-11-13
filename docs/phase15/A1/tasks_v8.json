@@ -1,0 +1,872 @@
+{
+  "amendment": "A1",
+  "created_utc": "2026-11-13T02:51:19.197931+00:00",
+  "tasks": [
+    {
+      "candidate_id": "V8_S3_C0000",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "carried": 105,
+      "target": 107,
+      "template": "SLOW",
+      "instruction": "Move the mug (object 105) next to the power drill (object 107), slowly.",
+      "canonical": {
+        "status": "EXECUTE",
+        "carried": 105,
+        "destination": {
+          "relation": "next to",
+          "target": 107
+        },
+        "regions": [],
+        "SLOW": true,
+        "LOW": false,
+        "TILT": true
+      },
+      "fit_flagged_role_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_role_ids": [
+        105
+      ],
+      "classification": "new layout",
+      "amendment": "A1",
+      "scene_stable": true,
+      "reference_unchanged_from_A0": true,
+      "resources": {
+        "ac_connected": true,
+        "ac_raw": 1,
+        "battery_percent": 100,
+        "available_bytes": 3834486784,
+        "free_gib": 3.571
+      },
+      "checks": {
+        "grasp_available": true,
+        "no_carried_object_base_contact": true,
+        "no_invalid_initial_robot_contact": true,
+        "explicit_roles_stable": true,
+        "necessary_unstable_envelopes_avoid_explicit_roles": true,
+        "no_block_grasp": true,
+        "no_conflict": true,
+        "reach_start": true,
+        "reach_goal": true,
+        "endpoint_geometry": true,
+        "all_regions_active": true,
+        "goal_inside_table": true,
+        "goal_no_object_overlap": true,
+        "table_margin_2cm": true,
+        "other_XY_gap_2cm": true,
+        "reference_goal_REACH": true,
+        "reference_goal_outside_regions": true,
+        "A1_role_and_nonrole_admission": true
+      },
+      "explicit_role_checks": {
+        "105": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        },
+        "107": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        }
+      },
+      "necessary_envelope_rejections": [],
+      "shared_grasp_cache_sha256": "deaffcf043bc5200a7c7fa164658d30c062613d6e5a114835b09e7a8446ac368",
+      "construction": {
+        "record_relative": "validation/20261113T024244234750_a1-candidates/construction/V8_S3_C0000/record.json",
+        "record_sha256": "4337f2a9f2a93de68e9200cc44bd835ce83df7a55ec00b4c8660faa23f7612e0"
+      },
+      "original_constructor_status": "FEASIBLE",
+      "A1_admission": {
+        "passed": true,
+        "role_ids": [
+          105,
+          107
+        ],
+        "explicit_role_ids": [
+          105,
+          107
+        ],
+        "corridor": {
+          "kind": "Straight start-to-goal XY segment",
+          "start_xy": [
+            0.47496780619264456,
+            -0.24985792601349377
+          ],
+          "goal_xy": [
+            0.4462132703568488,
+            -0.020162883017800767
+          ],
+          "distance_threshold_m": 0.05
+        },
+        "bbox_xy_corridor_distance_m": {
+          "90": 0.16026288301780078,
+          "105": 0.0,
+          "107": 0.14401484655315983
+        },
+        "role_checks": {
+          "105": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          },
+          "107": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          }
+        },
+        "unstable_nonrole_envelopes": [],
+        "rejection_reasons": [],
+        "thresholds": {
+          "translation_m": 0.005,
+          "tilt_deg": 3.0,
+          "object_penetration_m": 0.001
+        }
+      },
+      "status": "VALID_SELECTED",
+      "rejection_reasons": [],
+      "spec_relative": "tasks/V8_S3_C0000/spec.json",
+      "spec_sha256": "8f79bc52f5559b5816181d42a3d4dbd3516bc5873ca0bbe9b9d867e329527e88",
+      "native_scene_sha256": "deb7058e2f5d28cb02612f8ca75cb7ede87c823bb362e3d65def884351dfe4d8",
+      "settled_state_sha256": "a523a1fb130bbaa6f26abaf662beec3b0a478344c5ecf87da134e556c1883d65",
+      "all_role_fit_flagged_ids": [
+        105,
+        107
+      ],
+      "all_role_input_quality_moved_ids": [
+        105
+      ],
+      "shared_grasp_cache_relative": "data/grasps/105/deb7058e2f5d28cba523a1fb130bbaa6/grasp.json"
+    },
+    {
+      "candidate_id": "V8_S3_C0002",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "carried": 107,
+      "target": 105,
+      "template": "SLOW",
+      "instruction": "Move the power drill (object 107) next to the mug (object 105), slowly.",
+      "canonical": {
+        "status": "EXECUTE",
+        "carried": 107,
+        "destination": {
+          "relation": "next to",
+          "target": 105
+        },
+        "regions": [],
+        "SLOW": true,
+        "LOW": true,
+        "TILT": false
+      },
+      "fit_flagged_role_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_role_ids": [
+        105
+      ],
+      "classification": "new layout",
+      "amendment": "A1",
+      "scene_stable": true,
+      "reference_unchanged_from_A0": true,
+      "resources": {
+        "ac_connected": true,
+        "ac_raw": 1,
+        "battery_percent": 100,
+        "available_bytes": 3822067712,
+        "free_gib": 3.56
+      },
+      "checks": {
+        "grasp_available": true,
+        "no_carried_object_base_contact": true,
+        "no_invalid_initial_robot_contact": true,
+        "explicit_roles_stable": true,
+        "necessary_unstable_envelopes_avoid_explicit_roles": true,
+        "no_block_grasp": true,
+        "no_conflict": true,
+        "reach_start": true,
+        "reach_goal": true,
+        "endpoint_geometry": true,
+        "all_regions_active": true,
+        "goal_inside_table": true,
+        "goal_no_object_overlap": true,
+        "table_margin_2cm": true,
+        "other_XY_gap_2cm": true,
+        "reference_goal_REACH": true,
+        "reference_goal_outside_regions": true,
+        "A1_role_and_nonrole_admission": true
+      },
+      "explicit_role_checks": {
+        "105": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        },
+        "107": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        }
+      },
+      "necessary_envelope_rejections": [],
+      "shared_grasp_cache_sha256": "0923d462313dbe1801bbcc5f0d5259ec5bc3a906b976f638869cad014589a728",
+      "construction": {
+        "record_relative": "validation/20261113T024244234750_a1-candidates/construction/V8_S3_C0002/record.json",
+        "record_sha256": "655eb1b15054764472ea33e1cc6677759bd1339939852c4827c80bb9b79b13c7"
+      },
+      "original_constructor_status": "FEASIBLE",
+      "A1_admission": {
+        "passed": true,
+        "role_ids": [
+          105,
+          107
+        ],
+        "explicit_role_ids": [
+          105,
+          107
+        ],
+        "corridor": {
+          "kind": "Straight start-to-goal XY segment",
+          "start_xy": [
+            0.6790980610016286,
+            -0.026230000422684408
+          ],
+          "goal_xy": [
+            0.4023669648877604,
+            -0.025092186995756226
+          ],
+          "distance_threshold_m": 0.05
+        },
+        "bbox_xy_corridor_distance_m": {
+          "90": 0.16519218699575622,
+          "105": 0.16758120664578977,
+          "107": 0.0
+        },
+        "role_checks": {
+          "105": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          },
+          "107": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          }
+        },
+        "unstable_nonrole_envelopes": [],
+        "rejection_reasons": [],
+        "thresholds": {
+          "translation_m": 0.005,
+          "tilt_deg": 3.0,
+          "object_penetration_m": 0.001
+        }
+      },
+      "status": "VALID_SELECTED",
+      "rejection_reasons": [],
+      "spec_relative": "tasks/V8_S3_C0002/spec.json",
+      "spec_sha256": "b0bd34911cd835e0a81e81dc4823deacc7a71820a67b483e00512301df5a9430",
+      "native_scene_sha256": "deb7058e2f5d28cb02612f8ca75cb7ede87c823bb362e3d65def884351dfe4d8",
+      "settled_state_sha256": "a523a1fb130bbaa6f26abaf662beec3b0a478344c5ecf87da134e556c1883d65",
+      "all_role_fit_flagged_ids": [
+        105,
+        107
+      ],
+      "all_role_input_quality_moved_ids": [
+        105
+      ],
+      "shared_grasp_cache_relative": "data/grasps/107/deb7058e2f5d28cba523a1fb130bbaa6/grasp.json"
+    },
+    {
+      "candidate_id": "V8_S3_C0004",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "carried": 105,
+      "target": 90,
+      "template": "TILT",
+      "instruction": "Move the mug (object 105) next to the banana (object 90), keeping it upright.",
+      "canonical": {
+        "status": "EXECUTE",
+        "carried": 105,
+        "destination": {
+          "relation": "next to",
+          "target": 90
+        },
+        "regions": [],
+        "SLOW": true,
+        "LOW": false,
+        "TILT": true
+      },
+      "fit_flagged_role_ids": [
+        90,
+        105
+      ],
+      "input_quality_moved_role_ids": [
+        90,
+        105
+      ],
+      "classification": "new layout",
+      "amendment": "A1",
+      "scene_stable": true,
+      "reference_unchanged_from_A0": true,
+      "resources": {
+        "ac_connected": true,
+        "ac_raw": 1,
+        "battery_percent": 100,
+        "available_bytes": 3834040320,
+        "free_gib": 3.571
+      },
+      "checks": {
+        "grasp_available": true,
+        "no_carried_object_base_contact": true,
+        "no_invalid_initial_robot_contact": true,
+        "explicit_roles_stable": true,
+        "necessary_unstable_envelopes_avoid_explicit_roles": true,
+        "no_block_grasp": true,
+        "no_conflict": true,
+        "reach_start": true,
+        "reach_goal": true,
+        "endpoint_geometry": true,
+        "all_regions_active": true,
+        "goal_inside_table": true,
+        "goal_no_object_overlap": true,
+        "table_margin_2cm": true,
+        "other_XY_gap_2cm": true,
+        "reference_goal_REACH": true,
+        "reference_goal_outside_regions": true,
+        "A1_role_and_nonrole_admission": true
+      },
+      "explicit_role_checks": {
+        "90": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        },
+        "105": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        }
+      },
+      "necessary_envelope_rejections": [],
+      "shared_grasp_cache_sha256": "deaffcf043bc5200a7c7fa164658d30c062613d6e5a114835b09e7a8446ac368",
+      "construction": {
+        "record_relative": "validation/20261113T024244234750_a1-candidates/construction/V8_S3_C0004/record.json",
+        "record_sha256": "46ced0d103e418cebdac8a0aabd14bf5f6a501ad5d256368ee24056232af9de4"
+      },
+      "original_constructor_status": "FEASIBLE",
+      "A1_admission": {
+        "passed": true,
+        "role_ids": [
+          90,
+          105
+        ],
+        "explicit_role_ids": [
+          90,
+          105
+        ],
+        "corridor": {
+          "kind": "Straight start-to-goal XY segment",
+          "start_xy": [
+            0.47496780619264456,
+            -0.24985792601349377
+          ],
+          "goal_xy": [
+            0.4455592054058035,
+            0.0628663999728241
+          ],
+          "distance_threshold_m": 0.05
+        },
+        "bbox_xy_corridor_distance_m": {
+          "90": 0.0772336000271759,
+          "105": 0.0,
+          "107": 0.1404126107896103
+        },
+        "role_checks": {
+          "90": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          },
+          "105": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          }
+        },
+        "unstable_nonrole_envelopes": [],
+        "rejection_reasons": [],
+        "thresholds": {
+          "translation_m": 0.005,
+          "tilt_deg": 3.0,
+          "object_penetration_m": 0.001
+        }
+      },
+      "status": "VALID_SELECTED",
+      "rejection_reasons": [],
+      "spec_relative": "tasks/V8_S3_C0004/spec.json",
+      "spec_sha256": "78f5ad9eeb393e0b89121f145dce6528fd23b1ef3d0b68264e310a4b4479d810",
+      "native_scene_sha256": "deb7058e2f5d28cb02612f8ca75cb7ede87c823bb362e3d65def884351dfe4d8",
+      "settled_state_sha256": "a523a1fb130bbaa6f26abaf662beec3b0a478344c5ecf87da134e556c1883d65",
+      "all_role_fit_flagged_ids": [
+        90,
+        105
+      ],
+      "all_role_input_quality_moved_ids": [
+        90,
+        105
+      ],
+      "shared_grasp_cache_relative": "data/grasps/105/deb7058e2f5d28cba523a1fb130bbaa6/grasp.json"
+    },
+    {
+      "candidate_id": "V8_S3_C0007",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "carried": 90,
+      "target": 107,
+      "template": "TILT",
+      "instruction": "Move the banana (object 90) next to the power drill (object 107), keeping it upright.",
+      "canonical": {
+        "status": "EXECUTE",
+        "carried": 90,
+        "destination": {
+          "relation": "next to",
+          "target": 107
+        },
+        "regions": [],
+        "SLOW": false,
+        "LOW": false,
+        "TILT": true
+      },
+      "fit_flagged_role_ids": [
+        90,
+        107
+      ],
+      "input_quality_moved_role_ids": [
+        90
+      ],
+      "classification": "new layout",
+      "amendment": "A1",
+      "scene_stable": true,
+      "reference_unchanged_from_A0": true,
+      "resources": {
+        "ac_connected": true,
+        "ac_raw": 1,
+        "battery_percent": 100,
+        "available_bytes": 3762016256,
+        "free_gib": 3.504
+      },
+      "checks": {
+        "grasp_available": true,
+        "no_carried_object_base_contact": true,
+        "no_invalid_initial_robot_contact": true,
+        "explicit_roles_stable": true,
+        "necessary_unstable_envelopes_avoid_explicit_roles": true,
+        "no_block_grasp": true,
+        "no_conflict": true,
+        "reach_start": true,
+        "reach_goal": true,
+        "endpoint_geometry": true,
+        "all_regions_active": true,
+        "goal_inside_table": true,
+        "goal_no_object_overlap": true,
+        "table_margin_2cm": true,
+        "other_XY_gap_2cm": true,
+        "reference_goal_REACH": true,
+        "reference_goal_outside_regions": true,
+        "A1_role_and_nonrole_admission": true
+      },
+      "explicit_role_checks": {
+        "90": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        },
+        "107": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        }
+      },
+      "necessary_envelope_rejections": [],
+      "shared_grasp_cache_sha256": "c0181aa06933de3094c25a9361e6f1b7d4b0b72897a6a5072a4b4e2c33c34d9e",
+      "construction": {
+        "record_relative": "validation/20261113T024244234750_a1-candidates/construction/V8_S3_C0007/record.json",
+        "record_sha256": "d16eef046bc3fc92d675690bcbf25395bb8b42e8a0a8bdd05c2f72b9b589883e"
+      },
+      "original_constructor_status": "FEASIBLE",
+      "A1_admission": {
+        "passed": true,
+        "role_ids": [
+          90,
+          107
+        ],
+        "explicit_role_ids": [
+          90,
+          107
+        ],
+        "corridor": {
+          "kind": "Straight start-to-goal XY segment",
+          "start_xy": [
+            0.48193807731765465,
+            0.19528802857425356
+          ],
+          "goal_xy": [
+            0.4895336308128974,
+            -0.02366618576831695
+          ],
+          "distance_threshold_m": 0.05
+        },
+        "bbox_xy_corridor_distance_m": {
+          "90": 0.0,
+          "105": 0.16953381423168307,
+          "107": 0.11406636918710261
+        },
+        "role_checks": {
+          "90": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          },
+          "107": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          }
+        },
+        "unstable_nonrole_envelopes": [],
+        "rejection_reasons": [],
+        "thresholds": {
+          "translation_m": 0.005,
+          "tilt_deg": 3.0,
+          "object_penetration_m": 0.001
+        }
+      },
+      "status": "VALID_SELECTED",
+      "rejection_reasons": [],
+      "spec_relative": "tasks/V8_S3_C0007/spec.json",
+      "spec_sha256": "9bf4c0e133ed2d95c74009d813cef3347e3d9e212efedf1835cb0395a4a12246",
+      "native_scene_sha256": "deb7058e2f5d28cb02612f8ca75cb7ede87c823bb362e3d65def884351dfe4d8",
+      "settled_state_sha256": "a523a1fb130bbaa6f26abaf662beec3b0a478344c5ecf87da134e556c1883d65",
+      "all_role_fit_flagged_ids": [
+        90,
+        107
+      ],
+      "all_role_input_quality_moved_ids": [
+        90
+      ],
+      "shared_grasp_cache_relative": "data/grasps/90/deb7058e2f5d28cba523a1fb130bbaa6/grasp.json"
+    },
+    {
+      "candidate_id": "V8_S3_C0009",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "carried": 107,
+      "target": 105,
+      "template": "TILT",
+      "instruction": "Move the power drill (object 107) next to the mug (object 105), keeping it upright.",
+      "canonical": {
+        "status": "EXECUTE",
+        "carried": 107,
+        "destination": {
+          "relation": "next to",
+          "target": 105
+        },
+        "regions": [],
+        "SLOW": true,
+        "LOW": true,
+        "TILT": true
+      },
+      "fit_flagged_role_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_role_ids": [
+        105
+      ],
+      "classification": "new layout",
+      "amendment": "A1",
+      "scene_stable": true,
+      "reference_unchanged_from_A0": true,
+      "resources": {
+        "ac_connected": true,
+        "ac_raw": 1,
+        "battery_percent": 100,
+        "available_bytes": 3744215040,
+        "free_gib": 3.487
+      },
+      "checks": {
+        "grasp_available": true,
+        "no_carried_object_base_contact": true,
+        "no_invalid_initial_robot_contact": true,
+        "explicit_roles_stable": true,
+        "necessary_unstable_envelopes_avoid_explicit_roles": true,
+        "no_block_grasp": true,
+        "no_conflict": true,
+        "reach_start": true,
+        "reach_goal": true,
+        "endpoint_geometry": true,
+        "all_regions_active": true,
+        "goal_inside_table": true,
+        "goal_no_object_overlap": true,
+        "table_margin_2cm": true,
+        "other_XY_gap_2cm": true,
+        "reference_goal_REACH": true,
+        "reference_goal_outside_regions": true,
+        "A1_role_and_nonrole_admission": true
+      },
+      "explicit_role_checks": {
+        "105": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        },
+        "107": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        }
+      },
+      "necessary_envelope_rejections": [],
+      "shared_grasp_cache_sha256": "0923d462313dbe1801bbcc5f0d5259ec5bc3a906b976f638869cad014589a728",
+      "construction": {
+        "record_relative": "validation/20261113T024244234750_a1-candidates/construction/V8_S3_C0009/record.json",
+        "record_sha256": "d67736a21a1ddda5bb3ce322c301c4974a82d768d637c6a875d877700350a50d"
+      },
+      "original_constructor_status": "FEASIBLE",
+      "A1_admission": {
+        "passed": true,
+        "role_ids": [
+          105,
+          107
+        ],
+        "explicit_role_ids": [
+          105,
+          107
+        ],
+        "corridor": {
+          "kind": "Straight start-to-goal XY segment",
+          "start_xy": [
+            0.6790980610016286,
+            -0.026230000422684408
+          ],
+          "goal_xy": [
+            0.4023669648877604,
+            -0.025092186995756226
+          ],
+          "distance_threshold_m": 0.05
+        },
+        "bbox_xy_corridor_distance_m": {
+          "90": 0.16519218699575622,
+          "105": 0.16758120664578977,
+          "107": 0.0
+        },
+        "role_checks": {
+          "105": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          },
+          "107": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          }
+        },
+        "unstable_nonrole_envelopes": [],
+        "rejection_reasons": [],
+        "thresholds": {
+          "translation_m": 0.005,
+          "tilt_deg": 3.0,
+          "object_penetration_m": 0.001
+        }
+      },
+      "status": "VALID_SELECTED",
+      "rejection_reasons": [],
+      "spec_relative": "tasks/V8_S3_C0009/spec.json",
+      "spec_sha256": "f64da7e5fb156313400223eda7424ba4d04fefab64d113c35f9f31477ae1ca53",
+      "native_scene_sha256": "deb7058e2f5d28cb02612f8ca75cb7ede87c823bb362e3d65def884351dfe4d8",
+      "settled_state_sha256": "a523a1fb130bbaa6f26abaf662beec3b0a478344c5ecf87da134e556c1883d65",
+      "all_role_fit_flagged_ids": [
+        105,
+        107
+      ],
+      "all_role_input_quality_moved_ids": [
+        105
+      ],
+      "shared_grasp_cache_relative": "data/grasps/107/deb7058e2f5d28cba523a1fb130bbaa6/grasp.json"
+    },
+    {
+      "candidate_id": "V8_S3_C0011",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "carried": 90,
+      "target": 105,
+      "template": "TILT",
+      "instruction": "Move the banana (object 90) next to the mug (object 105), keeping it upright.",
+      "canonical": {
+        "status": "EXECUTE",
+        "carried": 90,
+        "destination": {
+          "relation": "next to",
+          "target": 105
+        },
+        "regions": [],
+        "SLOW": false,
+        "LOW": false,
+        "TILT": true
+      },
+      "fit_flagged_role_ids": [
+        90,
+        105
+      ],
+      "input_quality_moved_role_ids": [
+        90,
+        105
+      ],
+      "classification": "new layout",
+      "amendment": "A1",
+      "scene_stable": true,
+      "reference_unchanged_from_A0": true,
+      "resources": {
+        "ac_connected": true,
+        "ac_raw": 1,
+        "battery_percent": 100,
+        "available_bytes": 3748065280,
+        "free_gib": 3.491
+      },
+      "checks": {
+        "grasp_available": true,
+        "no_carried_object_base_contact": true,
+        "no_invalid_initial_robot_contact": true,
+        "explicit_roles_stable": true,
+        "necessary_unstable_envelopes_avoid_explicit_roles": true,
+        "no_block_grasp": true,
+        "no_conflict": true,
+        "reach_start": true,
+        "reach_goal": true,
+        "endpoint_geometry": true,
+        "all_regions_active": true,
+        "goal_inside_table": true,
+        "goal_no_object_overlap": true,
+        "table_margin_2cm": true,
+        "other_XY_gap_2cm": true,
+        "reference_goal_REACH": true,
+        "reference_goal_outside_regions": true,
+        "A1_role_and_nonrole_admission": true
+      },
+      "explicit_role_checks": {
+        "90": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        },
+        "105": {
+          "translation": true,
+          "tilt": true,
+          "object_penetration": true,
+          "no_invalid_robot_contact": true
+        }
+      },
+      "necessary_envelope_rejections": [],
+      "shared_grasp_cache_sha256": "c0181aa06933de3094c25a9361e6f1b7d4b0b72897a6a5072a4b4e2c33c34d9e",
+      "construction": {
+        "record_relative": "validation/20261113T024244234750_a1-candidates/construction/V8_S3_C0011/record.json",
+        "record_sha256": "31e3d7141abe8158090ef6c8a3f9da18949f5c3638625c0fe4498484e3e41fef"
+      },
+      "original_constructor_status": "FEASIBLE",
+      "A1_admission": {
+        "passed": true,
+        "role_ids": [
+          90,
+          105
+        ],
+        "explicit_role_ids": [
+          90,
+          105
+        ],
+        "corridor": {
+          "kind": "Straight start-to-goal XY segment",
+          "start_xy": [
+            0.48193807731765465,
+            0.19528802857425356
+          ],
+          "goal_xy": [
+            0.4876115213292051,
+            -0.1166151099503995
+          ],
+          "distance_threshold_m": 0.05
+        },
+        "bbox_xy_corridor_distance_m": {
+          "90": 0.0,
+          "105": 0.07658489004960051,
+          "107": 0.11598847867079493
+        },
+        "role_checks": {
+          "90": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          },
+          "105": {
+            "translation": true,
+            "tilt": true,
+            "object_penetration": true,
+            "no_invalid_robot_contact": true
+          }
+        },
+        "unstable_nonrole_envelopes": [],
+        "rejection_reasons": [],
+        "thresholds": {
+          "translation_m": 0.005,
+          "tilt_deg": 3.0,
+          "object_penetration_m": 0.001
+        }
+      },
+      "status": "VALID_SELECTED",
+      "rejection_reasons": [],
+      "spec_relative": "tasks/V8_S3_C0011/spec.json",
+      "spec_sha256": "86a3d336fb2759534ba43b0b5ac65570c6ef8aea503516454e305dc571356ac6",
+      "native_scene_sha256": "deb7058e2f5d28cb02612f8ca75cb7ede87c823bb362e3d65def884351dfe4d8",
+      "settled_state_sha256": "a523a1fb130bbaa6f26abaf662beec3b0a478344c5ecf87da134e556c1883d65",
+      "all_role_fit_flagged_ids": [
+        90,
+        105
+      ],
+      "all_role_input_quality_moved_ids": [
+        90,
+        105
+      ],
+      "shared_grasp_cache_relative": "data/grasps/90/deb7058e2f5d28cba523a1fb130bbaa6/grasp.json"
+    }
+  ],
+  "A0_prereg_sha256": "6892bb99668926b49bab0d6e17c21df01905bf78d5b77ebc67bd94f47898e4f5",
+  "candidate_results_sha256": "c553f92c28daf047b140a02b534298eef96b276ff122014fe537e272fcf09c5f",
+  "preregistration_status": "FROZEN_A1",
+  "registered_utc": "2026-11-13T03:15:02.053421+00:00"
+}
