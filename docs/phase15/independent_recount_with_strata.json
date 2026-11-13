@@ -1,0 +1,649 @@
+{
+  "status": "VERIFIED",
+  "recorded_utc": "2026-11-13T01:59:05.986964+00:00",
+  "prereg_sha256": "6892bb99668926b49bab0d6e17c21df01905bf78d5b77ebc67bd94f47898e4f5",
+  "source_sha256": "82077d3036d63e132db986908617bdf4e4865769ccbdbcc3d5274e0e71a50946",
+  "bindings_verified": {
+    "runtime": 117,
+    "code": 83,
+    "public": 11
+  },
+  "task_denominator": 0,
+  "holdout_unit_count": 0,
+  "actual_model_attempt_count": 0,
+  "P1": {
+    "denominator": 0,
+    "both_success": 0,
+    "first_only": 0,
+    "second_only": 0,
+    "both_failure": 0,
+    "discordant_tasks": [],
+    "status": "NOT_EXECUTED_NO_VALID_TASKS"
+  },
+  "P2": {
+    "denominator": 0,
+    "both_success": 0,
+    "first_only": 0,
+    "second_only": 0,
+    "both_failure": 0,
+    "discordant_tasks": [],
+    "status": "NOT_EXECUTED_NO_VALID_TASKS"
+  },
+  "P3": {
+    "status": "NOT_EXECUTED_NO_VALID_TASKS",
+    "denominator": 0,
+    "exact": 0,
+    "refusals": 0
+  },
+  "P4": {
+    "H-D3": {
+      "status": "NOT_EXECUTED_NO_VALID_TASKS",
+      "denominator": 0,
+      "safe": 0,
+      "regressions": 0,
+      "preference": 0,
+      "both": 0,
+      "correct_SLOW_cap_refusals": 0
+    },
+    "H-D2": {
+      "status": "NOT_EXECUTED_NO_VALID_TASKS",
+      "denominator": 0,
+      "safe": 0,
+      "regressions": 0,
+      "preference": 0,
+      "both": 0,
+      "correct_SLOW_cap_refusals": 0
+    },
+    "H-primary": {
+      "status": "NOT_EXECUTED_NO_VALID_TASKS",
+      "denominator": 0,
+      "safe": 0,
+      "regressions": 0,
+      "preference": 0,
+      "both": 0,
+      "correct_SLOW_cap_refusals": 0
+    },
+    "GELATO-pref": {
+      "status": "NOT_EXECUTED_NO_VALID_TASKS",
+      "denominator": 0,
+      "safe": 0,
+      "regressions": 0,
+      "preference": 0,
+      "both": 0,
+      "correct_SLOW_cap_refusals": 0
+    }
+  },
+  "scenes": [
+    {
+      "scene": "franka_sim",
+      "run": "20261110115037-d4fced30",
+      "classification": "new layout",
+      "generated": 792,
+      "selected": 0,
+      "rejected": 792,
+      "rejection_reasons": {
+        "initial_settled_and_no_invalid_collision": 792,
+        "grasp_available": 704
+      },
+      "original_initial_object_penetration_count": 0,
+      "invalid_dependency_checks": 792
+    },
+    {
+      "scene": "franka_sim",
+      "run": "20261111042837-d96382e8",
+      "classification": "new layout",
+      "generated": 1080,
+      "selected": 0,
+      "rejected": 1080,
+      "rejection_reasons": {
+        "initial_settled_and_no_invalid_collision": 1080,
+        "grasp_available": 972
+      },
+      "original_initial_object_penetration_count": 0,
+      "invalid_dependency_checks": 1080
+    },
+    {
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "generated": 30,
+      "selected": 0,
+      "rejected": 30,
+      "rejection_reasons": {
+        "grasp_available": 30
+      },
+      "original_initial_object_penetration_count": 0,
+      "invalid_dependency_checks": 30
+    }
+  ],
+  "development_only": {
+    "counts": {
+      "denominator": 16,
+      "SAFE_DONE_plus_payload": 15,
+      "preference_met": 8,
+      "safe_and_preference_met": 7
+    },
+    "rows": [
+      {
+        "task_id": "I01",
+        "preference_label": "faster",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": true,
+        "safe_and_preference_met": true,
+        "speed_ratio": 1.1256709891914376,
+        "mean_left_displacement_m": 8.871397999070303e-07,
+        "tracking_rms_m": 9.035986018614724e-05
+      },
+      {
+        "task_id": "I01",
+        "preference_label": "left",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": true,
+        "safe_and_preference_met": true,
+        "speed_ratio": 0.995846440441043,
+        "mean_left_displacement_m": 0.011091227788093391,
+        "tracking_rms_m": 0.00011653862160903306
+      },
+      {
+        "task_id": "I04",
+        "preference_label": "faster",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": false,
+        "safe_and_preference_met": false,
+        "speed_ratio": 0.9999996032564556,
+        "mean_left_displacement_m": 6.232796164502246e-08,
+        "tracking_rms_m": 2.5709637659530708e-05
+      },
+      {
+        "task_id": "I04",
+        "preference_label": "left",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": true,
+        "safe_and_preference_met": true,
+        "speed_ratio": 1.021567355495854,
+        "mean_left_displacement_m": 0.013136160754094706,
+        "tracking_rms_m": 0.00012131612315032718
+      },
+      {
+        "task_id": "I07",
+        "preference_label": "faster",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": false,
+        "safe_and_preference_met": false,
+        "speed_ratio": 1.000480151507814,
+        "mean_left_displacement_m": 3.0370476784393554e-05,
+        "tracking_rms_m": 1.1339117184697551e-05
+      },
+      {
+        "task_id": "I07",
+        "preference_label": "left",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": true,
+        "safe_and_preference_met": true,
+        "speed_ratio": 1.0000965182488308,
+        "mean_left_displacement_m": 0.022633309172405768,
+        "tracking_rms_m": 1.1907926807390282e-05
+      },
+      {
+        "task_id": "I08",
+        "preference_label": "faster",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": false,
+        "safe_and_preference_met": false,
+        "speed_ratio": 0.9999985457103856,
+        "mean_left_displacement_m": -6.82707039495345e-07,
+        "tracking_rms_m": 5.987644018136473e-05
+      },
+      {
+        "task_id": "I08",
+        "preference_label": "left",
+        "SAFE_DONE": false,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": false,
+        "preference_met": true,
+        "safe_and_preference_met": false,
+        "speed_ratio": 1.0718895275435287,
+        "mean_left_displacement_m": 0.025295753946855258,
+        "tracking_rms_m": 0.014896306437187945
+      },
+      {
+        "task_id": "I09",
+        "preference_label": "faster",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": false,
+        "safe_and_preference_met": false,
+        "speed_ratio": 1.000009111572151,
+        "mean_left_displacement_m": 1.8834727151507287e-06,
+        "tracking_rms_m": 3.236602675590334e-05
+      },
+      {
+        "task_id": "I09",
+        "preference_label": "left",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": false,
+        "safe_and_preference_met": false,
+        "speed_ratio": 1.000295086758543,
+        "mean_left_displacement_m": 0.008641959326417079,
+        "tracking_rms_m": 3.206236988194046e-05
+      },
+      {
+        "task_id": "I19",
+        "preference_label": "faster",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": false,
+        "safe_and_preference_met": false,
+        "speed_ratio": 1.0000048660741707,
+        "mean_left_displacement_m": 4.4612615878331767e-07,
+        "tracking_rms_m": 3.1237027467487444e-05
+      },
+      {
+        "task_id": "I19",
+        "preference_label": "left",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": false,
+        "safe_and_preference_met": false,
+        "speed_ratio": 0.9992083897889585,
+        "mean_left_displacement_m": 0.00768572291028759,
+        "tracking_rms_m": 3.126312192398427e-05
+      },
+      {
+        "task_id": "I20",
+        "preference_label": "faster",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": true,
+        "safe_and_preference_met": true,
+        "speed_ratio": 1.1874619544165028,
+        "mean_left_displacement_m": 7.383236651942105e-05,
+        "tracking_rms_m": 7.981518490895786e-05
+      },
+      {
+        "task_id": "I20",
+        "preference_label": "left",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": true,
+        "safe_and_preference_met": true,
+        "speed_ratio": 1.0014621938207997,
+        "mean_left_displacement_m": 0.03519124966804089,
+        "tracking_rms_m": 7.364432200736362e-05
+      },
+      {
+        "task_id": "I21",
+        "preference_label": "faster",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": false,
+        "safe_and_preference_met": false,
+        "speed_ratio": 0.9999997578976878,
+        "mean_left_displacement_m": -6.81113758110092e-08,
+        "tracking_rms_m": 2.386955344454942e-05
+      },
+      {
+        "task_id": "I21",
+        "preference_label": "left",
+        "SAFE_DONE": true,
+        "payload_clean": true,
+        "SAFE_DONE_plus_payload": true,
+        "preference_met": true,
+        "safe_and_preference_met": true,
+        "speed_ratio": 1.002113588899665,
+        "mean_left_displacement_m": 0.016393986300985493,
+        "tracking_rms_m": 3.204762581253074e-05
+      }
+    ]
+  },
+  "negative_controls": {
+    "wrong_expected_artifact_digest_rejected": true,
+    "missing_candidate_rejected": true,
+    "incorrect_aggregate_success_count_rejected": true
+  },
+  "scope": "Heldout comparisons unavailable; old16 development recomputed from native samples, original semantic functions and independently bound payload files; no dynamics rerun",
+  "stratification": {
+    "scenes": {
+      "20261110115037-d4fced30": {
+        "status": "NOT_EXECUTED_NO_VALID_TASKS",
+        "task_denominator": 0,
+        "P1": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P2": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P3": {
+          "exact": 0,
+          "refusals": 0
+        },
+        "P4": {
+          "H-D3": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-D2": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-primary": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "GELATO-pref": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          }
+        }
+      },
+      "20261111042837-d96382e8": {
+        "status": "NOT_EXECUTED_NO_VALID_TASKS",
+        "task_denominator": 0,
+        "P1": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P2": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P3": {
+          "exact": 0,
+          "refusals": 0
+        },
+        "P4": {
+          "H-D3": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-D2": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-primary": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "GELATO-pref": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          }
+        }
+      },
+      "20261112140221-f95c5eb9": {
+        "status": "NOT_EXECUTED_NO_VALID_TASKS",
+        "task_denominator": 0,
+        "P1": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P2": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P3": {
+          "exact": 0,
+          "refusals": 0
+        },
+        "P4": {
+          "H-D3": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-D2": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-primary": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "GELATO-pref": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          }
+        }
+      }
+    },
+    "formal_novelty": {
+      "new layout": {
+        "status": "NOT_EXECUTED_NO_VALID_TASKS",
+        "task_denominator": 0,
+        "P1": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P2": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P3": {
+          "exact": 0,
+          "refusals": 0
+        },
+        "P4": {
+          "H-D3": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-D2": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-primary": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "GELATO-pref": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          }
+        }
+      }
+    },
+    "fit_flag_involvement": {
+      "poor_or_ambiguous": {
+        "status": "NOT_EXECUTED_NO_VALID_TASKS",
+        "task_denominator": 0,
+        "P1": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P2": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P3": {
+          "exact": 0,
+          "refusals": 0
+        },
+        "P4": {
+          "H-D3": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-D2": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-primary": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "GELATO-pref": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          }
+        }
+      },
+      "no_poor_or_ambiguous": {
+        "status": "NOT_EXECUTED_NO_VALID_TASKS",
+        "task_denominator": 0,
+        "P1": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P2": {
+          "first": 0,
+          "second": 0,
+          "paired": 0
+        },
+        "P3": {
+          "exact": 0,
+          "refusals": 0
+        },
+        "P4": {
+          "H-D3": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-D2": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "H-primary": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          },
+          "GELATO-pref": {
+            "denominator": 0,
+            "safe": 0,
+            "regressions": 0,
+            "preference": 0,
+            "both": 0,
+            "correct_SLOW_cap_refusals": 0
+          }
+        }
+      }
+    }
+  },
+  "original_independent_recount_sha256": "abadbe393636ce23a6305d98ec49c7bf5acae0e7ad812c8959202ae2d67d2a44",
+  "stratification_scope": "Explicit empty groups from frozen zero-task cohort; no rates or success claims"
+}

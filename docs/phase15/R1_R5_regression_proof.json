@@ -1,0 +1,103 @@
+{
+  "status": "VERIFIED",
+  "full_suite_tests": 78,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "receipt_sha256": "ee6ecd86622b4be8bcec6b817fdfb83d4d8375c6d1e88ce355e08ccbacb05632",
+  "junit_sha256": "7f4e9eab43cb83046d334787eea060c6679029d29ce81cf8b8824cb6f85c6717",
+  "original_repository_files_checked": 197,
+  "post_test_changes_to_existing_files": [
+    {
+      "path": "scoop/language/extract.py",
+      "scope": "LF normalization only",
+      "before_sha256": "1631767a652005a5cd54a8b6814cc719478cbedca5a5a654a731d2216d0a4bb8",
+      "after_sha256": "5b2c61756c95d35d9b85da57c08cfc35650b8f3473c88222570a6776d1f67e52",
+      "reconstructed_original_bytes_match": true
+    },
+    {
+      "path": "scoop/scene/graph.py",
+      "scope": "LF normalization only",
+      "before_sha256": "333632b1dee7cff72538a940105aa84cc35c61bc05f40d306d47bded125d9430",
+      "after_sha256": "0166a15019146af9db4a57e55f129659b1e8c28efda26e56c65a35b99b1c69c1",
+      "reconstructed_original_bytes_match": true
+    }
+  ],
+  "R1_R5": {
+    "R1": [
+      "test_r1_fresh_plan_is_bitwise_and_execution_agrees[I01]",
+      "test_r1_fresh_plan_is_bitwise_and_execution_agrees[I04]",
+      "test_r1_fresh_plan_is_bitwise_and_execution_agrees[I09]",
+      "test_r1_changed_joint_number_is_rejected"
+    ],
+    "R2": [
+      "test_r2_rescore_complete_states_matches_every_original_gate[I01]",
+      "test_r2_rescore_complete_states_matches_every_original_gate[I04]",
+      "test_r2_rescore_complete_states_matches_every_original_gate[I09]",
+      "test_r2_changed_saved_state_is_rejected"
+    ],
+    "R3": [
+      "test_r3_rule_and_cached_language_are_identical[I01]",
+      "test_r3_rule_and_cached_language_are_identical[I02]",
+      "test_r3_rule_and_cached_language_are_identical[I03]",
+      "test_r3_rule_and_cached_language_are_identical[I04]",
+      "test_r3_rule_and_cached_language_are_identical[I05]",
+      "test_r3_rule_and_cached_language_are_identical[I06]",
+      "test_r3_rule_and_cached_language_are_identical[I07]",
+      "test_r3_rule_and_cached_language_are_identical[I08]",
+      "test_r3_rule_and_cached_language_are_identical[I09]",
+      "test_r3_rule_and_cached_language_are_identical[I10]",
+      "test_r3_rule_and_cached_language_are_identical[I11]",
+      "test_r3_rule_and_cached_language_are_identical[I12]",
+      "test_r3_rule_and_cached_language_are_identical[I13]",
+      "test_r3_rule_and_cached_language_are_identical[I14]",
+      "test_r3_rule_and_cached_language_are_identical[I15]",
+      "test_r3_rule_and_cached_language_are_identical[I16]",
+      "test_r3_rule_and_cached_language_are_identical[I17]",
+      "test_r3_rule_and_cached_language_are_identical[I18]",
+      "test_r3_rule_and_cached_language_are_identical[I19]",
+      "test_r3_rule_and_cached_language_are_identical[I20]",
+      "test_r3_rule_and_cached_language_are_identical[I21]",
+      "test_r3_rule_and_cached_language_are_identical[I22]",
+      "test_r3_rule_and_cached_language_are_identical[I23]",
+      "test_r3_rule_and_cached_language_are_identical[I24]",
+      "test_r3_rule_and_cached_language_are_identical[I25]",
+      "test_r3_rule_and_cached_language_are_identical[I26]",
+      "test_r3_rule_and_cached_language_are_identical[I27]",
+      "test_r3_rule_and_cached_language_are_identical[I28]",
+      "test_r3_rule_and_cached_language_are_identical[I29]",
+      "test_r3_rule_and_cached_language_are_identical[I30]",
+      "test_r3_changed_constraint_and_changed_prompt_are_rejected"
+    ],
+    "R4": [
+      "test_r4_original_gelato_matches_frozen_waypoints[gelato_native]",
+      "test_r4_original_gelato_matches_frozen_waypoints[gelato_rule]",
+      "test_r4_changed_gelato_waypoint_is_rejected"
+    ],
+    "R5": [
+      "test_r5_geopf_initial_path_is_regenerated_bitwise",
+      "test_r5_changed_initial_position_is_rejected"
+    ]
+  },
+  "negative_controls": [
+    "test_asset_manifest_escape_is_rejected_before_any_copy[../outside.obj]",
+    "test_asset_manifest_escape_is_rejected_before_any_copy[../../outside.obj]",
+    "test_asset_manifest_escape_is_rejected_before_any_copy[.]",
+    "test_duplicate_asset_destination_is_rejected",
+    "test_hybrid_malformed_or_hard_preference_is_rejected[record0]",
+    "test_hybrid_malformed_or_hard_preference_is_rejected[record1]",
+    "test_hybrid_malformed_or_hard_preference_is_rejected[record2]",
+    "test_hybrid_malformed_or_hard_preference_is_rejected[record3]",
+    "test_hybrid_malformed_or_hard_preference_is_rejected[record4]",
+    "test_dense_checker_rejects_an_interior_violation_with_safe_endpoints",
+    "test_real_checker_rejects_changed_speed_and_nonfinite_joint",
+    "test_adapter_rejects_tool_activity_even_with_valid_json",
+    "test_adapter_rejects_unsupported_old_cli",
+    "test_r4_changed_gelato_waypoint_is_rejected",
+    "test_r5_changed_initial_position_is_rejected",
+    "test_r3_changed_constraint_and_changed_prompt_are_rejected",
+    "test_r1_changed_joint_number_is_rejected",
+    "test_r2_changed_saved_state_is_rejected"
+  ],
+  "scope": "All existing repository files in the78-test source binding unchanged except proven byte-reconstructable CRLF-to-LF normalization. Newly added optional H-D2/H-D3 modules and audit scripts are separately scoped; default hybrid unchanged."
+}

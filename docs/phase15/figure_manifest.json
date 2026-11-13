@@ -1,0 +1,19 @@
+{
+  "status": "VISUALLY_VERIFIED",
+  "resources": {
+    "ac_connected": true,
+    "ac_raw": 1,
+    "battery_percent": 100,
+    "available_bytes": 4054650880,
+    "free_gib": 3.776
+  },
+  "source_sha256": "8c65864cabe9e48107a236eaed0bc529dbcbf9459b33de1891a78c05bbae6713",
+  "diagnostic_sha256": "25da74e2ac28b67ac55451c7c071fa79d26c353587faed5ae7fb3baff7c7b326",
+  "figures": {
+    "input_stability.png": "ba66c6bdbdb6731420d7bfcd3544f0109f4c6046575c1216fabc46362265d3f0",
+    "layout_novelty.png": "7766adfd9f8390c6e2de0a6a6fbf9978c10a2fb256ad4bc4ab9797051f74546a"
+  },
+  "scope": "Matplotlib Agg CPU plots of measured values; not native rendered camera evidence",
+  "inspected_utc": "2026-11-13T02:07:46.890303+00:00",
+  "inspection": "Both figures inspected; shared layout axes, units, object labels and per-object contact crosses legible; no missing/clipped caption. Scientific CPU plots, not camera render evidence."
+}
