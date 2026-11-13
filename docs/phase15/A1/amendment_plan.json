@@ -1,0 +1,20 @@
+{
+  "status": "PRE_METHOD_IMPLEMENTATION",
+  "recorded_utc": "2026-11-13T02:20:50.287286+00:00",
+  "A0_sha256": "6892bb99668926b49bab0d6e17c21df01905bf78d5b77ebc67bd94f47898e4f5",
+  "steer_sha256": "7edea4b0372bef72326371c299d9911384f77f46726d4882f89a95dba59b2a89",
+  "grasp_policy": "Unmodified original search_grasp,36 candidates and original fixed ranking, one cached selection/object/scene shared by all methods",
+  "corridor_definition": "Straight start-to-goal segment projected onto XY; exact minimum distance from each graph bbox XY projection; distance<=0.05m adds a role",
+  "role_definition": "carried,target,all canonical region/keepout IDs,plus bbox distance<=5cm from projected straight segment",
+  "unstable_nonrole": "Original per-object5mm/3deg/1mm stability fails; inflate graph AABB equally in all3 axes by norm(displacement_over2s)*15; inflated XY-box distance must be>5cm and inflated3D AABB must not overlap any role AABB",
+  "scene_physics_edits": false,
+  "full_scene_stability_still_reported": true,
+  "method_gates_unchanged": true,
+  "noncarried_execution_displacement": "Record maximum per-object native displacement; >5mm labels input_quality_scene_drift, diagnostic only",
+  "candidate_order_unchanged": true,
+  "H_D3_sha256": "17ab3205a396802eabfa851f9569d4e3e5169ab94bc9b782c2c0de482f68c768",
+  "H_D2_sha256": "5a635738dc347e12127c1368e8863400c2464aea55b6dd4fe32c0e0decb3c79a",
+  "expected_code_overrides": {
+    "scoop/tasks/fixed_grasp.py": "1b9f440368072b9131ccd4944d9270530ad129840c146964256d206a56572415"
+  }
+}

@@ -31,10 +31,6 @@ def fixed_grasp(object_id: int, graph: object, reach: object) -> dict:
         )
     )
     if not same_object:
-        if getattr(graph, "stored_post_contact", False):
-            from scoop.scene.top_grasp import generic_top_grasp
-
-            return generic_top_grasp(object_id, graph, reach)
         from scoop.tasks.grasps import search_grasp
 
         functions = FunctionsV2(graph, tcp=True, lower_carry=True)

@@ -1,0 +1,12 @@
+{
+  "status": "A0_PRESERVED_BEFORE_A1_CODE_CHANGES",
+  "utc": "2026-11-13T02:20:50.287286+00:00",
+  "original_prereg_sha256": "6892bb99668926b49bab0d6e17c21df01905bf78d5b77ebc67bd94f47898e4f5",
+  "original_commit": "e542902869b18f1540399d5851e0e13c6cdc60dd",
+  "last_A0_report_commit": "3a5dfad32e7d1b6a3bbab2b25c46343f09ab7d4a",
+  "code_files": 83,
+  "public_files": 11,
+  "runtime_original_paths_retained": true,
+  "root_A0_registration_not_overwritten": true,
+  "amendment_steer_sha256": "7edea4b0372bef72326371c299d9911384f77f46726d4882f89a95dba59b2a89"
+}
