@@ -1,0 +1,45 @@
+{
+  "head_before": "f0d9928ef7a897b155a7f9dff75bcfeed2c94cdf",
+  "protected_refs": {
+    "refs/heads/hybrid-d2": "3449ca3e4b5890c4276c0ec10f69b02281d61708",
+    "refs/heads/main": "69385a11d6c1680847b431d5af13f37fad14dbd0",
+    "refs/tags/v0.1": "ebd1e418c472ec582c5c0bbd5ca511303c20843a",
+    "refs/tags/v0.1^{}": "434e1121b2d77c0817c1c667f9d7686c4e405631",
+    "refs/tags/v0.2": "e1de1700d7772ed11b859b12e5c77be1d35c23af",
+    "refs/tags/v0.2^{}": "25fca925ecbe8d07d7766014918f145aa73f0045"
+  },
+  "prereg_sha256": "6892bb99668926b49bab0d6e17c21df01905bf78d5b77ebc67bd94f47898e4f5",
+  "scan": {
+    "passed": true,
+    "files_scanned": 249,
+    "secret_hits": [],
+    "secret_count": 0,
+    "host_path_hits": [],
+    "host_path_count": 0,
+    "large_files": [],
+    "fixture_bytes": 16174639,
+    "maximum_file_bytes": 5000000,
+    "maximum_fixture_bytes": 20000000,
+    "scope": "Publishable Git blobs, including byte-identical GELATO files; submodule contents are pinned upstream commits"
+  },
+  "resources": {
+    "ac_connected": true,
+    "ac_raw": 1,
+    "battery_percent": 100,
+    "available_bytes": 3936690176,
+    "free_gib": 3.666
+  },
+  "checkpoint_hours": 2,
+  "due_utc": "2026-11-13T02:47:45.921971+00:00",
+  "actual_utc": "2026-11-13T02:47:50.275804+00:00",
+  "elapsed_seconds": 7204.353833,
+  "status": "CHECKED_BEFORE_COMMIT",
+  "steer_ack": "S2",
+  "steer_sha256": "7edea4b0372bef72326371c299d9911384f77f46726d4882f89a95dba59b2a89",
+  "task_denominator": null,
+  "active_amendment": "A1",
+  "A0_task_denominator": 0,
+  "numerical_method_units": 0,
+  "model_attempts": 0,
+  "minimum_end_utc": "2026-11-13T10:47:45.921971+00:00"
+}

@@ -6,7 +6,7 @@ I audited three fixed reconstructions and could not construct any valid v8 tasks
 | franka_sim / d96382e8 | 10 | 1080 | 0 | The initial state drifted; later states developed robot-base contacts. |
 | scan_seed42 / f95c5eb9 | 3 | 30 | 0 | The scene was stable, but all three single-rule top grasps failed. |
 
-I classify all three as new layouts under the fixed name-multiset and 3 cm-median rule. However, the matched positions in both franka reconstructions remain close to the original scene: median shifts 6.8 and 13.1 mm. Their object sets or names changed. Only scan_seed42 provides a genuinely new placement, with three objects. I cannot claim generalization across three new placements.
+I classify all three as new layouts under the fixed name-multiset and 3 cm-median rule. However, the matched positions in both franka reconstructions remain close to the original scene: median shifts 6.8 and 13.1 mm. Their object sets or names changed. Only scan_seed42 has a new placement, with three objects. I cannot claim generalization across three new placements.
 
 I retained the following input issues by object:
 
@@ -28,7 +28,7 @@ I retained the following input issues by object:
 
 I also ran a supplementary source-world control without the robot. Both franka scenes passed 0/30 stability windows, and scan_seed42 passed 30/30, matching the whole-scene outcome with Panda. I checked the listed solver and physics options and found no differences. These controls remain outside v8.
 
-I preserved the original geometry, physical properties and thresholds. I marked objects49,90,105 as input-quality issues, without excluding a task solely because of that label. I retained both the original 2 s attempt and every uniform preparation window through 60 s. These failures prevent task construction; they do not establish a planner or language-model failure. P1/P2/P4 have empty denominators, and P3 has no extraction trials.
+I preserved the original geometry, physical properties and thresholds. I marked objects 49,90,105 as input-quality issues, without excluding a task solely because of that label. I retained both the original 2 s attempt and every uniform preparation window through 60 s. These failures prevent task construction; they do not establish a planner or language-model failure. P1/P2/P4 have empty denominators, and P3 has no extraction trials.
 
 I executed one unconstrained smoke move in each franka scene; both passed SAFE_DONE with payload. The scan smoke stopped at grasp construction and was not executed. I excluded smoke tasks from v8 by construction.
 

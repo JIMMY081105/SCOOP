@@ -1,11 +1,14 @@
-# Amendment A1: pre-method implementation
+# Amendment A1: shared grasp search completed
 
 Authorized by changed steering S2 before any v8 method or LM call.
-A0 remains preserved at its original registration and code snapshot.
+A0 registration, code and evidence remain preserved.
 
-The new-scene single-candidate shortcut is removed. Unregistered objects now
-use the unmodified original36-candidate search and its exact selection ranking.
-The archived single-candidate source, H-D3 and H-D2 hashes remain unchanged.
-Shared grasp search, admission by task, regression validation and the
-second preregistration are pending. No A1 method may run before registration
-is committed and pushed.
+The exact original36-candidate search completed for all22 objects;13 have a
+clean grasp. All three scan objects have a clean grasp. Every object has one
+fixed cached selection shared by all methods. Search guards and ranking,
+H-D3/H-D2 hashes and the archived A0 single-candidate source are unchanged.
+
+The fixed-order A1 candidate audit is running. Analytic corridor/envelope
+controls and mocked frontend cache/retry/isolation controls passed13 checks;
+those tests made no real CLI/model request. Full regression and final A1
+preregistration/push remain pending. No A1 method has run.

@@ -1,0 +1,480 @@
+{
+  "protocol": {
+    "classification": "A1_PREMETHOD_SHARED_GRASP_SELECTION",
+    "recorded_utc": "2026-11-13T02:23:33.093731+00:00",
+    "search_source_sha256": "5cd9f68fde7af2748c68b428892538d2e2534b96643d796b0d300522d6822778",
+    "wrapper_sha256": "1b9f440368072b9131ccd4944d9270530ad129840c146964256d206a56572415",
+    "archived_A0_single_rule_sha256": "f987cb8fd36cedb06e08800f4a31ec57ab5ae4d670b53da52c6d1ea144e21460",
+    "policy": "Exact original36 candidates: depth0/5/10mm crossed with12 yaw angles; original guards and original selected ranking, no re-fit or outcome-based retry",
+    "role": "One cached choice/object/frozen scene shared by every method; unavailable objects remain unavailable"
+  },
+  "objects": [
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 9,
+      "name": "book",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "ec19d34f4914c0ee3abf92d241248fbf6761bc0b3727c9236280e8d5974600b9",
+      "selected_pose": null
+    },
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 16,
+      "name": "tin can",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "e9af5ca81f0799ca5e730ffa52742bc814bedacdd30ec12b5c84de14ed7bc1a4",
+      "selected_pose": null
+    },
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 18,
+      "name": "magazine",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 2,
+      "cache_sha256": "136d96fac668d899dee1adb027f4142955dc88d1e4d6e04adac04e578d0118ca",
+      "selected_pose": {
+        "grasp": [
+          0.2432950576354838,
+          0.140659,
+          0.15013245151613774
+        ],
+        "pregrasp": [
+          0.2432950576354838,
+          0.140659,
+          0.2501324515161378
+        ],
+        "quat": [
+          0.0021334153439750993,
+          0.997839932942917,
+          0.04263274402953723,
+          0.04993361492979673
+        ],
+        "yaw_delta_deg": 0.0,
+        "depth_offset_m": 0.01
+      }
+    },
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 19,
+      "name": "tuna can",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 15,
+      "cache_sha256": "729aa8815217fb4f9946f1f1b3fb81bb0e66cfcddc274aa200768c8a0c2266c1",
+      "selected_pose": {
+        "grasp": [
+          0.34861973116844064,
+          -0.06018326883155936,
+          0.15033445151613778
+        ],
+        "pregrasp": [
+          0.34861973116844064,
+          -0.06018326883155936,
+          0.25033445151613776
+        ],
+        "quat": [
+          -0.017137748381087184,
+          0.9055690459520302,
+          0.4212443301132287,
+          0.046949067524431946
+        ],
+        "yaw_delta_deg": 45.0,
+        "depth_offset_m": 0.0
+      }
+    },
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 20,
+      "name": "cereal box",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 6,
+      "cache_sha256": "540aa827870132ceecf31c292a992a074037afd4a48643adf952c9f9f3030fec",
+      "selected_pose": {
+        "grasp": [
+          0.2939250576354838,
+          -0.165208,
+          0.16577145151613776
+        ],
+        "pregrasp": [
+          0.2939250576354838,
+          -0.165208,
+          0.26577145151613774
+        ],
+        "quat": [
+          0.0021334153439750993,
+          0.997839932942917,
+          0.04263274402953723,
+          0.04993361492979673
+        ],
+        "yaw_delta_deg": 0.0,
+        "depth_offset_m": 0.0
+      }
+    },
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 23,
+      "name": "power drill",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "0180cefdb3ea3df2eb9ab8b93af388fb6fb327e3921387b2ba99ea10fc2d6cb0",
+      "selected_pose": null
+    },
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 24,
+      "name": "green can",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 3,
+      "cache_sha256": "81b688fc01996006690e0de43828da76e461e98e6177f52634fcd089d20e3380",
+      "selected_pose": {
+        "grasp": [
+          0.177062,
+          0.14362405763548383,
+          0.16479745151613778
+        ],
+        "pregrasp": [
+          0.177062,
+          0.14362405763548383,
+          0.26479745151613776
+        ],
+        "quat": [
+          -0.033799845269204876,
+          0.6754334807187905,
+          0.7357252855265425,
+          0.03681695018282933
+        ],
+        "yaw_delta_deg": 90.0,
+        "depth_offset_m": 0.0
+      }
+    },
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 25,
+      "name": "mustard bottle",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "83ec0c81e844a9568c81ee606da3acb4d749b2f4b1926afce38a5fb97ef6cd6d",
+      "selected_pose": null
+    },
+    {
+      "run": "20261110115037-d4fced30",
+      "object_id": 33,
+      "name": "cereal box",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "7c9dca1fa01400dd748001e721c1ffc29f1f4d654eea116e508111bce37e62eb",
+      "selected_pose": null
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 21,
+      "name": "cereal box",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "c0ff5c8db37cf659950e98c8f8ca3ef75029c5e301cee2080d4a57001704aaef",
+      "selected_pose": null
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 30,
+      "name": "tin can",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "9717d639198d3136d0914f96c869685989f85a068a6394184d8dfe3ecb3fe01f",
+      "selected_pose": null
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 39,
+      "name": "tin can",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 11,
+      "cache_sha256": "7496fe44dc2e8e14972478a8314a4b0dd9fcf5ef23ea707d603f08252be3f939",
+      "selected_pose": {
+        "grasp": [
+          0.35165602881774194,
+          -0.06133607700596204,
+          0.15004745151613774
+        ],
+        "pregrasp": [
+          0.35165602881774194,
+          -0.06133607700596204,
+          0.2500474515161378
+        ],
+        "quat": [
+          -0.023119215580192407,
+          0.8428383588243582,
+          0.535841005834077,
+          0.04431048670398144
+        ],
+        "yaw_delta_deg": 60.0,
+        "depth_offset_m": 0.0
+      }
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 41,
+      "name": "cereal box",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 6,
+      "cache_sha256": "29d9f900127e0214acea9a5645aeb3e2c7ebbbd1fcc06980040537b4f2b08f96",
+      "selected_pose": {
+        "grasp": [
+          0.29344305763548384,
+          -0.164365,
+          0.16750312242583035
+        ],
+        "pregrasp": [
+          0.29344305763548384,
+          -0.164365,
+          0.26750312242583035
+        ],
+        "quat": [
+          0.0021334153439750993,
+          0.997839932942917,
+          0.04263274402953723,
+          0.04993361492979673
+        ],
+        "yaw_delta_deg": 0.0,
+        "depth_offset_m": 0.0
+      }
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 42,
+      "name": "cereal box",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 1,
+      "cache_sha256": "9b02f1ef43f8c29b38bbe27bc6c0a996a657a38733631571e6cfef642e683046",
+      "selected_pose": {
+        "grasp": [
+          0.25766697118225806,
+          0.12946592299403795,
+          0.15188445151613778
+        ],
+        "pregrasp": [
+          0.25766697118225806,
+          0.12946592299403795,
+          0.25188445151613775
+        ],
+        "quat": [
+          -0.042177071360006334,
+          0.46199892710884,
+          0.8854711028538954,
+          0.026814399349604324
+        ],
+        "yaw_delta_deg": 120.0,
+        "depth_offset_m": 0.01
+      }
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 45,
+      "name": "mustard bottle",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 1,
+      "cache_sha256": "0a99584ab06ea83739b6ef1614a9c4138debb3ce64e1c4fd0bbda24835df72cd",
+      "selected_pose": {
+        "grasp": [
+          0.5415530752110614,
+          -0.002297193620497953,
+          0.15703045151613776
+        ],
+        "pregrasp": [
+          0.5415530752110614,
+          -0.002297193620497953,
+          0.2570304515161378
+        ],
+        "quat": [
+          -0.028705106590863023,
+          0.7656864736982613,
+          0.6412692933819106,
+          0.04091374117083793
+        ],
+        "yaw_delta_deg": 75.0,
+        "depth_offset_m": 0.01
+      }
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 46,
+      "name": "tuna can",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 3,
+      "cache_sha256": "51110aefeadd8755c83ef814e546e42f9ec05ed998efc0af1df967d5d0ec8d44",
+      "selected_pose": {
+        "grasp": [
+          0.18778119362049797,
+          0.1540260752110614,
+          0.16989545151613772
+        ],
+        "pregrasp": [
+          0.18778119362049797,
+          0.1540260752110614,
+          0.2698954515161377
+        ],
+        "quat": [
+          -0.04922795935069264,
+          0.08797623189780102,
+          0.9948679637319101,
+          0.008632808300528844
+        ],
+        "yaw_delta_deg": 165.0,
+        "depth_offset_m": 0.005
+      }
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 49,
+      "name": "power drill",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "d31bfb9856f60691035aeede19e6e5d18cfaa4199b078b3a7b1afe91b20369df",
+      "selected_pose": null
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 57,
+      "name": "black can",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 3,
+      "cache_sha256": "6074702cdb3592857095a46aad8e28b8b53d62bf543e24e30d79bd43288384db",
+      "selected_pose": {
+        "grasp": [
+          0.27819619362049797,
+          -0.04669092478893859,
+          0.13600345151613774
+        ],
+        "pregrasp": [
+          0.27819619362049797,
+          -0.04669092478893859,
+          0.21421190255807843
+        ],
+        "quat": [
+          -0.04922795935069264,
+          0.08797623189780102,
+          0.9948679637319101,
+          0.008632808300528844
+        ],
+        "yaw_delta_deg": 165.0,
+        "depth_offset_m": 0.0
+      }
+    },
+    {
+      "run": "20261111042837-d96382e8",
+      "object_id": 58,
+      "name": "cereal box",
+      "status": "NO_CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 0,
+      "cache_sha256": "0482bbad9570c1982bbfc6f5391e094fbc2519c32f0da9f5aba336c6f1ca7911",
+      "selected_pose": null
+    },
+    {
+      "run": "20261112140221-f95c5eb9",
+      "object_id": 90,
+      "name": "banana",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 27,
+      "cache_sha256": "c0181aa06933de3094c25a9361e6f1b7d4b0b72897a6a5072a4b4e2c33c34d9e",
+      "selected_pose": {
+        "grasp": [
+          0.48193807700596203,
+          0.1952880288177419,
+          0.13602345151613776
+        ],
+        "pregrasp": [
+          0.48193807700596203,
+          0.1952880288177419,
+          0.23602345151613774
+        ],
+        "quat": [
+          -0.047679999738529356,
+          0.217079910105748,
+          0.9748735278319406,
+          0.014984491513593885
+        ],
+        "yaw_delta_deg": 150.0,
+        "depth_offset_m": 0.0
+      }
+    },
+    {
+      "run": "20261112140221-f95c5eb9",
+      "object_id": 105,
+      "name": "mug",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 24,
+      "cache_sha256": "deaffcf043bc5200a7c7fa164658d30c062613d6e5a114835b09e7a8446ac368",
+      "selected_pose": {
+        "grasp": [
+          0.47496780637950203,
+          -0.2498579247889386,
+          0.14751745151613777
+        ],
+        "pregrasp": [
+          0.47496780637950203,
+          -0.2498579247889386,
+          0.24751745151613774
+        ],
+        "quat": [
+          -0.004402480940608532,
+          0.9837385842477749,
+          0.17251226188650023,
+          0.04978489251323845
+        ],
+        "yaw_delta_deg": 15.0,
+        "depth_offset_m": 0.0
+      }
+    },
+    {
+      "run": "20261112140221-f95c5eb9",
+      "object_id": 107,
+      "name": "power drill",
+      "status": "CLEAN_GRASP",
+      "candidate_count": 36,
+      "eligible_count": 12,
+      "cache_sha256": "0923d462313dbe1801bbcc5f0d5259ec5bc3a906b976f638869cad014589a728",
+      "selected_pose": {
+        "grasp": [
+          0.6790980576354838,
+          -0.02623,
+          0.14825345151613775
+        ],
+        "pregrasp": [
+          0.6790980576354838,
+          -0.02623,
+          0.23112202788933356
+        ],
+        "quat": [
+          0.0021334153439750993,
+          0.997839932942917,
+          0.04263274402953723,
+          0.04993361492979673
+        ],
+        "yaw_delta_deg": 0.0,
+        "depth_offset_m": 0.01
+      }
+    }
+  ]
+}
