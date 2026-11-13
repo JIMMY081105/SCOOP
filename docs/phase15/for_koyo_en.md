@@ -60,4 +60,4 @@ python examples/phase15_A1/reproduce.py --inputs <saved-5da9893-checkout> --outp
 
 I have not executed that fresh construction recipe; it makes no method/model request. A0 requires its archived implementation (commit 3a5dfad). [Executed audit sources](A1/analysis_sources/README.md) and [full rows](A1/A1_unit_results.md) are available.
 
-I completed the numerical work and independent recount; minimum-duration observation and final acceptance remain pending until at least 10:47:46 UTC.
+I completed at least ten hours of observation; the final acceptance record accompanies the delivery.

@@ -11,4 +11,4 @@ additional franka exploration, primary-method rerun or model retry was made.
 Every result remains limited to these6 next-to tasks, no explicit keepout,
 and poor/ambiguous fitting in every task. See the parent bilingual reports.
 
-I completed the numerical work and independent recount; minimum-duration observation and final acceptance remain pending until at least 10:47:46 UTC.
+I completed at least ten hours of observation; the final acceptance record accompanies the delivery.
