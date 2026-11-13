@@ -14,6 +14,22 @@ I could not construct a valid task in either franka reconstruction. Nine of19 ob
 
 I preserved A0 and made no A2 or additional franka exploratory run. The A0 reproduction command below requires an isolated checkout of the archived A0 implementation (for example commit3a5dfad). The current A1 construction recipe is `python examples/phase15_A1/reproduce.py --inputs <saved-upstream-checkout> --output <new-directory>`; I have not yet executed that fresh recipe. It makes no method or model request. The following historical section concerns A0 only.
 
+## Completed A1 subset: H-D3 and raw failures
+
+I independently recounted H-D3:10/12 safe with payload,5/12 preferences met,5/12 both,0 regressions and3 correct SLOW-cap refusals. Ten conditions executed; two lacked a safe SCOOP base and remain in the denominator. The direction-speed diagnostic is within[0.95,1.05] for5/5 available direction executions. Other variants remain pending.
+
+Among the4 tasks requiring SLOW (C0000,C0002,C0004,C0009, including inherited constraints), SCOOP-ref passes3/4 and GELATO-rule0/4. Both pass the2 non-SLOW tasks (C0007,C0011), as does the common unmodified-path prerequisite. Formal GeoPF units remain pending. Coverage remains only these six next-to tasks in one three-object scene.
+
+| P1 task | Method | Registered category | Raw first failure |
+| --- | --- | --- | --- |
+| C0000 | SCOOP-ref | Input quality | PLAN_INFEASIBLE |
+| C0000 | GELATO-rule | Input quality | SLOW |
+| C0002 | GELATO-rule | Input quality | TECHNICAL_ERROR |
+| C0004 | GELATO-rule | Input quality | SLOW |
+| C0009 | GELATO-rule | Input quality | TECHNICAL_ERROR |
+
+Every task involves a poor or ambiguous fit, so the registered priority assigns every failure to input quality. This records an association and does not identify the cause. In C0002/C0009, the original GELATO optimizer produced nonpositive speeds under combined slow and low constraints. The frozen speed_repair.py rule, byte-identical to v0.1, covers only one local slower constraint and rejects that combination. This is preregistered GELATO-rule behavior, not a new guard or an environment fault.
+
 ## A0: no valid task under the original registration
 
 I audited three fixed reconstructions and could not construct any valid v8 tasks under the registered gates. I therefore did not run the held-out method comparison or request any language-model extraction.
