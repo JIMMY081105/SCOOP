@@ -1,0 +1,9 @@
+{
+  "file": "A1_direction_timing.svg",
+  "original_plot_sha256": "9a82fbdd5c7160d210e91e2aa5a6702cfe0009ff276640c705309ed854deb055",
+  "published_sha256": "c408b96004158a6fe0ef8522530720ee05eb318ffae96100658595c51ea86af3",
+  "change": "Normalize CRLF and trailing formatting whitespace in public SVG only",
+  "normalized_XML_tree_equal": true,
+  "PNG_byte_identical": true,
+  "original_plot_and_comparison_record_retained": true
+}
