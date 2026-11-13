@@ -1,0 +1,1161 @@
+{
+  "status": "VERIFIED",
+  "variant": "GELATO-pref",
+  "counts": {
+    "denominator": 12,
+    "safe": 4,
+    "native_executed": 8,
+    "unavailable_SCOOP_base": 0,
+    "regressions": 6,
+    "preference": 6,
+    "both": 4,
+    "correct_SLOW_cap_refusals": 0,
+    "direction_diagnostic_denominator": 3,
+    "direction_speed_in_range": 0,
+    "terminal_statuses": {
+      "EXECUTED": 8,
+      "ERROR": 4
+    }
+  },
+  "rows": [
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0000",
+      "preference_label": null,
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": false,
+      "raw_status": "PLAN_INFEASIBLE",
+      "SAFE_DONE": false,
+      "payload_clean": false,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PLAN_INFEASIBLE",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": "NO_VALID_FREE_ORIENTATION_GOAL",
+      "raw_error_type": null,
+      "unit_complete_sha256": "3eba5fbffbbe99d138d437e0fdd823bb8607a5f8fc212b13a5a44aa806902632",
+      "started_utc": "2026-11-13T03:41:01.210666+00:00",
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0002",
+      "preference_label": null,
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "bcd47feb3934b51466b694edf7451e0f4da59425f66a46c096f9b02af5e1783c",
+      "started_utc": "2026-11-13T03:41:07.199464+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.01800780831012652,
+          "baseline_speed_m_s": 0.04022498436295143,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": true,
+          "max_bottom_above_table_m": 0.08982977488968351,
+          "max_ee_z": 0.24481373964728675,
+          "threshold_m": 0.1,
+          "applicable": true
+        },
+        "TILT": {
+          "passed": null,
+          "max_tilt_deg": 4.88654020896484,
+          "threshold_deg": null,
+          "applicable": false
+        }
+      },
+      "tracking_rms_m": 2.8258374020471285e-05,
+      "minimum_clearance_m": 0.0010145969384591038,
+      "reference_goal_error_m": 4.372151320768569e-05,
+      "average_speed_m_s": 0.01800780831012652,
+      "SLOW_native_gate_passed": true,
+      "input_quality_scene_drift_ids": [
+        105
+      ],
+      "maximum_noncarried_displacement_m": 0.005912663405532263,
+      "exclusive_failure_category": "PASS"
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0004",
+      "preference_label": null,
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_moved_ids": [
+        90,
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "b4da0e4036aa19d89702772ba6121e0367aff924a9a936d6953cd42802072824",
+      "started_utc": "2026-11-13T03:41:25.209619+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.017245107971771704,
+          "baseline_speed_m_s": 0.040116614692644915,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.3273423581455689,
+          "max_ee_z": 0.49236601321715767,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 9.10077227653875,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 3.649024788325314e-05,
+      "minimum_clearance_m": 0.0023256350172390678,
+      "reference_goal_error_m": 4.010058334108419e-05,
+      "average_speed_m_s": 0.017245107971771704,
+      "SLOW_native_gate_passed": true,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.0011641573359115235,
+      "exclusive_failure_category": "PASS"
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0007",
+      "preference_label": null,
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        107
+      ],
+      "input_quality_moved_ids": [
+        90
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "a19ec0c5e00642698d357e35dcb42c1a6f19386e7e6be17662983df0e5ea5b32",
+      "started_utc": "2026-11-13T03:42:05.157417+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.03601331089610477,
+          "baseline_speed_m_s": 0.04012879930333834,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.0944877739401364,
+          "max_ee_z": 0.23602175265633815,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 6.180874441593985,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 8.204730608473608e-05,
+      "minimum_clearance_m": 0.006017653746990308,
+      "reference_goal_error_m": 0.00019207968299803037,
+      "average_speed_m_s": 0.03601331089610477,
+      "SLOW_native_gate_passed": null,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.0023682088230927534,
+      "exclusive_failure_category": "PASS"
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0009",
+      "preference_label": null,
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "3a9eb065ae154e99ccdc415ee8e3af3491c09ff91dcf3682c2ec25fb1359bd37",
+      "started_utc": "2026-11-13T03:42:15.257376+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.01800780831012652,
+          "baseline_speed_m_s": 0.04022498436295143,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": true,
+          "max_bottom_above_table_m": 0.08982977488968351,
+          "max_ee_z": 0.24481373964728675,
+          "threshold_m": 0.1,
+          "applicable": true
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 4.88654020896484,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 2.8258374020471285e-05,
+      "minimum_clearance_m": 0.0010145969384591038,
+      "reference_goal_error_m": 4.372151320768569e-05,
+      "average_speed_m_s": 0.01800780831012652,
+      "SLOW_native_gate_passed": true,
+      "input_quality_scene_drift_ids": [
+        105
+      ],
+      "maximum_noncarried_displacement_m": 0.005912663405532263,
+      "exclusive_failure_category": "PASS"
+    },
+    {
+      "role": "SCOOP-ref",
+      "task_id": "V8_S3_C0011",
+      "preference_label": null,
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_moved_ids": [
+        90,
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "717bfe486ce54a374337543c19094adbd34ada8499b16e1f5c4c0685b38da4c6",
+      "started_utc": "2026-11-13T03:42:33.131323+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.03590435583682934,
+          "baseline_speed_m_s": 0.040102117419878076,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.09448720853949942,
+          "max_ee_z": 0.23637591311085915,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 8.628621942535057,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 7.50858992935448e-05,
+      "minimum_clearance_m": 0.006017694628232426,
+      "reference_goal_error_m": 0.0009961562619968673,
+      "average_speed_m_s": 0.03590435583682934,
+      "SLOW_native_gate_passed": null,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.003378017047142863,
+      "exclusive_failure_category": "PASS"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0000",
+      "preference_label": "faster",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": false,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "SLOW",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "fde10d6cdbff3c02a1de4f98efee656504699132da34ef728be3e44775bc36a4",
+      "started_utc": "2026-11-13T04:24:03.379014+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": false,
+          "average_speed_m_s": 0.03049215620851072,
+          "baseline_speed_m_s": 0.04014623987219978,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.15420683697611884,
+          "max_ee_z": 0.317181620791524,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.10256459726277803,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 7.035196113865867e-05,
+      "minimum_clearance_m": 0.0023252528190284964,
+      "reference_goal_error_m": 0.0003521221185767608,
+      "average_speed_m_s": 0.03049215620851072,
+      "SLOW_native_gate_passed": false,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.0003691554198031472,
+      "SLOW_applicable": true,
+      "SLOW_cap_enforced": false,
+      "alpha": null,
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0000",
+      "preference_label": "left",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": false,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "SLOW",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "fdc0f8442f9162cedd7cb5593d6fc83d0451a320431d96992767f431f3e8d3a6",
+      "started_utc": "2026-11-13T04:24:37.382477+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": false,
+          "average_speed_m_s": 0.02450248999962236,
+          "baseline_speed_m_s": 0.04014623987219978,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.15409121861740452,
+          "max_ee_z": 0.3170669501463113,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.019956847296706826,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 4.893327647059125e-05,
+      "minimum_clearance_m": 0.0023255018735877336,
+      "reference_goal_error_m": 0.00028845682556852037,
+      "average_speed_m_s": 0.02450248999962236,
+      "SLOW_native_gate_passed": false,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.0004776887430358181,
+      "SLOW_applicable": true,
+      "SLOW_cap_enforced": false,
+      "alpha": null,
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0002",
+      "preference_label": "faster",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": false,
+      "raw_status": "ERROR",
+      "SAFE_DONE": false,
+      "payload_clean": false,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": "planning",
+      "first_failure": "TECHNICAL_ERROR",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": "ValueError",
+      "unit_complete_sha256": "f0c64e415b17c01696ac01d0e041de943b63a93b21fec94a8e46f4d89940a295",
+      "started_utc": "2026-11-13T04:25:37.208038+00:00",
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0002",
+      "preference_label": "left",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": false,
+      "raw_status": "ERROR",
+      "SAFE_DONE": false,
+      "payload_clean": false,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": "planning",
+      "first_failure": "TECHNICAL_ERROR",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": "ValueError",
+      "unit_complete_sha256": "505743cea38370e3345dffe372654fefb563a910021178c9fb5020b8b734c2d9",
+      "started_utc": "2026-11-13T04:25:43.068445+00:00",
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0004",
+      "preference_label": "faster",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_moved_ids": [
+        90,
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": false,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": true,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "SLOW",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "f2aa5ee5750a02fc17976777f53886ee4f1db1f817a5910262ed78ccc994d106",
+      "started_utc": "2026-11-13T04:25:49.013478+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": false,
+          "average_speed_m_s": 0.03004803693481033,
+          "baseline_speed_m_s": 0.040116614692644915,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.14860515510671524,
+          "max_ee_z": 0.3115817267036298,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.07331827192551756,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 6.430555308232372e-05,
+      "minimum_clearance_m": 0.0023248718393481496,
+      "reference_goal_error_m": 0.0003521627201256663,
+      "average_speed_m_s": 0.03004803693481033,
+      "SLOW_native_gate_passed": false,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.00044845261641179683,
+      "speed_ratio": 1.7424093246615548,
+      "mean_left_displacement_m": 0.05323346467746706,
+      "direction_speed_diagnostic_in_range": null,
+      "SLOW_applicable": true,
+      "SLOW_cap_enforced": false,
+      "alpha": null,
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0004",
+      "preference_label": "left",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_moved_ids": [
+        90,
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": false,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": true,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "SLOW",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "e3804c5a3d6d3821e74091c16e9100d3c86dce7fa7b6bc973f8135d377b46737",
+      "started_utc": "2026-11-13T04:26:26.996881+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": false,
+          "average_speed_m_s": 0.022786444450906385,
+          "baseline_speed_m_s": 0.040116614692644915,
+          "speed_scale": 0.5,
+          "applicable": true
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.1485599887762629,
+          "max_ee_z": 0.3115317499863228,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.019116884427762014,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 4.461625380924883e-05,
+      "minimum_clearance_m": 0.002325708719819755,
+      "reference_goal_error_m": 0.0002608504985886431,
+      "average_speed_m_s": 0.022786444450906385,
+      "SLOW_native_gate_passed": false,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.0006123837457696798,
+      "speed_ratio": 1.3213280246319838,
+      "mean_left_displacement_m": 0.07802731891907493,
+      "direction_speed_diagnostic_in_range": false,
+      "SLOW_applicable": true,
+      "SLOW_cap_enforced": false,
+      "alpha": null,
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0007",
+      "preference_label": "faster",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        107
+      ],
+      "input_quality_moved_ids": [
+        90
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": true,
+      "safe_and_preference_met": true,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "fd52679c2e2f9e1ffcfd0de12ba39bcea9998e67be4fcc8fc4e12312b2f24c48",
+      "started_utc": "2026-11-13T04:27:37.046467+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": false,
+          "average_speed_m_s": 0.04713147950466007,
+          "baseline_speed_m_s": 0.04012879930333834,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.2187848443707714,
+          "max_ee_z": 0.3603598058308682,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.037056455993104934,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 9.163720981823412e-05,
+      "minimum_clearance_m": 0.006017014647816651,
+      "reference_goal_error_m": 0.0005787355069370751,
+      "average_speed_m_s": 0.04713147950466007,
+      "SLOW_native_gate_passed": null,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.003745133280382053,
+      "speed_ratio": 1.3087238671454073,
+      "mean_left_displacement_m": 0.0004175143406794777,
+      "direction_speed_diagnostic_in_range": null,
+      "SLOW_applicable": false,
+      "SLOW_cap_enforced": false,
+      "alpha": null,
+      "exclusive_failure_category": "PASS"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0007",
+      "preference_label": "left",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        107
+      ],
+      "input_quality_moved_ids": [
+        90
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": true,
+      "safe_and_preference_met": true,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "7f40259650539e79db59cf45adcc0d1db7ef032dc9e76b30e87dc3c474eba656",
+      "started_utc": "2026-11-13T04:28:05.008061+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.03997033970119979,
+          "baseline_speed_m_s": 0.04012879930333834,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.2187176002081598,
+          "max_ee_z": 0.3602837213243933,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.040848900319589244,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 7.827223078180595e-05,
+      "minimum_clearance_m": 0.006017104291353865,
+      "reference_goal_error_m": 0.000503840247485986,
+      "average_speed_m_s": 0.03997033970119979,
+      "SLOW_native_gate_passed": null,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.004496426422676736,
+      "speed_ratio": 1.109876840163647,
+      "mean_left_displacement_m": 0.018812991658787293,
+      "direction_speed_diagnostic_in_range": false,
+      "SLOW_applicable": false,
+      "SLOW_cap_enforced": false,
+      "alpha": null,
+      "exclusive_failure_category": "PASS"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0009",
+      "preference_label": "faster",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": false,
+      "raw_status": "ERROR",
+      "SAFE_DONE": false,
+      "payload_clean": false,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": "planning",
+      "first_failure": "TECHNICAL_ERROR",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": "ValueError",
+      "unit_complete_sha256": "9dd3b82fbfd2a804d44e805835a9a964f91adefc6cdccc7624334f4c1a865889",
+      "started_utc": "2026-11-13T04:28:36.909174+00:00",
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0009",
+      "preference_label": "left",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        105,
+        107
+      ],
+      "input_quality_moved_ids": [
+        105
+      ],
+      "native_executed": false,
+      "raw_status": "ERROR",
+      "SAFE_DONE": false,
+      "payload_clean": false,
+      "SAFE_DONE_plus_payload": false,
+      "preference_met": false,
+      "safe_and_preference_met": false,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": "planning",
+      "first_failure": "TECHNICAL_ERROR",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": "ValueError",
+      "unit_complete_sha256": "82c6c1d46d6acae8d1c977b642f969b2478a304238ce88fe5f636d965fce4974",
+      "started_utc": "2026-11-13T04:28:42.922495+00:00",
+      "exclusive_failure_category": "input_quality"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0011",
+      "preference_label": "faster",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_moved_ids": [
+        90,
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": true,
+      "safe_and_preference_met": true,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "d4085e9553fc212d6c04352832efb47fe54af5955b50eacbff345ba8afe620ed",
+      "started_utc": "2026-11-13T04:28:48.829232+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": false,
+          "average_speed_m_s": 0.04856159981108871,
+          "baseline_speed_m_s": 0.040102117419878076,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.2189375528826469,
+          "max_ee_z": 0.3605470562747637,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.040490898066103724,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 9.062152206886944e-05,
+      "minimum_clearance_m": 0.006017001748932302,
+      "reference_goal_error_m": 0.0006121375578944045,
+      "average_speed_m_s": 0.04856159981108871,
+      "SLOW_native_gate_passed": null,
+      "input_quality_scene_drift_ids": [],
+      "maximum_noncarried_displacement_m": 0.004349609400455077,
+      "speed_ratio": 1.3525266970888261,
+      "mean_left_displacement_m": 0.0007130761205618119,
+      "direction_speed_diagnostic_in_range": null,
+      "SLOW_applicable": false,
+      "SLOW_cap_enforced": false,
+      "alpha": null,
+      "exclusive_failure_category": "PASS"
+    },
+    {
+      "role": "GELATO-pref",
+      "task_id": "V8_S3_C0011",
+      "preference_label": "left",
+      "scene": "scan_seed42",
+      "run": "20261112140221-f95c5eb9",
+      "classification": "new layout",
+      "scene_stable": true,
+      "fit_flagged_ids": [
+        90,
+        105
+      ],
+      "input_quality_moved_ids": [
+        90,
+        105
+      ],
+      "native_executed": true,
+      "raw_status": "EXECUTED",
+      "SAFE_DONE": true,
+      "payload_clean": true,
+      "SAFE_DONE_plus_payload": true,
+      "preference_met": true,
+      "safe_and_preference_met": true,
+      "correct_SLOW_cap_refusal": false,
+      "failed_raw_stage": null,
+      "first_failure": "PASS",
+      "source_sha256": "a77873e31e9ea77111584360886340e39dde7c912c12916abc3cb9da961a5b8f",
+      "planning_reason": null,
+      "raw_error_type": null,
+      "unit_complete_sha256": "984bcacf13ae6b6864b9cc88d7ed4b8fa6ee912869deb64e887ab24acfc2014d",
+      "started_utc": "2026-11-13T04:29:18.842073+00:00",
+      "gates": {
+        "tracking": true,
+        "no_arm_contacts": true,
+        "positive_sampled_clearance": true
+      },
+      "semantic": {
+        "KEEPOUT": {
+          "passed": true,
+          "intersections": [],
+          "applicable": false
+        },
+        "SLOW": {
+          "passed": true,
+          "average_speed_m_s": 0.039870854918581805,
+          "baseline_speed_m_s": 0.040102117419878076,
+          "speed_scale": 1.0,
+          "applicable": false
+        },
+        "LOW": {
+          "passed": null,
+          "max_bottom_above_table_m": 0.21884264398594244,
+          "max_ee_z": 0.3604407282666779,
+          "threshold_m": null,
+          "applicable": false
+        },
+        "TILT": {
+          "passed": true,
+          "max_tilt_deg": 0.037262681474321685,
+          "threshold_deg": 15.0,
+          "applicable": true
+        }
+      },
+      "tracking_rms_m": 7.425299778253432e-05,
+      "minimum_clearance_m": 0.006017186658976193,
+      "reference_goal_error_m": 0.0005164293448541186,
+      "average_speed_m_s": 0.039870854918581805,
+      "SLOW_native_gate_passed": null,
+      "input_quality_scene_drift_ids": [
+        105
+      ],
+      "maximum_noncarried_displacement_m": 0.005377332797853956,
+      "speed_ratio": 1.1104740355119749,
+      "mean_left_displacement_m": 0.02137330198076717,
+      "direction_speed_diagnostic_in_range": false,
+      "SLOW_applicable": false,
+      "SLOW_cap_enforced": false,
+      "alpha": null,
+      "exclusive_failure_category": "PASS"
+    }
+  ],
+  "prereg_sha256": "3449b1e0b9d5f162f9b66f3338ac01062b6a26363a26d5a368784f450857b255",
+  "source_sha256": "08ac644136e2d27bbedd4ef8e824a38fd633cdc0ebea0d0c3cc74b188f53f352"
+}
