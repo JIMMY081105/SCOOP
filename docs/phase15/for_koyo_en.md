@@ -1,3 +1,21 @@
+I evaluated six frozen A1 tasks: P1 is5/6 for SCOOP-ref and2/6 for GELATO-rule; P2 is5/6 for SCOOP-LM and2/6 for GELATO-native. Hybrid evaluation and final acceptance are still running.
+
+| Scene / run suffix | A0 valid | A1 valid | P1: SCOOP-ref / GELATO-rule | P2: SCOOP-LM / GELATO-native |
+| --- | ---: | ---: | --- | --- |
+| franka / d4fced30 | 0 | 0 | Not evaluated (0tasks) | Not evaluated (0tasks) |
+| franka / d96382e8 | 0 | 0 | Not evaluated (0tasks) | Not evaluated (0tasks) |
+| scan_seed42 / f95c5eb9 | 0 | 6 | 5/6 / 2/6 | 5/6 / 2/6 |
+
+These results concern only these six next-to tasks in one three-object scan. There is no explicit keepout region, every task involves a poorly fitted or ambiguous object, and no accepted task uses an unstable scene. Both franka reconstructions retain almost the original matched positions; changed object sets/names produce their formal new-layout classification. I cannot extrapolate this result to three distinct placements.
+
+I independently recounted both comparisons from bound native trajectories and payload records. Each paired table has2 successes for both,3 for SCOOP only,0 for GELATO only and1 failure for both. All6 raw hard-extraction answers exactly match the template references; there were no refusals. I made12 logical requests (6shared hard extractions and6native-format requests), with one actual attempt each and no retry.
+
+I could not construct a valid task in either franka reconstruction. Nine of19 objects have no clean grasp under the original36-candidate search: book9, tin cans16/30, drills23/49, mustard bottle25 and cereal boxes33/21/58. Drills23/49 and cereal box33 continued sliding after placement, with no qualifying stability window within60seconds. The conservative30-second extrapolation horizon was specified by the S2 steering amendment. It enlarges the box of object33 by about9.5cm and object49 by about21cm, overlapping many potential task roles. I retained the original geometry, masses, friction and numerical thresholds. Could you improve the drill fitting, or provide a version in which all objects settle?
+
+I preserved A0 and made no A2 or additional franka exploratory run. The A0 reproduction command below requires an isolated checkout of the archived A0 implementation (for example commit3a5dfad). The current A1 construction recipe is `python examples/phase15_A1/reproduce.py --inputs <saved-upstream-checkout> --output <new-directory>`; I have not yet executed that fresh recipe. It makes no method or model request. The following historical section concerns A0 only.
+
+## A0: no valid task under the original registration
+
 I audited three fixed reconstructions and could not construct any valid v8 tasks under the registered gates. I therefore did not run the held-out method comparison or request any language-model extraction.
 
 | Scene / run suffix | Objects | Candidates | Valid v8 | Observation |
