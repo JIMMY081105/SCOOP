@@ -9,13 +9,14 @@ import json
 from pathlib import Path
 
 from scoop._io import read, sha, write
-from scoop.language.client import CachedClient, CodexClient, request_key
+from scoop.language.client import CachedClient, request_key
+from scoop.language.factory import make_client
 from scoop.paths import GRAPH
 
 
 def _cached_client(path: Path | None):
     if path is None:
-        return CodexClient()
+        return make_client()
     record = read(path)
     packet = record["prompt_packet"]
     return CachedClient(
@@ -26,7 +27,7 @@ def _cached_client(path: Path | None):
 def _preference_client(path: Path | None, text: str, names: list[str]):
     """Replay a declared soft answer through the same interchangeable JSON client."""
     if path is None:
-        return CodexClient()
+        return make_client()
     from scoop.hybrid.language import preference_prompt, preference_schema
 
     answer = read(path)
@@ -205,7 +206,7 @@ def run(args: argparse.Namespace) -> dict:
                     }
                 )
             else:
-                client = CodexClient()
+                client = make_client()
             constraints = gelato.parse_instruction(
                 args.instruction, names, client=client
             )["constraints"]

@@ -146,6 +146,7 @@ class CodexClient:
     timeout: float = 120.0
     cache_dir: Path | None = None
     last_metadata: dict[str, Any] = field(default_factory=dict, init=False)
+    exec_invocations: int = field(default=0, init=False)
 
     def complete_json(self, prompt: str, schema: dict, *, tag: str = "") -> dict:
         """Use a cache hit or run the CLI; retry a schema failure once."""
@@ -242,6 +243,7 @@ class CodexClient:
                 ):
                     environment.pop(name, None)
                 tick = time.monotonic()
+                self.exec_invocations += 1
                 process = subprocess.run(
                     argv,
                     input=prompt,

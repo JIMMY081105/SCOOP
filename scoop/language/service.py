@@ -5,7 +5,8 @@ from __future__ import annotations
 import copy
 import hashlib
 
-from scoop.language.client import CodexClient, JSONClient
+from scoop.language.client import JSONClient
+from scoop.language.factory import make_client
 from scoop.language.extract import (
     TEMPLATE,
     graph_summary,
@@ -41,7 +42,7 @@ def extract_instruction(
     if parser == "rule":
         answer = rule_v3(instruction, graph)
     elif parser == "llm":
-        client = client or CodexClient()
+        client = client or make_client()
         answer = client.complete_json(
             prompt(instruction, graph_summary(graph)),
             task_schema(graph),

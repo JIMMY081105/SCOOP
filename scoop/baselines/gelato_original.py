@@ -8,7 +8,7 @@ import json
 import sys
 import numpy as np
 from jsonschema import Draft202012Validator
-from scoop.language.client import CodexClient
+from scoop.language.factory import make_client
 from scoop.paths import REPO
 from scoop.config import (
     GELATO_LOCALITY as LOCALITY,
@@ -160,7 +160,7 @@ def parse_instruction(
     command: Any, names: Any, client: Any = None, multi_agent: Any = False
 ) -> Any:
     """Parse instruction using the frozen runtime contract."""
-    client = client or CodexClient()
+    client = client or make_client()
     result = client.complete_json(
         parser_prompt(command, names, multi_agent),
         constraint_schema(names, multi_agent),

@@ -8,7 +8,8 @@ import json
 
 from jsonschema import Draft202012Validator
 
-from scoop.language.client import CodexClient, JSONClient
+from scoop.language.client import JSONClient
+from scoop.language.factory import make_client
 from scoop.language.extract import TEMPLATE, graph_summary, prompt, with_graph
 from scoop.language.service import task_schema
 
@@ -89,7 +90,7 @@ def extract_preferences(
 ) -> dict:
     """Use the interchangeable JSON client, including exact cached test replies."""
     request = preference_prompt(instruction, names)
-    answer = (client or CodexClient()).complete_json(
+    answer = (client or make_client()).complete_json(
         request, preference_schema(names), tag="soft_preferences"
     )
     preferences = validate_preferences(answer["preferences"], names)
@@ -127,7 +128,7 @@ def extract_hybrid_instruction(
 ) -> dict:
     """Compile the unchanged hard answer and retain independent soft preferences."""
     contract = hybrid_schema(graph, names)
-    answer = (client or CodexClient()).complete_json(
+    answer = (client or make_client()).complete_json(
         hybrid_prompt(instruction, graph, names), contract, tag="hybrid_extract"
     )
     Draft202012Validator(contract).validate(answer)
