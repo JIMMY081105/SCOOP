@@ -209,7 +209,7 @@ class Checker:
                         for key in ("obstacles", "floor", "max_height", "max_carry_height_m", "keep_out")}
 
     def tick(self) -> None:
-        if time.monotonic() >= self.deadline:
+        if time.perf_counter() >= self.deadline:
             raise PlanningTimeout()
 
     def record(self, key: str, margin: float | None, *, segment: bool = False) -> None:
@@ -331,7 +331,7 @@ def _route(problem: dict, checker: Checker) -> list | None:
 def modify(body: Any, *, planning_timeout: float = 5.0, sample_spacing: float = 0.005,
            assumed_clearance: float = 0.015, keep_out_xy_margin_m: float = 0.0) -> dict:
     """Return a GelatoReply-shaped result; failed requests never contain a path."""
-    began = time.monotonic()
+    began = time.perf_counter()
     info = dict(mode="task_space", changed=False, checked={}, applied=[],
                 not_enforced_here=["speed_scale", "max_tilt_deg", "whole_arm_collision",
                                    "robot_self_collision", "actual_executed_tcp_path",
@@ -339,7 +339,7 @@ def modify(body: Any, *, planning_timeout: float = 5.0, sample_spacing: float = 
                 reason="", violations=[], assumptions=[], conflict_with_target=False)
 
     def reply(success: bool, status: str, points=(), reason="", violations=()):
-        info.update(reason=reason, violations=list(violations), planning_time_s=time.monotonic() - began)
+        info.update(reason=reason, violations=list(violations), planning_time_s=time.perf_counter() - began)
         return dict(points=[list(p) for p in points], success=success, status=status, info=info)
 
     try:

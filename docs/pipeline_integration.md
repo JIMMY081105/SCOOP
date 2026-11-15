@@ -117,5 +117,9 @@ frontend is pending its later implementation decision. Real Qwen: **NOT TESTED**
 Current validation is Windows only; Linux: **NOT TESTED**. On Windows set
 `MUJOCO_GL=glfw` in the pipeline process; its default `egl` fails to import.
 The service uses the standard library and portable paths. The search has a
-five-second default budget and no completeness guarantee. Full integration
-acceptance still requires the recorded simulation and regression checks.
+five-second default budget and no completeness guarantee. I completed one
+unchanged nominal carry and one replanned carry using an artificial keep-out
+box for integration testing. Both placed the object. The latter's 50 recorded
+TCP samples, 0.04 s apart, and their connecting polyline had zero measured
+violation. This is a result for those float32 records, not a continuous-time
+execution guarantee. The service and new client use `perf_counter` for timing.
