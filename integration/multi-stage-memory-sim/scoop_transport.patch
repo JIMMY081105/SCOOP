@@ -78,6 +78,43 @@ index f48b075..8ed6a30 100644
  The repository now holds a simulated Franka and YCB workbench in MuJoCo whose captures are ready for Gaussian splatting, a grasp planner that works on registered object meshes, an exploration phase in which the robot pushes and grasps objects to estimate their physics and mesh quality starting from a VLM's guess, a bridge to dm\_robotics, visual debugging tools from point clouds to meshes, and experiment config files that fix every parameter of a run.
  
  The decisions that matter most:
+diff --git a/docs/module_api.md b/docs/module_api.md
+index 384b494..a5b52e5 100644
+--- a/docs/module_api.md
++++ b/docs/module_api.md
+@@ -137,13 +137,16 @@ Targets are metric or symbolic:
+ 
+ ### Constraint advice for Gelato
+ 
+-A `carry` may carry `constraints`: the scene graph's post-contact advice for that carry. The
+-executor passes them through `LiveSession.pick_place` and `PickPlaceSkill` into
+-`TransportProblem.constraints`, and the `gelato` planner sends them as `constraints` in
+-`POST /v1/modify`. `straight` and `geopf` ignore them; when one of those plans the carry (chosen,
+-or Gelato's fallback), the step's progress says "constraints not applied" and the result says
+-so. The probe info has `constraints_applied`. Keys (all optional; robot base frame, m; object
+-ids are the sim's):
++I pass a carry's scene-graph `constraints` through `LiveSession.pick_place` and
++`PickPlaceSkill` into `TransportProblem.constraints`. The `gelato` and optional `scoop`
++clients send them in `POST /v1/modify`. I execute `speed_scale` and `max_tilt_deg` in the
++pick-place skill across transport choices. `straight` and `geopf` still ignore geometric
++advice. I report partial coverage whenever any requested key remains unhandled;
++`constraints_applied` is true only when every supplied key is checked or executed.
++I separate service geometry evidence from skill motion evidence in `constraint_coverage`.
++The [SCOOP integration notes](scoop_integration.md) describe speed bins, per-step FK gates,
++actual object-tilt failure, the relative closure reference and known timing limitations.
++Keys are optional; positions use the robot-base world frame in m and object ids are the sim's:
+ 
+ | Key | Meaning |
+ | --- | --- |
+@@ -156,7 +159,7 @@ ids are the sim's):
+ | `advice` | The scene graph's advice line for the step |
+ 
+ The Gelato stand-in honours only `max_carry_height_m` (no extra lift) and echoes the keys in
+-`info.constraints`.
++`info.constraints`. I do not treat an echoed key as geometric verification evidence.
+ 
+ ## Limits of the prototype
+ 
 diff --git a/docs/scoop_integration.md b/docs/scoop_integration.md
 new file mode 100644
 index 0000000..fff5b0a
