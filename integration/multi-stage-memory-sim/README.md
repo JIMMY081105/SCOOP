@@ -1,30 +1,31 @@
-# SCOOP in multi-stage-memory-sim (hand-path version)
+# SCOOP carry integration: speed and held tilt
 
-This folder holds my changes to `multi-stage-memory-sim` that add SCOOP as a carry
-planner. SCOOP checks the hand (TCP) path of the carry and replans it when it breaks
-a constraint. It does not plan arm joints. Your existing IK, grasping and execution
-code stays in charge of the motion.
+I add SCOOP as an optional TCP carry planner in `multi-stage-memory-sim` and
+execute `speed_scale` and `max_tilt_deg` in its pick-place skill. I keep the
+existing grasp planner, IK, trajectory generator and planner/fallback defaults.
+The service remains a geometry checker and replanner; it makes no model calls.
 
-| File | What it is |
+| File | Purpose |
 | --- | --- |
-| `scoop_transport.patch` | My pipeline changes, made against `main` at `d0ba97d`. 11 files, +488/−12. Default planner and fallback are unchanged. |
-| [`../../scoop_service/`](../../scoop_service/) | The carry service. Python standard library only, port 8773. |
-| [`../../docs/pipeline_integration.md`](../../docs/pipeline_integration.md) | Full guide: constraint coverage, refusal statuses, optional LLM client. |
+| `scoop_transport.patch` | Cumulative pipeline changes against `main` at `d0ba97d`, including hand paths, held motion and tests. |
+| [`../../scoop_service/`](../../scoop_service/) | Standard-library carry service on port 8773; behavior unchanged. |
+| [`../../docs/pipeline_integration.md`](../../docs/pipeline_integration.md) | Service, coverage, refusal and execution guide. |
 
-## Steps
+## Setup
 
-Keep `SCOOP/`, `opensplat3d/` and `multi-stage-memory-sim/` side by side.
+I keep `SCOOP/`, `opensplat3d/` and `multi-stage-memory-sim/` beside each other.
+I use each repository's existing environment and the pipeline's downloaded assets.
 
-1. Start the service, from `SCOOP/`:
+1. From `SCOOP/` I start the geometry service:
 
    ```sh
    sh scoop_service/run_scoop_service.sh --planning-timeout 5
    curl http://127.0.0.1:8773/v1/health
    ```
 
-   PowerShell: `./scoop_service/run_scoop_service.ps1 --planning-timeout 5`.
+   In PowerShell I use `./scoop_service/run_scoop_service.ps1 --planning-timeout 5`.
 
-2. Apply the patch, from `multi-stage-memory-sim/`:
+2. From a clean `multi-stage-memory-sim/` checkout I apply the cumulative patch:
 
    ```sh
    git fetch origin
@@ -33,61 +34,103 @@ Keep `SCOOP/`, `opensplat3d/` and `multi-stage-memory-sim/` side by side.
    git apply ../SCOOP/integration/multi-stage-memory-sim/scoop_transport.patch
    ```
 
-   If `main` has moved past `d0ba97d` and the check fails, try `git apply -3` or
-   apply it on `d0ba97d` and merge.
+   I check the target revision before applying. If a newer main rejects the
+   patch, I review that difference before changing it. I make no remote writes.
 
-3. Select SCOOP for the pick-place carry in your config:
+3. Inside the `pick_place` skill entry I configure:
 
    ```yaml
+   carry_speed: 0.12
+   speed_levels: [1.0, 0.5]
+   clearance: 0.015
    transport:
      name: select
      use: scoop
-     fallback: null   # important, see below
+     fallback: null
      scoop:
        url: http://127.0.0.1:8773
-       object_bottom_clearance_m: 0.015   # same as the skill's clearance
+       object_bottom_clearance_m: 0.015
        keep_out_xy_margin_m: 0.0
    ```
 
-   API tasks also need `"options": {"transport": "scoop"}`.
+   For API tasks I send `options: {transport: scoop}` and carry advice such as
+   `constraints: {speed_scale: 0.5, max_tilt_deg: 15}`. I match the service-client
+   clearance to the skill. I use local scene-graph fixtures for this wiring;
+   no language model or live scene server is needed.
 
-4. Check: `python -m pytest tests/test_scoop.py`. On Windows set `MUJOCO_GL=glfw`.
+## Coverage
 
-To try the service without the patch, point the existing GELATO client at it with
-`python -m gs_workbench.api gateway --gelato-url http://127.0.0.1:8773` and select
-`gelato` for the carry.
-
-## Use `fallback: null`
-
-With `fallback: straight`, a carry that SCOOP refuses is still executed along a
-straight path that ignores the constraints. I reproduced this. With
-`fallback: null`, the robot does not move and the step reports the refusal.
-
-## What this version checks
-
-| Constraint | This version |
+| Condition | What I check or execute |
 | --- | --- |
-| Obstacles (inflated boxes) | SCOOP checks every TCP point and the segments between them. |
-| `floor`, `max_height` | SCOOP. |
-| `max_carry_height_m` | SCOOP. TCP ceiling = `floor − clearance + max_carry_height_m`. A goal above it is refused. |
-| `keep_out` | SCOOP. The TCP never enters a box's XY area, at any height. Target boxes are forbidden too; a goal inside one is refused. |
-| `speed_scale` | Not yet. The skill carries at a fixed 0.12 m/s. I am adding it next. |
-| `max_tilt_deg` | Not yet checked. The IK already holds the grasp orientation; I am adding the check next. |
-| Whole arm | Your existing check of the arm against the scene at each carry waypoint. Nothing between waypoints and no self-collision. |
+| Expanded obstacles, floor, max height | The service checks TCP points and segments. |
+| Carry-height bound, keep-out | The service checks supplied geometry, including target conflicts. |
+| Speed scale | The skill rounds down to a configured level, scales held motion and checks carry command speed. |
+| Tilt limit | The skill fixes held IK orientation, checks every control step and fails measured object-tilt excess. |
+| Arm collision | Existing checks at joint waypoints. |
+| Self collision, arm collision between waypoints, object slip | No prevention guarantee. |
 
-## What I verified
+I keep `speed_scale` and `max_tilt_deg` in the service's `not_enforced_here`.
+That list refers only to the service. The skill reports its own enforcement in
+`constraint_coverage.skill_enforces`, alongside `service_checks`, requested
+`unhandled` keys and `not_guaranteed` properties. I report
+`constraints_applied=true` only when every supplied key is checked or executed.
+A planner merely echoing a key does not establish coverage.
 
-Windows 11, Python 3.12.6, MuJoCo 3.12.0, on a clean checkout of `d0ba97d`:
+I choose the largest speed level at or below the request; below all levels I
+use the request itself. Invalid fractions are refused. I reuse the existing
+trapezoid with its 0.3 s ramp, divide unseat/pull/lift/touchdown times by the
+chosen scale and retain empty-hand motion and pause timing. I check every held
+command by FK, including each segment's first interval, and refuse carry peak
+speed above `carry_speed * scale * 1.10`. I record actual TCP speed separately.
 
-- The patch applies with no offsets.
-- Full test suite with assets:
-  - Without the patch: 125 passed, 9 failed, 4 errors. The failures are environment issues on my Windows machine (dm_robotics, rendering, missing debug files).
-  - With the patch: all 32 new SCOOP tests pass, with the same 9 failures and 4 errors. In addition, `tests/test_webdebug.py::test_live_session_over_http` failed in one run. I have not yet confirmed whether the patch causes it; I will report back.
-- End to end, using your seed-1 `test_carry_to_a_metric_goal` fixture with `use: scoop`:
-  - `fallback: null`: the brick was placed 4.88 mm from the target.
-  - With a keep-out over the target, SCOOP refused. `fallback: null` stopped the robot, and `fallback: straight` carried the brick anyway.
-- Not tested: Linux, and a real Qwen server for the optional LLM client.
+For tilt I take the hand's rotation at closure as `R0` and measure the angle of
+`R(t) R0.T z` from world z. Yaw around world z is ignored. I require held IK
+convergence and refuse any per-step tilt above the requested bound. I also
+measure actual object rotation relative to closure at every physics step in
+simulation. An excess fails the probe even if the object reaches its target;
+I retain the positional outcome and reason. Missing evidence is `UNVERIFIED`.
+I report the object's initial local +z tilt separately. The relative limit
+does not establish semantic uprightness for an initially tilted object.
 
-The patch was first built on `dc81ea4`. I carried it to `d0ba97d` without changing
-its content; only line offsets moved. The service is at the SCOOP commit of this
-folder.
+## Validation
+
+I set `MUJOCO_GL=glfw` on Windows and `GSWB_ASSETS` to the downloaded assets.
+I run:
+
+```sh
+python -m pytest tests/test_speed_tilt.py tests/test_scoop.py tests/test_config.py
+python -m pytest tests
+```
+
+I compare raw command-array SHA256 values with no speed/tilt advice before
+and after the change. I compare normal and slow FK speeds on exactly the same
+service path, include per-segment durations, and use independent per-physics-step
+simulator records for actual speed and object tilt. I inject an otherwise
+reachable 20-degree Panda carry command to prove refusal at a 15-degree limit.
+Only the test's tilt gate is then disabled to prove the same plan is allowed;
+I restore all test overrides. I use `constraints_of` with a local fixture to
+verify scene-graph forwarding. The live HTTP contract test explicitly includes
+`scoop` in its exact transport set.
+
+I re-ran the service tests and frozen planning, full-state, cached-language and
+baseline regressions: 59 passed, with no failures, errors or skips. No external
+language-model call is part of this validation. I preserve the existing
+asset/environment failures in the pipeline suite as a comparison baseline.
+
+## Known limitations
+
+I use `fallback: null` for hard geometry constraints. Straight fallback can
+still execute geometry refused by SCOOP. The skill's motion rules apply across
+transport choices, but do not restore that geometric guarantee.
+
+The fixed 0.3 s ramp means halving cruise speed on a short carry does not
+exactly halve average speed or double total duration. I report the measured
+ratio and retain the original acceptance threshold while that timing decision
+is pending. I do not claim this timing acceptance passed.
+
+I do not add whole-arm planning, self collision, collision checks between arm
+waypoints, a QP, slip prevention or continuous-time execution guarantees.
+Holding the hand orientation does not prevent an object slipping inside the
+gripper; I can detect a measured tilt failure after execution. FK motion checks
+do not prove that the interpolated TCP remains on the checked geometric path.
+Linux and real hardware have not been tested in this update.
