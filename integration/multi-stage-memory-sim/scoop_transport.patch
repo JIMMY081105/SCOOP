@@ -1,14 +1,20 @@
 diff --git a/AGENTS.md b/AGENTS.md
-index 2801081..3a37a3b 100644
+index 2801081..011f04f 100644
 --- a/AGENTS.md
 +++ b/AGENTS.md
-@@ -1093,6 +1093,10 @@ Worth knowing before changing the estimators or the planner (full list in `docs/
+@@ -1093,6 +1093,16 @@ Worth knowing before changing the estimators or the planner (full list in `docs/
  
  ## Working in this repo
  
 +* Optional `scoop` transport calls the sibling local service; see `docs/scoop_integration.md`.
-+  It checks a TCP polyline and reports partial coverage. Use `fallback: null` for hard
-+  constraints, and match its bottom-clearance setting to the pick-place skill.
++  I keep its TCP geometry checks separate from the pick-place skill's execution of
++  `speed_scale` and `max_tilt_deg`. The skill uses conservative `speed_levels`, checks FK
++  at every held control step and records actual speed/object tilt. I retain default control
++  bytes when both motion keys are absent. `constraint_coverage` names unhandled advice;
++  `constraints_applied` is true only when every supplied key is checked or executed.
++  I use `fallback: null` for hard geometry constraints and match the bottom-clearance
++  setting to the skill. Self collision, between-waypoint arm collision and slip prevention
++  remain outside this integration.
 +
  * Keep docs in sync: when behaviour changes, update the relevant file in `docs/`, the README
    tables and this file, and add a row to `docs/decisions.md` for any design decision.
@@ -26,14 +32,14 @@ index a4e6044..45f6403 100644
  * **dm_robotics**: runs on MuJoCo 3.3.3 (what dm_robotics 0.10 pins) and on current MuJoCo. Adapters expose the workbench as a `dm_env`, run the skills on any `dm_env` robot, wrap probes as agentflow options, and export objects and the whole scene to `dm_control.mjcf` / MoMa props.
  
 diff --git a/configs/live.yaml b/configs/live.yaml
-index 91b3faf..68c8fd0 100644
+index 91b3faf..6585efe 100644
 --- a/configs/live.yaml
 +++ b/configs/live.yaml
 @@ -313,6 +313,18 @@ skills:  # probes the robot can run
            spacing: 0.02  # point spacing of the path (m)
            min_rise: 0.0  # always rise at least this much above the start (m)
          spacing: 0.02  # point spacing of the path handed to the skill (m)
-+      scoop:  # optional hard checks of the carry TCP polyline; partial coverage only
++      scoop:  # optional geometry checks of the carry TCP polyline
 +        name: scoop
 +        url: http://127.0.0.1:8773
 +        timeout: 10.0
@@ -48,63 +54,190 @@ index 91b3faf..68c8fd0 100644
      lift_height: 0.08  # lift before carrying (m); more if the object would not clear the table
      hold_time: 0.6  # s held still after the lift (wrist F/T weighs the object)
      n_hold_keyframes: 2  # measurements while holding
+@@ -330,6 +342,7 @@ skills:  # probes the robot can run
+     lift_time: 1.2  # s
+     close_time: 0.8  # s for the gripper ramp
+     trace_every: 10  # record a debug time series every n physics steps (0: off)
++    speed_levels: [1.0, 0.5]  # use the largest entry <= speed_scale; use a smaller request directly
+ 
+ estimator:  # updates the beliefs from each probe
+   name: chain
 diff --git a/docs/decisions.md b/docs/decisions.md
-index f48b075..0181b42 100644
+index f48b075..8ed6a30 100644
 --- a/docs/decisions.md
 +++ b/docs/decisions.md
-@@ -4,6 +4,10 @@ October 2026. A copy of the [live report](https://claude.ai/artifact/4rJU7piN1Xf
+@@ -4,6 +4,11 @@ October 2026. A copy of the [live report](https://claude.ai/artifact/4rJU7piN1Xf
  
  ## Summary
  
 +| Local integration decision | Choice | Reason |
 +| --- | --- | --- |
 +| Optional SCOOP carry checks | Local HTTP service and `scoop` selector option; defaults unchanged | Check TCP geometry and report partial coverage. Disable fallback for hard constraints; speed, tilt, interpolation and self-collision limitations remain explicit. See [integration notes](scoop_integration.md). |
++| Held speed and tilt advice | I reuse the carry trapezoid, round speed levels down, fix requested IK orientation and check FK at every held control step. | I refuse carry overspeed and tilt excess, report service and skill coverage separately, and fail measured object-tilt excess. I preserve default command bytes and leave self collision, between-waypoint arm collision and slip prevention unguaranteed. The fixed-ramp short-path timing limitation is explicit in [integration notes](scoop_integration.md). |
 +
  The repository now holds a simulated Franka and YCB workbench in MuJoCo whose captures are ready for Gaussian splatting, a grasp planner that works on registered object meshes, an exploration phase in which the robot pushes and grasps objects to estimate their physics and mesh quality starting from a VLM's guess, a bridge to dm\_robotics, visual debugging tools from point clouds to meshes, and experiment config files that fix every parameter of a run.
  
  The decisions that matter most:
 diff --git a/docs/scoop_integration.md b/docs/scoop_integration.md
 new file mode 100644
-index 0000000..aec9053
+index 0000000..fff5b0a
 --- /dev/null
 +++ b/docs/scoop_integration.md
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,132 @@
 +# Optional SCOOP carry planner
 +
-+The `scoop` transport option calls a local service at `http://127.0.0.1:8773`.
-+It sends the same geometric fields as GELATO and optional `scoop` metadata.
-+Existing planner selection and fallback defaults are unchanged.
++I use the local `scoop` service for carry-path geometry and the pick-place skill
++for motion timing and held orientation. Planner and fallback defaults are unchanged.
++Without `speed_scale` and `max_tilt_deg`, I retain the existing control arrays.
 +
-+In the pick-place transport configuration, set `use: scoop` and `fallback: null`.
-+Set `scoop.object_bottom_clearance_m` to the skill's `clearance` (default 0.015 m).
-+The service checks TCP height against `floor - clearance + max_carry_height_m`.
-+Target keep-out boxes remain forbidden; there is no endpoint exception.
-+`scoop.keep_out_xy_margin_m` adds an optional horizontal margin (default 0).
++## Configuration
 +
-+For API tasks, send `options: {transport: scoop}`. The webdebug CLI's explicit
-+`--transport` choices are unchanged; use the config file or API selection.
-+The service's `applied` and `not_enforced_here` lists accompany the carry report.
-+`constraints_applied` remains conservatively false for SCOOP, because its checks
-+cover a TCP polyline rather than all execution constraints. Progress says
-+"constraints not fully applied" when constraints accompany a SCOOP carry.
++I put this inside the `pick_place` entry under `skills` in `configs/live.yaml`:
 +
-+The skill does not apply `speed_scale` or check `max_tilt_deg`. Joint interpolation
-+can leave the checked TCP polyline, and the existing collision query does not
-+check self collision. These behaviors are unchanged. The default `straight`
-+fallback ignores scene constraints and can execute a service-refused carry;
-+disable it for hard-constraint use.
++```yaml
++carry_speed: 0.12
++speed_levels: [1.0, 0.5]
++clearance: 0.015
++transport:
++  name: select
++  use: scoop
++  fallback: null
++  scoop:
++    url: http://127.0.0.1:8773
++    object_bottom_clearance_m: 0.015
++    keep_out_xy_margin_m: 0.0
++```
 +
-+Start the sibling SCOOP service with its `.sh` or `.ps1` launcher. For the unchanged
-+GELATO client, use `api gateway --gelato-url http://127.0.0.1:8773`, not `api up`
-+(which starts its own stand-in on that port). Set `--assumed-clearance` to the
-+skill's clearance in that mode. All geometry must share the robot-base world
-+frame. On Windows set `MUJOCO_GL=glfw`; the original default `egl` is unsupported.
-+See the sibling [service guide](../../SCOOP/docs/pipeline_integration.md).
++For API tasks I also send `options: {transport: scoop}`. I pass advice in the
++carry primitive, for example `constraints: {speed_scale: 0.5, max_tilt_deg: 15}`.
++The scene-graph adapter already forwards these handling fields. I use local
++fixtures to verify that route; it needs no language model or live scene server.
++The webdebug CLI's explicit `--transport` choices remain unchanged.
++
++I match `object_bottom_clearance_m` to the skill's `clearance`. The service uses
++`TCP ceiling = floor - clearance + max_carry_height_m`. All geometry must share
++the robot-base world frame. Keep-out boxes forbid their XY column at every
++height, including a target inside a box. `keep_out_xy_margin_m` adds XY margin.
++
++## Motion advice
++
++I choose the largest configured speed level at or below `speed_scale`. Below
++all levels I use the request itself: `0.7 -> 0.5`, `0.3 -> 0.3`. I refuse zero,
++negative, greater-than-one, nonfinite and nonnumeric values. With no speed
++advice I use `1.0`, even if the configured levels omit it.
++
++I set the carry cap to `carry_speed * applied_scale` and reuse `path_move`'s
++trapezoid with its existing 0.3 s ramp. I divide unseat, pull-out, lift and
++touchdown durations by the applied scale. Approach, close, pauses, release and
++empty-hand retreat retain their existing timing. The fixed ramp means that
++halving cruise speed does not exactly halve average speed on a short path;
++I report that timing limitation instead of changing the acceptance threshold.
++
++When motion advice is supplied, I measure FK at every held control step,
++including each segment's entry interval and all held pauses. I refuse carry
++peak speed above `cap * 1.10`. This is a command check. I record actual TCP
++speed during execution separately; it does not add an actual-speed gate.
++
++With `max_tilt_deg`, I use the grasp quaternion at every held IK point and
++require converged IK. For the command at grasp closure I take rotation `R0`.
++At every held control step I measure the angle between `R(t) R0.T z` and world
++`z`. Rotation around world z does not count. I refuse any angle above the
++requested limit, without adding a tilt tolerance. The valid range is `[0, 180]`.
++
++During simulation I separately measure the object's actual rotation relative
++to its rotation at closure, at every physics step through the touchdown hold.
++I report its initial local +z tilt from world z as well. This relative limit
++does not establish an object's semantic upright axis or make an initially
++tilted object upright. If measured object tilt exceeds the limit, I mark the
++probe unsuccessful and `placed=false`, retaining `position_placed` and the
++failure reason. Missing measurement is `UNVERIFIED` and cannot pass a requested
++tilt limit. I use scratch simulator data for diagnostics; planning still uses
++only the world model. Other robots use their TCP sensor and pose perception,
++with the measurement source named in the report.
++
++## Coverage and reports
++
++| Condition | Coverage |
++| --- | --- |
++| Inflated obstacles, floor, max height | SCOOP checks the returned TCP points and segments. |
++| Carry-height limit and keep-out | SCOOP checks supplied geometry. |
++| Speed scale | The skill scales held motion, checks command speed and records actual speed. |
++| Tilt limit | The skill fixes held IK orientation, checks every command and fails measured object-tilt excess. |
++| Arm/environment collision | Existing joint-waypoint checks. |
++| Self collision, arm collision between waypoints, object slip | No prevention guarantee. Actual object tilt can detect a slip after execution. |
++
++I set `constraints_applied=true` only for a nonempty request whose every key is
++checked by service evidence or executed by the skill. It is false for unhandled
++text advice and unknown keys. A GELATO response that merely echoes a key does
++not supply geometric verification evidence. Empty advice keeps the old false
++value. This flag covers supplied constraints, not every robot safety property.
++
++I keep the raw SCOOP `applied`, `checked` and `not_enforced_here` report. Speed
++and tilt remain in the service's `not_enforced_here`: the service itself does
++not execute them. `constraint_coverage` separates `service_checks`,
++`skill_enforces`, requested `unhandled` keys and `not_guaranteed` properties.
++`constraints_not_enforced` lists unhandled requested keys;
++`constraints_not_enforced_by_service` preserves the service's own list.
++
++I include these fields in the skill, preview transport report and executor:
++
++| Fields | Meaning |
++| --- | --- |
++| `speed_scale_requested`, `speed_scale_applied`, `carry_speed_cap_mps` | Requested fraction, chosen level and carry cap. |
++| `held_segments`, `motion_dt_s` | Segment ranges `[start_step, end_step)` and physics timestep. |
++| `planned_motion` | Each segment's samples, duration, peak/mean speed, maximum tilt and control-step indices. |
++| `max_tilt_deg`, `planned_max_tilt_deg`, `planned_max_tilt_segment`, `planned_max_tilt_step` | Requested and maximum planned tilt. |
++| `actual_motion` | Measurement status/source and per-segment actual TCP speed, hand tilt and object tilt. |
++| `actual_max_tilt_deg`, `object_tilt_at_grasp_deg`, `measured_tilt_satisfied` | Maximum relative object tilt, initial object tilt and tilt outcome. |
++
++I do not sample FK or add a new execution observer when both motion-advice
++keys are absent. `planned_motion` is then empty and planned maximum tilt is
++null. Default control generation is preserved. Full per-step execution evidence
++is in `ProbeResult.observations.held_motion` when available.
++
++## Validation and limitations
++
++I run `python -m pytest tests/test_speed_tilt.py tests/test_scoop.py tests/test_config.py`
++and the full `python -m pytest tests` with downloaded assets. On Windows I set
++`MUJOCO_GL=glfw` and `GSWB_ASSETS` to the asset directory. I compare saved raw
++control-array SHA256 values before and after with no motion advice. I compare
++normal and slow commands on exactly the same service path, and inject an
++otherwise reachable 20-degree carry command to prove tilt refusal. Disabling
++only that test's tilt gate must allow that same artificial plan; I restore it.
++
++I use `fallback: null` for hard geometry constraints. Straight fallback can
++still execute geometry that SCOOP refused. The skill's speed and tilt rules
++apply to whichever transport is selected, but fallback does not recover a
++geometric guarantee. I do not add whole-arm joint planning, self collision,
++between-waypoint arm collision or slip prevention.
++
++I start the sibling service with its `.sh` or `.ps1` launcher. To use the
++unchanged GELATO client I run `api gateway --gelato-url http://127.0.0.1:8773`,
++not `api up`, and match `--assumed-clearance` to the skill. I use the SCOOP
++client for separate service-versus-skill coverage evidence. See the sibling
++[service guide](../../SCOOP/docs/pipeline_integration.md).
 diff --git a/gs_workbench/api/executor.py b/gs_workbench/api/executor.py
-index 6ba7db7..571d5d5 100644
+index 6ba7db7..03c6279 100644
 --- a/gs_workbench/api/executor.py
 +++ b/gs_workbench/api/executor.py
-@@ -310,11 +310,15 @@ class Executor:
+@@ -252,8 +252,14 @@ class Executor:
+         if st is None:
+             return {}
+         info = st["data"]["execution"]["info"]
+-        keep = ("lifted", "placed", "dropped", "place_error", "on_top", "transport_planner", "transport_status", "constraints_applied", "moved")
+-        return {"outcome": st["subtitle"], "stage": st["id"], **{k: info[k] for k in keep if k in info}}
++        history = getattr(self.live, "history", [])
++        raw = getattr(history[-1], "info", {}) if history else {}
++        keep = ("lifted", "placed", "dropped", "place_error", "on_top", "transport_planner", "transport_status", "constraints_applied", "moved",
++                "constraint_coverage", "constraints_checked", "constraints_not_enforced", "constraints_not_enforced_by_service",
++                "speed_scale_requested", "speed_scale_applied", "carry_speed_cap_mps", "held_segments", "motion_dt_s", "planned_motion",
++                "max_tilt_deg", "planned_max_tilt_deg", "planned_max_tilt_segment", "planned_max_tilt_step", "tilt_reference_step",
++                "actual_motion", "actual_max_tilt_deg", "object_tilt_at_grasp_deg", "measured_tilt_satisfied", "motion_constraint_failure", "position_placed")
++        return {"outcome": st["subtitle"], "stage": st["id"], **{k: raw.get(k, info.get(k)) for k in keep if k in raw or k in info}}
+ 
+     def _run(self, a: Action, options, emit) -> tuple[dict, str]:
+         live = self.live
+@@ -310,11 +316,19 @@ class Executor:
              used = p.get("transport_planner") or transport
              path_info = (p.get("transport") or {}).get("path", {}) if isinstance(p.get("transport"), dict) else {}
              fell_back = path_info.get("info", {}).get("fallback_from")
@@ -114,15 +247,19 @@ index 6ba7db7..571d5d5 100644
 +            pending_plan = (getattr(live, "pending", None) or {}).get("plan") or {}
 +            raw_path = pending_plan.get("transport", {}).get("path", {})
 +            coverage = {"scoop": raw_path.get("info", {}).get("scoop", {})} if used == "scoop" else {}
-+            ignored = bool(constraints) and used != "gelato"  # SCOOP's position-only checks do not imply full application.
-+            constraint_note = "constraints not fully applied" if used == "scoop" else "constraints not applied"
++            planned_info = pending_plan.get("info", {})
++            if "constraint_coverage" in planned_info:
++                coverage["constraint_coverage"] = planned_info["constraint_coverage"]
++            ignored = bool(constraints) and not planned_info.get("constraints_applied", False)
++            applied_some = used == "scoop" or any(planned_info.get("constraint_coverage", {}).get(key) for key in ("service_checks", "skill_enforces"))
++            constraint_note = "constraints not fully applied" if applied_some else "constraints not applied"
 +            emit({"type": "step.progress", "step": a.steps[-1].id, "phase": "moving" + (f" ({constraint_note}: {used})" if ignored else ""),
 +                  "transport": used, "fallback_from": fell_back, **coverage, "delta": {k: preview[k] for k in ("stages", "frames", "scene_version") if k in preview}})  # fmt: skip
              delta = live.pick_place(oid, xy, planner=planner, transport=transport, preview=False, on=on, constraints=constraints)
              info = self._probe_info(delta)
 -            via = f" along the {used} path" + (f" ({fell_back} failed)" if fell_back else "") + (", without the scene graph's constraints" if ignored else "")
 -            return {"delta": delta, "info": {**info, "target": xy, "on": on}, "ok": bool(info.get("placed"))}, f"Moved the {label} {words}{via}: {info.get('outcome', 'done')}."
-+            via = f" along the {used} path" + (f" ({fell_back} failed)" if fell_back else "") + (", with partial scene constraint checks" if ignored and used == "scoop" else ", without the scene graph's constraints" if ignored else "")
++            via = f" along the {used} path" + (f" ({fell_back} failed)" if fell_back else "") + (", with partial scene constraint checks" if ignored and applied_some else ", without the scene graph's constraints" if ignored else "")
 +            return {"delta": delta, "info": {**info, **coverage, "target": xy, "on": on}, "ok": bool(info.get("placed"))}, f"Moved the {label} {words}{via}: {info.get('outcome', 'done')}."
          raise LiveError(f"Cannot put the {label} there. " + " ".join(tried))
 diff --git a/gs_workbench/planning/__init__.py b/gs_workbench/planning/__init__.py
@@ -352,25 +489,481 @@ index f60aa53..4c5d2b1 100644
          self._built: dict[str, object] = {}
  
      @staticmethod
+diff --git a/gs_workbench/skills/motion.py b/gs_workbench/skills/motion.py
+index 1cb6fbb..060d1fc 100644
+--- a/gs_workbench/skills/motion.py
++++ b/gs_workbench/skills/motion.py
+@@ -20,6 +20,44 @@ def min_jerk(n: int) -> np.ndarray:
+     return 10 * t**3 - 15 * t**4 + 6 * t**5
+ 
+ 
++def relative_tilt_deg(rotations, reference) -> np.ndarray:
++    """Angle of ``R R0.T z`` from world z, in degrees; world-vertical yaw is ignored."""
++    rotations, reference = np.asarray(rotations, float), np.asarray(reference, float)
++    if rotations.shape[-2:] != (3, 3) or reference.shape != (3, 3):
++        raise ValueError("tilt needs 3 by 3 rotation matrices")
++    for value in (rotations, reference):
++        if not np.isfinite(value).all() or not np.allclose(value @ np.swapaxes(value, -1, -2), np.eye(3), rtol=0, atol=1e-6):
++            raise ValueError("tilt needs finite orthonormal rotation matrices")
++    cosine = np.einsum("...j,j->...", rotations[..., 2, :], reference[2, :])
++    angles = np.degrees(np.arccos(np.clip(cosine, -1.0, 1.0)))
++    return np.where(np.all(rotations == reference, axis=(-2, -1)), 0.0, angles)
++
++
++def motion_metrics(positions, dt: float, start_step: int = 0, rotations=None, reference=None) -> dict:
++    """Measure each control interval, including its preceding TCP position.
++
++    ``start_step`` is the first control step after that preceding sample. Speeds are
++    distances between consecutive FK or observed positions divided by the physics timestep.
++    """
++    positions = np.asarray(positions, float)
++    if positions.ndim != 2 or positions.shape[1] != 3 or len(positions) < 2 or not np.isfinite(positions).all():
++        raise ValueError("motion positions must contain at least two finite 3D samples")
++    if not np.isfinite(dt) or dt <= 0:
++        raise ValueError("motion timestep must be finite and positive")
++    speeds = np.linalg.norm(np.diff(positions, axis=0), axis=1) / dt
++    if not np.isfinite(speeds).all():
++        raise ValueError("motion speeds must be finite")
++    row = {"start_step": start_step, "end_step": start_step + len(speeds), "samples": len(speeds),
++           "duration_s": float(len(speeds) * dt), "peak_speed_mps": float(speeds.max()),
++           "mean_speed_mps": float(speeds.mean()), "peak_speed_step": int(start_step + np.argmax(speeds))}
++    if rotations is not None:
++        if len(rotations) != len(positions):
++            raise ValueError("motion rotations and positions must have the same sample count")
++        angles = relative_tilt_deg(rotations, rotations[0] if reference is None else reference)
++        row.update(max_tilt_deg=float(angles.max()), max_tilt_step=int(start_step - 1 + np.argmax(angles)))
++    return row
++
++
+ class Trajectory:
+     """Accumulates control segments in a world model and records keyframes."""
+ 
+@@ -60,14 +98,18 @@ class Trajectory:
+         self.q, self.g = q_target, g1
+         return self
+ 
+-    def cartesian_move(self, target: Pose, duration: float, n_waypoints: int = 6, gripper: float | None = None):
+-        """Straight TCP line from the current pose (IK at waypoints, joint interpolation between)."""
++    def cartesian_move(self, target: Pose, duration: float, n_waypoints: int = 6, gripper: float | None = None, fixed_orientation: bool = False):
++        """Straight TCP line, with IK at waypoints and joint interpolation between them.
++
++        ``fixed_orientation`` uses the target quaternion at every IK point. Otherwise the
++        existing SLERP from the current FK orientation is retained.
++        """
+         start = self.world.tcp_pose(self.q)
+         qs = [self.q]
+         for k in range(1, n_waypoints + 1):
+             a = k / n_waypoints
+             pos = (1 - a) * start.pos + a * target.pos
+-            quat = _slerp(start.quat, target.quat, a)
++            quat = target.quat if fixed_orientation else _slerp(start.quat, target.quat, a)
+             q, ok = self.world.solve_ik(Pose(pos, quat), q_init=self.q)
+             if not ok:
+                 self.ok = False
+@@ -314,6 +356,7 @@ def run_and_observe(
+     object_id: int,
+     wrench_window: int = 25,
+     trace_every: int = 0,
++    step_observer=None,
+ ) -> dict:
+     """Execute ``ctrl`` on the robot and measure at the keyframes.
+ 
+@@ -337,6 +380,8 @@ def run_and_observe(
+     k = 0
+     for t, c in enumerate(ctrl):
+         robot.step(c)
++        if step_observer is not None:
++            step_observer(t)
+         w = robot.wrist_wrench()
+         recent[t % wrench_window] = w
+         total += w
+@@ -375,6 +420,74 @@ def run_and_observe(
+     return out
+ 
+ 
++class HeldMotionObserver:
++    """Execution-only diagnostics at every held control step; never used to plan commands.
++
++    On a simulator, a scratch data object reads actual qpos without changing live physics.
++    Other robots use their TCP sensor and the existing object-pose perception interface.
++    """
++
++    def __init__(self, robot, perception, source, scene, object_id: int, keyframes: dict, segments: list[dict], dt: float):
++        self.robot, self.perception, self.source, self.scene, self.oid = robot, perception, source, scene, object_id
++        self.first, self.last = keyframes["closed"], keyframes["touchdown"]
++        self.segments, self.dt = segments, dt
++        self.steps, self.positions, self.rotations, self.objects = [], [], [], []
++        self.error = None
++        self.scratch, self.object_index = None, None
++        self.object_source = "perception"
++        if getattr(robot, "model", None) is not None and getattr(robot, "data", None) is not None and callable(getattr(robot, "object_poses", None)):
++            import mujoco
++
++            self.scratch = mujoco.MjData(robot.model)
++            self.object_index = next((i for i, h in enumerate(robot.objects) if h.instance_id == object_id), None)
++            self.object_source = "simulator" if self.object_index is not None else "perception"
++
++    def __call__(self, step: int) -> None:
++        if not self.first <= step <= self.last or self.error is not None:
++            return
++        try:
++            if self.scratch is not None:
++                import mujoco
++
++                self.scratch.qpos[:] = self.robot.data.qpos
++                mujoco.mj_kinematics(self.robot.model, self.scratch)
++                pos, rotation = self.robot.ee_pose(data=self.scratch)
++            else:
++                pos, rotation = self.robot.ee_pose()
++            pose = (self.robot.object_poses(data=self.scratch)[self.object_index] if self.object_index is not None
++                    else observe_pose(self.perception, self.source, self.scene, self.oid))
++            self.steps.append(step)
++            self.positions.append(np.asarray(pos, float).copy())
++            self.rotations.append(np.asarray(rotation, float).copy())
++            self.objects.append(Pose.from_array(pose).rotation)
++        except (AttributeError, TypeError, ValueError, IndexError) as error:
++            self.error = f"{type(error).__name__}: {error}"
++
++    def result(self) -> dict:
++        """Return complete actual speed/tilt evidence, or an explicit unverified result."""
++        if self.error or self.steps != list(range(self.first, self.last + 1)):
++            return {"status": "UNVERIFIED", "reason": self.error or "missing held control samples", "segments": []}
++        positions, rotations, objects = map(np.asarray, (self.positions, self.rotations, self.objects))
++        rows = []
++        try:
++            for window in self.segments:
++                a, b = window["start_step"] - 1 - self.first, window["end_step"] - self.first
++                row = motion_metrics(positions[a:b], self.dt, window["start_step"], rotations=rotations[a:b], reference=rotations[0])
++                angles = relative_tilt_deg(objects[a:b], objects[0])
++                row.update(name=window["name"], max_object_tilt_deg=float(angles.max()),
++                           max_object_tilt_step=int(window["start_step"] - 1 + np.argmax(angles)))
++                rows.append(row)
++        except ValueError as error:
++            return {"status": "UNVERIFIED", "reason": str(error), "segments": []}
++        worst = max(rows, key=lambda row: row["max_object_tilt_deg"])
++        return {"status": "MEASURED", "segments": rows, "samples": len(self.steps), "dt_s": self.dt,
++                "reference_step": self.first, "object_orientation_source": self.object_source,
++                "object_tilt_at_grasp_deg": float(np.degrees(np.arccos(np.clip(objects[0, 2, 2], -1, 1)))),
++                "max_object_tilt_deg": worst["max_object_tilt_deg"], "max_object_tilt_segment": worst["name"],
++                "max_object_tilt_step": worst["max_object_tilt_step"],
++                "trace": {"step": np.asarray(self.steps), "tcp_pos": positions, "tcp_rotation": rotations, "object_rotation": objects}}
++
++
+ class _Tracer:
+     """Per-step debug recording for ``run_and_observe``."""
+ 
 diff --git a/gs_workbench/skills/pick_place.py b/gs_workbench/skills/pick_place.py
-index 79588d2..ce54a74 100644
+index 79588d2..9ad5a5e 100644
 --- a/gs_workbench/skills/pick_place.py
 +++ b/gs_workbench/skills/pick_place.py
-@@ -317,7 +317,10 @@ class PickPlaceSkill(GraspSkill):
+@@ -27,6 +27,8 @@ so it feeds the same belief updates as a grasp, and ``info`` adds the placement
+ 
+ from __future__ import annotations
+ 
++from numbers import Real
++
+ import numpy as np
+ from scipy.spatial import cKDTree
+ 
+@@ -36,7 +38,7 @@ from ..grasping.gripper import FRANKA_HAND
+ from ..planning.transport import Box, TransportProblem
+ from ..sim.scene import gripper_command
+ from .grasp import GraspSkill, open_width
+-from .motion import Trajectory, run_and_observe
++from .motion import HeldMotionObserver, Trajectory, motion_metrics, run_and_observe
+ 
+ 
+ class PickPlaceError(ValueError):
+@@ -47,6 +49,45 @@ class GraspUnusable(PickPlaceError):
+     """This grasp gives no pick-and-place (the message says why); the next grasp may."""
+ 
+ 
++def _fraction(value, name: str) -> float:
++    """Read a finite speed fraction without clipping or accepting booleans."""
++    if isinstance(value, bool) or not isinstance(value, Real):
++        raise PickPlaceError(f"{name} must be a finite number in (0, 1]")
++    try:
++        value = float(value)
++    except OverflowError as error:
++        raise PickPlaceError(f"{name} must be a finite number in (0, 1]") from error
++    if not np.isfinite(value) or not 0 < value <= 1:
++        raise PickPlaceError(f"{name} must be a finite number in (0, 1]")
++    return value
++
++
++def _motion_violation(metrics: list[dict], carry_cap: float | None = None, max_tilt: float | None = None) -> str:
++    """Refuse a measured command-speed excess; the cap includes only the stated 10% margin."""
++    for row in metrics:
++        if row["name"] == "carry" and carry_cap is not None and row["peak_speed_mps"] > carry_cap * 1.10:
++            return (f"speed limit exceeded in carry at control step {row['peak_speed_step']}: "
++                    f"{row['peak_speed_mps']:.9g} m/s > {carry_cap * 1.10:.9g} m/s (cap {carry_cap:.9g} m/s)")
++        if max_tilt is not None and row["max_tilt_deg"] > max_tilt:
++            return (f"tilt limit exceeded in {row['name']} at control step {row['max_tilt_step']}: "
++                    f"{row['max_tilt_deg']:.9g} deg > {max_tilt:.9g} deg")
++    return ""
++
++
++def _constraint_coverage(constraints: dict | None, planner: str, path_info: dict) -> dict:
++    """Separate service geometry evidence, skill execution and unhandled requested keys."""
++    constraints = constraints or {}
++    service = path_info.get("scoop", {}) if planner == "scoop" else {}
++    geometry = [key for key in service.get("applied", []) if key in ("obstacles", "floor", "max_height", "keep_out", "max_carry_height_m")]
++    motion = [key for key in ("speed_scale", "max_tilt_deg") if key in constraints]
++    unhandled = sorted(set(constraints) - set(geometry) - set(motion))
++    coverage = {"service_checks": geometry, "skill_enforces": motion, "unhandled": unhandled,
++                "not_guaranteed": ["self_collision", "arm_collision_between_waypoints", "object_slip"]}
++    return {"constraints_applied": bool(constraints) and not unhandled, "constraint_coverage": coverage,
++            "constraints_checked": geometry, "constraints_not_enforced": unhandled,
++            "constraints_not_enforced_by_service": list(service.get("not_enforced_here", []))}
++
++
+ def _box_exit(b: Box, p: np.ndarray, u: np.ndarray, margin: float) -> float:
+     """How far from ``p`` along the unit vector ``u`` the box ``b`` (grown by ``margin``) ends."""
+     t = np.inf
+@@ -91,6 +132,7 @@ class PickPlaceSkill(GraspSkill):
+         lift_time: float = 1.2,
+         close_time: float = 0.8,
+         trace_every: int = 10,
++        speed_levels: tuple[float, ...] = (1.0, 0.5),  # allowed speed fractions, rounded down to meet speed_scale
+     ):
+         """``carry_speed``: TCP speed along the transport path (m/s). ``touchdown_gap``: the
+         object is lowered to this height above where perception put its bottom (m).
+@@ -107,6 +149,29 @@ class PickPlaceSkill(GraspSkill):
+         self.clearance, self.max_height, self.place_tolerance = clearance, max_height, place_tolerance
+         self.max_grasps = max_grasps
+         self.unseat_height, self.pull_speed = unseat_height, pull_speed
++        self.speed_levels = tuple(_fraction(value, "speed_levels entry") for value in speed_levels)
++        if not self.speed_levels:
++            raise PickPlaceError("speed_levels must contain at least one speed fraction")
++
++    def motion_limits(self, constraints: dict | None) -> dict:
++        """Resolve speed advice before planning, always at or below the requested fraction."""
++        constraints = constraints or {}
++        requested = _fraction(constraints["speed_scale"], "speed_scale") if "speed_scale" in constraints else None
++        applied = 1.0 if requested is None else max((v for v in self.speed_levels if v <= requested), default=requested)
++        cap = self.carry_speed * applied
++        if not np.isfinite(cap) or cap <= 0:
++            raise PickPlaceError("carry speed cap must be finite and positive")
++        tilt = constraints.get("max_tilt_deg")
++        if "max_tilt_deg" in constraints:
++            if isinstance(tilt, bool) or not isinstance(tilt, Real):
++                raise PickPlaceError("max_tilt_deg must be a finite number in [0, 180]")
++            try:
++                tilt = float(tilt)
++            except OverflowError as error:
++                raise PickPlaceError("max_tilt_deg must be a finite number in [0, 180]") from error
++            if not np.isfinite(tilt) or not 0 <= tilt <= 180:
++                raise PickPlaceError("max_tilt_deg must be a finite number in [0, 180]")
++        return {"speed_scale_requested": requested, "speed_scale_applied": applied, "carry_speed_cap_mps": float(cap), "max_tilt_deg": tilt}
+ 
+     # ------------------------------------------------------------------ geometry
+     def problem(self, scene: SceneEstimate, g, target_xy, on: int | None = None, constraints: dict | None = None) -> tuple[TransportProblem, dict]:
+@@ -266,7 +331,8 @@ class PickPlaceSkill(GraspSkill):
+                               constraints: dict | None = None) -> tuple[dict | None, dict]:
+         """(plan, report). ``plan`` is None when this grasp gives no full motion; ``report``
+         says why and carries the transport problem and path either way."""
+-        report: dict = {"grasp_candidate": getattr(g, "candidate", None)}
++        limits = self.motion_limits(constraints)
++        report: dict = {"grasp_candidate": getattr(g, "candidate", None), "motion": dict(limits)}
+         if g.pregrasp_qpos is None:
+             report["why"] = "no IK for the pre-grasp"
+             return None, report
+@@ -281,14 +347,14 @@ class PickPlaceSkill(GraspSkill):
+         if not plan_path.success:
+             report["why"] = f"{plan_path.planner} found no path ({plan_path.status.replace('_', ' ')})"
+             return None, report
+-        traj, why, clearance = self._motion(world, scene, g, prob, geo, plan_path)
++        traj, why, clearance = self._motion(world, scene, g, prob, geo, plan_path, report=report)
+         # A path the arm cannot follow (a potential field winding close to the base): try the
+         # fallback planner's path before giving up on this grasp.
+         fallback = getattr(self.transport, "fallback", None)
+         if traj is None and " while carrying" in why and fallback and fallback != plan_path.planner:
+             alt = self.transport.plan(prob, use=fallback)
+             if alt.success:
+-                traj, why2, clearance = self._motion(world, scene, g, prob, geo, alt)
++                traj, why2, clearance = self._motion(world, scene, g, prob, geo, alt, report=report)
+                 if traj is not None:
+                     alt.info = dict(alt.info, fallback_from=plan_path.planner, fallback_reason="arm_cannot_follow_path",
+                                     first_attempt=plan_path.to_json(max_raw=200), first_attempt_why=why)  # fmt: skip
+@@ -317,9 +383,10 @@ class PickPlaceSkill(GraspSkill):
                  "place_z": float(geo["target_pose"][2]),
                  "transport_planner": plan_path.planner,
                  "transport_status": plan_path.status,
 -                "constraints_applied": bool(constraints) and plan_path.planner == "gelato",
-+                "constraints_applied": bool(constraints) and plan_path.planner == "gelato",  # SCOOP reports partial checks separately.
-+                **({"constraints_checked": plan_path.info.get("scoop", {}).get("applied", []),
-+                    "constraints_not_enforced": plan_path.info.get("scoop", {}).get("not_enforced_here", [])}
-+                   if plan_path.planner == "scoop" else {}),
++                **_constraint_coverage(constraints, plan_path.planner, plan_path.info),
                  "transport_length": plan_path.length(),
                  "transport_time": plan_path.elapsed,
++                **report["motion"],
                  "wrench_ref": "pre_close",
+                 "wrench_compare": [f"hold_{k}" for k in range(self.n_hold)],
+                 **{f"q_{k}": v for k, v in g.quality.items()},
+@@ -328,13 +395,23 @@ class PickPlaceSkill(GraspSkill):
+         }
+         return plan, report
+ 
+-    def _motion(self, world, scene: SceneEstimate, g, prob: TransportProblem, geo: dict, plan_path) -> tuple[Trajectory | None, str, float | None]:
++    def _motion(self, world, scene: SceneEstimate, g, prob: TransportProblem, geo: dict, plan_path, report: dict | None = None) -> tuple[Trajectory | None, str, float | None]:
+         """The whole pick-and-place motion along ``plan_path``, checked in the world model:
+         (trajectory, "", object clearance) or (None, why, ...)."""
+         oid, quat = g.object_id, g.pose.quat
++        limits = self.motion_limits(prob.constraints)
++        scale = limits["speed_scale_applied"]
++        fixed_orientation = limits["max_tilt_deg"] is not None
+         w_open = open_width(g)  # as wide as the planner checked, not fully open
+         traj = Trajectory(world)
+         segments: list[tuple[str, np.ndarray, float]] = []  # (what, joint waypoints, finger opening)
++        held_segments: list[dict] = []
++
++        def held(name: str, move, *args, **kwargs) -> None:
++            """Record exact control ranges for each held move and pause."""
++            start = traj.length
++            move(*args, **kwargs)
++            held_segments.append({"name": name, "start_step": start, "end_step": traj.length})
+ 
+         def segment(what: str, qs, width: float) -> None:
+             """Collision-check ``qs`` later; tag the IK notes of this move with ``what``."""
+@@ -349,28 +426,32 @@ class PickPlaceSkill(GraspSkill):
+         traj.close(self.close_time).mark("closed")
+         pull = geo["pull"]
+         if pull is not None:
+-            traj.cartesian_move(Pose(np.asarray(pull["unseat"]), quat), 0.6, n_waypoints=2)
++            held("unseat", traj.cartesian_move, Pose(np.asarray(pull["unseat"]), quat), 0.6 / scale, n_waypoints=2, fixed_orientation=fixed_orientation)
+             segment("lifting it off the board", traj.last_cartesian[1:], g.width)
+             n_pull = max(3, int(np.ceil(pull["distance"] / 0.03)))
+-            traj.cartesian_move(Pose(np.asarray(pull["out"]), quat), max(1.0, pull["distance"] / self.pull_speed), n_waypoints=n_pull)
++            held("pull_out", traj.cartesian_move, Pose(np.asarray(pull["out"]), quat), max(1.0, pull["distance"] / self.pull_speed) / scale, n_waypoints=n_pull, fixed_orientation=fixed_orientation)
+             segment("pulling it out of the shelf", traj.last_cartesian[1:], g.width)
+-            traj.hold(0.2).mark("pulled_out")
+-        traj.cartesian_move(Pose(prob.start, quat), self.lift_time, n_waypoints=6)
++            held("pull_out_hold", traj.hold, 0.2)
++            traj.mark("pulled_out")
++        held("lift", traj.cartesian_move, Pose(prob.start, quat), self.lift_time / scale, n_waypoints=6, fixed_orientation=fixed_orientation)
+         segment("lifting", traj.last_cartesian[1:], g.width)
+         dt = self.hold_time / max(self.n_hold, 1)
+         for k in range(self.n_hold):
+-            traj.hold(dt).mark(f"hold_{k}")
++            held(f"hold_{k}", traj.hold, dt)
++            traj.mark(f"hold_{k}")
+         marks = {f"carry_{k}": (k + 1) / (self.n_carry + 1) for k in range(self.n_carry)}
+-        traj.path_move(plan_path.points, quat, self.carry_speed, marks=marks)
++        held("carry", traj.path_move, plan_path.points, quat, limits["carry_speed_cap_mps"], marks=marks)
+         segment("carrying it", traj.last_path[1:], g.width)
+-        traj.hold(0.2).mark("above_target")
++        held("above_target_hold", traj.hold, 0.2)
++        traj.mark("above_target")
+         place_tcp = np.asarray(geo["place_tcp"])
+         drop_dist = float(np.linalg.norm(prob.goal - place_tcp))
+         td_time = max(self.touchdown_time, 3.0 * drop_dist)
+         td_wp = max(6, int(np.ceil(drop_dist / 0.05)))
+-        traj.cartesian_move(Pose(place_tcp, quat), td_time, n_waypoints=td_wp)
++        held("touchdown", traj.cartesian_move, Pose(place_tcp, quat), td_time / scale, n_waypoints=td_wp, fixed_orientation=fixed_orientation)
+         segment("setting it down", traj.last_cartesian[1:], g.width)
+-        traj.hold(0.2).mark("touchdown")
++        held("touchdown_hold", traj.hold, 0.2)
++        traj.mark("touchdown")
+         traj.open(0.5, width=w_open).mark("released")
+         retreat = Pose(place_tcp - 0.08 * g.approach, quat)
+         traj.cartesian_move(retreat, 0.8, n_waypoints=3)
+@@ -378,6 +459,30 @@ class PickPlaceSkill(GraspSkill):
+         traj.hold(0.4).mark("end")
+         if not traj.ok:
+             return None, traj.notes[0] if traj.notes else "IK failed", None
++        motion = dict(limits, held_segments=held_segments, motion_dt_s=float(traj.dt), planned_motion=[])
++        if "speed_scale" in prob.constraints or fixed_orientation:
++            ctrl = traj.build()
++            first, last = traj.keyframes["closed"], traj.keyframes["touchdown"] + 1
++            poses = [world.tcp_pose(q) for q in ctrl[first:last, traj.arm]]
++            positions, rotations = np.array([p.pos for p in poses]), np.array([p.rotation for p in poses])
++            try:
++                for window in held_segments:
++                    begin, end = window["start_step"], window["end_step"]
++                    a, b = begin - 1 - first, end - first
++                    row = motion_metrics(positions[a:b], traj.dt, begin, rotations=rotations[a:b], reference=rotations[0])
++                    motion["planned_motion"].append(dict(row, name=window["name"]))
++            except ValueError as error:
++                return None, f"cannot measure held motion: {error}", None
++        worst = max(motion["planned_motion"], key=lambda row: row["max_tilt_deg"], default=None)
++        motion.update(planned_max_tilt_deg=None if worst is None else worst["max_tilt_deg"],
++                      planned_max_tilt_segment=None if worst is None else worst["name"],
++                      planned_max_tilt_step=None if worst is None else worst["max_tilt_step"],
++                      tilt_reference_step=traj.keyframes["closed"])
++        if report is not None:
++            report["motion"] = motion
++        why = _motion_violation(motion["planned_motion"], limits["carry_speed_cap_mps"] if motion["planned_motion"] else None, limits["max_tilt_deg"])
++        if why:
++            return None, why, None
+         # The arm against the world model (shelves, other objects) all the way.
+         for what, qs, width in segments:
+             hits = [h for q in qs for h in world.robot_collisions(q, width, allow_object=oid)]
+@@ -403,6 +508,7 @@ class PickPlaceSkill(GraspSkill):
+         ``last_attempts`` keeps every try's report."""
+         if target is None:
+             raise PickPlaceError("pick_place needs a target (x, y)")
++        self.motion_limits(constraints)
+         if grasps is None:
+             if self.planner is None:
+                 raise PickPlaceError("pick_place has no grasp planner of its own (planner: null): give it grasps")
+@@ -421,7 +527,10 @@ class PickPlaceSkill(GraspSkill):
+ 
+     def execute(self, robot, plan: dict, perception, scene: SceneEstimate, source=None) -> ProbeResult:
+         oid = plan["object_id"]
+-        obs = run_and_observe(robot, plan["ctrl"], plan["keyframes"], perception, source, scene, oid, trace_every=self.trace_every)
++        requested = plan["info"]
++        constrained = requested.get("speed_scale_requested") is not None or requested.get("max_tilt_deg") is not None
++        observer = HeldMotionObserver(robot, perception, source, scene, oid, plan["keyframes"], requested["held_segments"], requested["motion_dt_s"]) if constrained else None
++        obs = run_and_observe(robot, plan["ctrl"], plan["keyframes"], perception, source, scene, oid, trace_every=self.trace_every, step_observer=observer)
+         names = obs["keyframe_names"]
+         z = obs["object_poses"][:, 2]
+         z0 = z[names.index("pre_close")]
+@@ -438,4 +547,22 @@ class PickPlaceSkill(GraspSkill):
+         info = dict(plan["info"], lifted=lifted, dropped=dropped, closed_width=width, lift=float(np.mean(z[hold] - z0)), final_pose=end.tolist(),
+                     place_error=err, on_top=bool(on_top), placed=bool(lifted and not dropped and err < self.place_tolerance and on_top), co_lifted=[])  # fmt: skip
+         info.update(grasp=plan.get("grasp"), grasp_candidates=plan.get("grasps"))
+-        return ProbeResult(kind="grasp", object_id=oid, ctrl=plan["ctrl"], success=lifted, observations=obs, pre_state=plan["pre_state"], info=info)
++        motion_ok = True
++        if observer is not None:
++            actual = observer.result()
++            trace = actual.pop("trace", None)
++            if trace is not None:
++                obs["held_motion"] = dict(trace, dt_s=actual["dt_s"], reference_step=actual["reference_step"])
++            maximum = actual.get("max_object_tilt_deg")
++            info.update(actual_motion=actual, actual_max_tilt_deg=maximum,
++                        object_tilt_at_grasp_deg=actual.get("object_tilt_at_grasp_deg"))
++            limit = requested.get("max_tilt_deg")
++            if limit is not None:
++                motion_ok = maximum is not None and maximum <= limit
++                info["measured_tilt_satisfied"] = motion_ok
++                if not motion_ok:
++                    why = (f"measured object tilt exceeded in {actual['max_object_tilt_segment']} at control step {actual['max_object_tilt_step']}: "
++                           f"{maximum:.9g} deg > {limit:.9g} deg" if maximum is not None
++                           else f"cannot verify measured object tilt: {actual.get('reason', 'no measurement')}")
++                    info.update(motion_constraint_failure=why, constraints_applied=False, position_placed=info["placed"], placed=False)
++        return ProbeResult(kind="grasp", object_id=oid, ctrl=plan["ctrl"], success=lifted and motion_ok, observations=obs, pre_state=plan["pre_state"], info=info)
+diff --git a/tests/test_api.py b/tests/test_api.py
+index d4d4089..48508d8 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -201,10 +201,13 @@ def test_carry_to_a_metric_goal(tmp_path):
+             result = ex.run(plan, TaskOptions(transport="gelato"), events.append, lambda: False)
+         assert result["status"] == "succeeded", result["summary"]
+         info = result["results"][0]["info"]
+-        if info["transport_planner"] == "gelato":
+-            assert info["constraints_applied"] is True
+-        else:  # the arm could not follow Gelato's path: the chat is told the advice was not applied
+-            assert any("constraints not applied" in (e.get("phase") or "") for e in events)
++        # The stand-in only echoes the height key. The skill executes speed advice, while
++        # that echo supplies no geometric verification evidence for a full-coverage claim.
++        assert info["constraints_applied"] is False
++        assert info["speed_scale_applied"] == 0.5
++        assert info["constraint_coverage"]["skill_enforces"] == ["speed_scale"]
++        assert info["constraint_coverage"]["unhandled"] == ["max_carry_height_m"]
++        assert any("constraints not fully applied" in (e.get("phase") or "") for e in events)
+         after = next(o for o in ex.snapshot().objects if o.id == brick.id)
+         assert np.linalg.norm(np.asarray(after.bbox.center[:2]) - goal) < 0.01
+         # The executor reports the brick's motion (for the scene graph): it maps where it was to where it is.
 diff --git a/tests/test_scoop.py b/tests/test_scoop.py
 new file mode 100644
-index 0000000..c6799ee
+index 0000000..9d0f8e0
 --- /dev/null
 +++ b/tests/test_scoop.py
 @@ -0,0 +1,246 @@
@@ -585,7 +1178,7 @@ index 0000000..c6799ee
 +        def pick_place(self, *args, preview=False, **kwargs):
 +            if preview:
 +                report = {"path": {"info": {"scoop": evidence} if used == "scoop" else {}}}
-+                self.pending = {"plan": {"transport": report}}
++                self.pending = {"plan": {"transport": report, "info": {"constraints_applied": used == "gelato"}}}
 +                # Match both debug conversions in LiveSession.pick_place. At this depth
 +                # the preview loses nested numbers, while pending retains the real data.
 +                data = jsonable({"transport": jsonable(report), "transport_planner": used})
@@ -620,3 +1213,148 @@ index 0000000..c6799ee
 +        assert "scoop" not in moving and "scoop" not in result["info"]
 +        assert moving["phase"] == "moving (constraints not applied: straight)"
 +        assert "without the scene graph's constraints" in words
+diff --git a/tests/test_speed_tilt.py b/tests/test_speed_tilt.py
+new file mode 100644
+index 0000000..d071e57
+--- /dev/null
++++ b/tests/test_speed_tilt.py
+@@ -0,0 +1,126 @@
++"""Motion advice, per-control-step evidence, and effective refusal gates."""
++
++import numpy as np
++import pytest
++from scipy.spatial.transform import Rotation
++
++from gs_workbench.core.types import Pose
++from gs_workbench.skills.motion import HeldMotionObserver, motion_metrics, relative_tilt_deg
++from gs_workbench.skills.pick_place import PickPlaceError, PickPlaceSkill, _constraint_coverage, _motion_violation
++
++
++@pytest.mark.parametrize("requested,applied", [(1.0, 1.0), (0.7, 0.5), (0.5, 0.5), (0.3, 0.3)])
++def test_speed_levels_never_exceed_the_request(requested, applied):
++    limits = PickPlaceSkill().motion_limits({"speed_scale": requested})
++    assert limits["speed_scale_requested"] == requested
++    assert limits["speed_scale_applied"] == applied <= requested
++    assert limits["carry_speed_cap_mps"] == pytest.approx(0.12 * applied)
++
++
++@pytest.mark.parametrize("requested", [0, -1, 1.5, np.nan, np.inf, -np.inf, None, True, "0.5"])
++def test_invalid_speed_is_refused_before_planning(requested):
++    skill = PickPlaceSkill()
++    with pytest.raises(PickPlaceError, match="speed_scale.*finite number in"):
++        skill.plan(None, None, {}, 3, target=(0.5, 0.0), constraints={"speed_scale": requested})
++
++
++def test_custom_speed_levels_and_absent_advice():
++    skill = PickPlaceSkill(speed_levels=(0.9, 0.6, 0.2))
++    assert skill.motion_limits({"speed_scale": 0.7})["speed_scale_applied"] == 0.6
++    assert skill.motion_limits({"speed_scale": 0.1})["speed_scale_applied"] == 0.1
++    assert skill.motion_limits({})["speed_scale_applied"] == 1.0
++    assert skill.motion_limits({})["speed_scale_requested"] is None
++    with pytest.raises(PickPlaceError, match="at least one"):
++        PickPlaceSkill(speed_levels=())
++    with pytest.raises(PickPlaceError, match="speed_levels entry"):
++        PickPlaceSkill(speed_levels=(1.0, np.nan))
++
++
++def test_speed_measurement_includes_the_first_control_interval():
++    row = motion_metrics([[0, 0, 0], [0.1, 0, 0], [0.3, 0, 0]], 0.1, start_step=6)
++    assert row["samples"] == 2 and row["duration_s"] == 0.2
++    assert row["peak_speed_mps"] == pytest.approx(2)
++    assert row["mean_speed_mps"] == pytest.approx(1.5)
++    assert row["peak_speed_step"] == 7 and row["end_step"] == 8
++    with pytest.raises(ValueError, match="finite 3D samples"):
++        motion_metrics([[0, 0, 0], [np.nan, 0, 0]], 0.1)
++
++
++def test_carry_speed_gate_is_effective_at_the_stated_threshold():
++    row = dict(name="carry", peak_speed_step=37, peak_speed_mps=0.067)
++    why = _motion_violation([row], carry_cap=0.06)
++    assert "carry" in why and "37" in why and "0.067 m/s" in why and "0.066 m/s" in why
++    assert not _motion_violation([dict(row, peak_speed_mps=0.06 * 1.10)], carry_cap=0.06)
++    assert not _motion_violation([row])
++
++
++def test_tilt_ignores_world_yaw_from_an_arbitrary_grasp_rotation():
++    reference = Rotation.from_euler("xyz", [30, -40, 10], degrees=True).as_matrix()
++    yaw = Rotation.from_euler("z", 70, degrees=True).as_matrix()
++    tilt = Rotation.from_euler("x", 20, degrees=True).as_matrix()
++    values = relative_tilt_deg(np.array([reference, yaw @ reference, yaw @ tilt @ reference]), reference)
++    np.testing.assert_allclose(values, [0, 0, 20], atol=1e-6, rtol=0)
++    with pytest.raises(ValueError, match="orthonormal"):
++        relative_tilt_deg(np.zeros((3, 3)), reference)
++
++
++def test_tilt_checks_an_interior_control_step_and_has_an_effective_negative_control():
++    matrices = Rotation.from_euler("x", [0, 20, 0], degrees=True).as_matrix()
++    row = dict(motion_metrics(np.zeros((3, 3)), 0.002, start_step=100, rotations=matrices, reference=np.eye(3)), name="carry")
++    assert row["max_tilt_deg"] == pytest.approx(20)
++    assert row["max_tilt_step"] == 100
++    why = _motion_violation([row], max_tilt=15)
++    assert "carry" in why and "100" in why and "20 deg > 15 deg" in why
++    assert not _motion_violation([row], max_tilt=None)
++    assert not _motion_violation([dict(row, max_tilt_deg=15)], max_tilt=15)
++
++
++@pytest.mark.parametrize("value", [-1, 181, np.nan, np.inf, None, True, "15"])
++def test_invalid_tilt_is_refused_before_planning(value):
++    with pytest.raises(PickPlaceError, match="max_tilt_deg.*finite number"):
++        PickPlaceSkill().plan(None, None, {}, 3, target=(0.5, 0.0), constraints={"max_tilt_deg": value})
++
++
++def test_actual_object_slip_is_measured_even_when_the_hand_stays_level():
++    class Robot:
++        step = 0
++
++        def ee_pose(self):
++            return np.array([self.step * 0.01, 0, 0]), np.eye(3)
++
++    class Perception:
++        def observe_pose(self, robot, oid):
++            rotation = Rotation.from_euler("x", 20 if robot.step == 4 else 0, degrees=True).as_matrix()
++            return Pose.from_rotation([0, 0, 0], rotation).to_array()
++
++    robot = Robot()
++    windows = [dict(name="carry", start_step=3, end_step=5)]
++    observer = HeldMotionObserver(robot, Perception(), robot, None, 3, {"closed": 2, "touchdown": 4}, windows, 0.01)
++    for step in (2, 3, 4):
++        robot.step = step
++        observer(step)
++    result = observer.result()
++    assert result["status"] == "MEASURED" and result["samples"] == 3
++    assert result["max_object_tilt_deg"] == pytest.approx(20)
++    assert result["max_object_tilt_step"] == 4 and result["max_object_tilt_segment"] == "carry"
++    assert result["segments"][0]["max_tilt_deg"] == 0
++    assert result["segments"][0]["mean_speed_mps"] == pytest.approx(1)
++    incomplete = HeldMotionObserver(robot, Perception(), robot, None, 3, {"closed": 2, "touchdown": 4}, windows, 0.01)
++    incomplete(2)
++    assert incomplete.result()["status"] == "UNVERIFIED"
++
++
++def test_service_coverage_does_not_hide_skill_enforcement_or_unhandled_advice():
++    constraints = dict(speed_scale=0.5, max_tilt_deg=15, keep_out=[])
++    service = {"scoop": {"applied": ["floor", "keep_out"], "not_enforced_here": ["speed_scale", "max_tilt_deg"]}}
++    report = _constraint_coverage(constraints, "scoop", service)
++    assert report["constraints_applied"] is True
++    assert report["constraint_coverage"]["skill_enforces"] == ["speed_scale", "max_tilt_deg"]
++    assert report["constraint_coverage"]["service_checks"] == ["floor", "keep_out"]
++    assert report["constraints_not_enforced_by_service"] == ["speed_scale", "max_tilt_deg"]
++    partial = _constraint_coverage(dict(constraints, ee_pose=["level"]), "scoop", service)
++    assert partial["constraints_applied"] is False and partial["constraints_not_enforced"] == ["ee_pose"]
++    for planner in ("straight", "gelato"):
++        unverified = _constraint_coverage(constraints, planner, {"constraints": list(constraints)})
++        assert unverified["constraints_applied"] is False
++        assert unverified["constraints_not_enforced"] == ["keep_out"]
+diff --git a/tests/test_webdebug.py b/tests/test_webdebug.py
+index a5a669f..8ace254 100644
+--- a/tests/test_webdebug.py
++++ b/tests/test_webdebug.py
+@@ -178,7 +178,7 @@ def test_live_session_over_http(tmp_path):
+             assert f["from"] + len(f["step"]) == len(live.rec.qpos) and len(f["qpos"][0]) == live.env.model.nq
+             # The robot moved things: the old plan can no longer be executed.
+             assert call("execute", {"plan": plan["id"], "grasp": 0})[0] == 422
+-        assert set(state["transports"]) == {"geopf", "straight", "gelato"}
++        assert set(state["transports"]) == {"geopf", "straight", "gelato", "scoop"}
+         # A push along a drawn arrow: preview (no stage), then the same request runs it.
+         o = live.scene.get(oid)
+         body = {"object": oid, "point": [float(o.pose.pos[0]), float(o.pose.pos[1])], "direction": [1.0, 0.0], "distance": 0.04, "rollouts": False}
