@@ -1,14 +1,16 @@
 diff --git a/AGENTS.md b/AGENTS.md
-index 2801081..011f04f 100644
+index 7be310b..fa57259 100644
 --- a/AGENTS.md
 +++ b/AGENTS.md
-@@ -1093,6 +1093,16 @@ Worth knowing before changing the estimators or the planner (full list in `docs/
+@@ -1129,6 +1129,18 @@ Worth knowing before changing the estimators or the planner (full list in `docs/
  
  ## Working in this repo
  
 +* Optional `scoop` transport calls the sibling local service; see `docs/scoop_integration.md`.
 +  I keep its TCP geometry checks separate from the pick-place skill's execution of
-+  `speed_scale` and `max_tilt_deg`. The skill uses conservative `speed_levels`, checks FK
++  `speed_scale` and `max_tilt_deg`. I scale carry speed by the applied level and its ramp
++  duration by the inverse level, preserving the existing short-path clamp. The skill uses
++  conservative `speed_levels`, checks FK
 +  at every held control step and records actual speed/object tilt. I retain default control
 +  bytes when both motion keys are absent. `constraint_coverage` names unhandled advice;
 +  `constraints_applied` is true only when every supplied key is checked or executed.
@@ -20,7 +22,7 @@ index 2801081..011f04f 100644
    tables and this file, and add a row to `docs/decisions.md` for any design decision.
  * Write prose in docs and comments in plain, short sentences, as the existing docs do.
 diff --git a/README.md b/README.md
-index a4e6044..45f6403 100644
+index 1d0d32e..7cdfe40 100644
 --- a/README.md
 +++ b/README.md
 @@ -23,6 +23,7 @@ their meshes are, starting from a VLM's guess.
@@ -63,7 +65,7 @@ index 91b3faf..6585efe 100644
  estimator:  # updates the beliefs from each probe
    name: chain
 diff --git a/docs/decisions.md b/docs/decisions.md
-index f48b075..8ed6a30 100644
+index de1281b..1860ed6 100644
 --- a/docs/decisions.md
 +++ b/docs/decisions.md
 @@ -4,6 +4,11 @@ October 2026. A copy of the [live report](https://claude.ai/artifact/4rJU7piN1Xf
@@ -73,13 +75,13 @@ index f48b075..8ed6a30 100644
 +| Local integration decision | Choice | Reason |
 +| --- | --- | --- |
 +| Optional SCOOP carry checks | Local HTTP service and `scoop` selector option; defaults unchanged | Check TCP geometry and report partial coverage. Disable fallback for hard constraints; speed, tilt, interpolation and self-collision limitations remain explicit. See [integration notes](scoop_integration.md). |
-+| Held speed and tilt advice | I reuse the carry trapezoid, round speed levels down, fix requested IK orientation and check FK at every held control step. | I refuse carry overspeed and tilt excess, report service and skill coverage separately, and fail measured object-tilt excess. I preserve default command bytes and leave self collision, between-waypoint arm collision and slip prevention unguaranteed. The fixed-ramp short-path timing limitation is explicit in [integration notes](scoop_integration.md). |
++| Held speed and tilt advice | I reuse the carry trapezoid with speed `carry_speed * scale` and ramp `0.3 / scale`, round speed levels down, fix requested IK orientation and check FK at every held control step. | I scale the whole carry duration by `1 / scale`, retaining the existing short-path clamp and default command bytes. I refuse overspeed and tilt excess, report service and skill coverage separately, and fail measured object-tilt excess. Self collision, between-waypoint arm collision and slip prevention remain unguaranteed. See [integration notes](scoop_integration.md). |
 +
  The repository now holds a simulated Franka and YCB workbench in MuJoCo whose captures are ready for Gaussian splatting, a grasp planner that works on registered object meshes, an exploration phase in which the robot pushes and grasps objects to estimate their physics and mesh quality starting from a VLM's guess, a bridge to dm\_robotics, visual debugging tools from point clouds to meshes, and experiment config files that fix every parameter of a run.
  
  The decisions that matter most:
 diff --git a/docs/module_api.md b/docs/module_api.md
-index 384b494..a5b52e5 100644
+index 384b494..116b88e 100644
 --- a/docs/module_api.md
 +++ b/docs/module_api.md
 @@ -137,13 +137,16 @@ Targets are metric or symbolic:
@@ -101,7 +103,7 @@ index 384b494..a5b52e5 100644
 +`constraints_applied` is true only when every supplied key is checked or executed.
 +I separate service geometry evidence from skill motion evidence in `constraint_coverage`.
 +The [SCOOP integration notes](scoop_integration.md) describe speed bins, per-step FK gates,
-+actual object-tilt failure, the relative closure reference and known timing limitations.
++actual object-tilt failure, the relative closure reference and proportional carry timing.
 +Keys are optional; positions use the robot-base world frame in m and object ids are the sim's:
  
  | Key | Meaning |
@@ -117,10 +119,10 @@ index 384b494..a5b52e5 100644
  
 diff --git a/docs/scoop_integration.md b/docs/scoop_integration.md
 new file mode 100644
-index 0000000..fff5b0a
+index 0000000..6053be0
 --- /dev/null
 +++ b/docs/scoop_integration.md
-@@ -0,0 +1,132 @@
+@@ -0,0 +1,133 @@
 +# Optional SCOOP carry planner
 +
 +I use the local `scoop` service for carry-path geometry and the pick-place skill
@@ -164,11 +166,12 @@ index 0000000..fff5b0a
 +advice I use `1.0`, even if the configured levels omit it.
 +
 +I set the carry cap to `carry_speed * applied_scale` and reuse `path_move`'s
-+trapezoid with its existing 0.3 s ramp. I divide unseat, pull-out, lift and
-+touchdown durations by the applied scale. Approach, close, pauses, release and
-+empty-hand retreat retain their existing timing. The fixed ramp means that
-+halving cruise speed does not exactly halve average speed on a short path;
-+I report that timing limitation instead of changing the acceptance threshold.
++trapezoid with `ramp = 0.3 / applied_scale` seconds. I stretch the whole carry
++in time: a half-speed request doubles acceleration, cruise and deceleration
++durations. The existing short-path clamp still uses the scaled ramp and speed.
++At scale 1.0 I retain the original 0.3 s ramp and command bytes. I also divide
++unseat, pull-out, lift and touchdown durations by the applied scale. Approach,
++close, pauses, release and empty-hand retreat retain their existing timing.
 +
 +When motion advice is supplied, I measure FK at every held control step,
 +including each segment's entry interval and all held pauses. I refuse carry
@@ -690,7 +693,7 @@ index 1cb6fbb..060d1fc 100644
      """Per-step debug recording for ``run_and_observe``."""
  
 diff --git a/gs_workbench/skills/pick_place.py b/gs_workbench/skills/pick_place.py
-index 79588d2..9ad5a5e 100644
+index 79588d2..dc97d1a 100644
 --- a/gs_workbench/skills/pick_place.py
 +++ b/gs_workbench/skills/pick_place.py
 @@ -27,6 +27,8 @@ so it feeds the same belief updates as a grasp, and ``info`` adds the placement
@@ -883,7 +886,7 @@ index 79588d2..9ad5a5e 100644
 +            traj.mark(f"hold_{k}")
          marks = {f"carry_{k}": (k + 1) / (self.n_carry + 1) for k in range(self.n_carry)}
 -        traj.path_move(plan_path.points, quat, self.carry_speed, marks=marks)
-+        held("carry", traj.path_move, plan_path.points, quat, limits["carry_speed_cap_mps"], marks=marks)
++        held("carry", traj.path_move, plan_path.points, quat, limits["carry_speed_cap_mps"], ramp=0.3 / scale, marks=marks)
          segment("carrying it", traj.last_path[1:], g.width)
 -        traj.hold(0.2).mark("above_target")
 +        held("above_target_hold", traj.hold, 0.2)
@@ -1383,10 +1386,10 @@ index 0000000..d071e57
 +        assert unverified["constraints_applied"] is False
 +        assert unverified["constraints_not_enforced"] == ["keep_out"]
 diff --git a/tests/test_webdebug.py b/tests/test_webdebug.py
-index a5a669f..8ace254 100644
+index e3ea370..cd55511 100644
 --- a/tests/test_webdebug.py
 +++ b/tests/test_webdebug.py
-@@ -178,7 +178,7 @@ def test_live_session_over_http(tmp_path):
+@@ -195,7 +195,7 @@ def test_live_session_over_http(tmp_path):
              assert f["from"] + len(f["step"]) == len(live.rec.qpos) and len(f["qpos"][0]) == live.env.model.nq
              # The robot moved things: the old plan can no longer be executed.
              assert call("execute", {"plan": plan["id"], "grasp": 0})[0] == 422
