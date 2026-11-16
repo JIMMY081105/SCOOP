@@ -13,19 +13,19 @@ The service remains a geometry checker and replanner; it makes no model calls.
 
 ## Setup
 
-I keep `SCOOP/`, `opensplat3d/` and `multi-stage-memory-sim/` beside each other.
-I use each repository's existing environment and the pipeline's downloaded assets.
+Keep `SCOOP/`, `opensplat3d/` and `multi-stage-memory-sim/` beside each other.
+Use each repository's existing environment and the pipeline's downloaded assets.
 
-1. From `SCOOP/` I start the geometry service:
+1. Start the geometry service from `SCOOP/`:
 
    ```sh
    sh scoop_service/run_scoop_service.sh --planning-timeout 5
    curl http://127.0.0.1:8773/v1/health
    ```
 
-   In PowerShell I use `./scoop_service/run_scoop_service.ps1 --planning-timeout 5`.
+   PowerShell: `./scoop_service/run_scoop_service.ps1 --planning-timeout 5`.
 
-2. From a clean `multi-stage-memory-sim/` checkout I apply the cumulative patch:
+2. Apply the cumulative patch from a clean `multi-stage-memory-sim/` checkout:
 
    ```sh
    git fetch origin
@@ -34,10 +34,10 @@ I use each repository's existing environment and the pipeline's downloaded asset
    git apply ../SCOOP/integration/multi-stage-memory-sim/scoop_transport.patch
    ```
 
-   I check the target revision before applying. If a newer main rejects the
-   patch, I review that difference before changing it. I make no remote writes.
+   If your main has moved past `ee2f632` and the check fails, try `git apply -3`,
+   or let me know and I will rebase the patch.
 
-3. Inside the `pick_place` skill entry I configure:
+3. In the `pick_place` skill entry of your config:
 
    ```yaml
    carry_speed: 0.12
@@ -53,10 +53,10 @@ I use each repository's existing environment and the pipeline's downloaded asset
        keep_out_xy_margin_m: 0.0
    ```
 
-   For API tasks I send `options: {transport: scoop}` and carry advice such as
-   `constraints: {speed_scale: 0.5, max_tilt_deg: 15}`. I match the service-client
-   clearance to the skill. I use local scene-graph fixtures for this wiring;
-   no language model or live scene server is needed.
+   API tasks send `options: {transport: scoop}`, and carry advice such as
+   `constraints: {speed_scale: 0.5, max_tilt_deg: 15}` comes from the scene graph.
+   Keep the service-client clearance equal to the skill's. I tested this wiring
+   with local scene-graph fixtures; no language model or live scene server is needed.
 
 ## Coverage
 
@@ -115,16 +115,16 @@ I restore all test overrides. I use `constraints_of` with a local fixture to
 verify scene-graph forwarding. The live HTTP contract test explicitly includes
 `scoop` in its exact transport set.
 
-I also checked the update on the current main after its live-session and
-recorder changes. With a half-speed request the carry lasted 1.52 to 3.04 s,
-and its mean FK speed ratio was 0.500001; the default command bytes matched
-the hand-path baseline. I retain the earlier fixed-ramp failure as historical
-evidence, followed by the approved whole-profile timing correction.
+Results on `ee2f632` (Windows 11, Python 3.12.6, MuJoCo 3.12.0, with assets):
 
-I re-ran the service tests and frozen planning, full-state, cached-language and
-baseline regressions: 59 passed, with no failures, errors or skips. No external
-language-model call is part of this validation. I preserve the existing
-asset/environment failures in the pipeline suite as a comparison baseline.
+- Half speed: the carry took 3.04 s instead of 1.52 s, with a mean FK speed ratio
+  of 0.500001 and a peak of 0.0608 m/s (cap 0.06 m/s, limit 0.066 m/s).
+- With no speed or tilt advice, the command bytes match the hand-path version.
+- End-to-end pick-and-place with `{speed_scale: 0.5, max_tilt_deg: 15}` succeeded.
+- Pipeline suite: 213 passed with the patch, 186 for the hand-path-only baseline.
+  The same 22 failures and 4 errors also occur on an unpatched `ee2f632`; they are
+  asset or environment issues on my Windows machine.
+- SCOOP service and regression tests: 59 passed, none failed.
 
 ## Known limitations
 
