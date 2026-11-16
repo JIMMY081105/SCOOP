@@ -84,10 +84,13 @@ I configure `speed_levels: [1.0, 0.5]` inside the pipeline's `pick_place` skill.
 I select the largest level no greater than the request, or the request itself
 when it is below every level: `0.7 -> 0.5`, `0.3 -> 0.3`. I refuse invalid and
 nonfinite fractions outside `(0, 1]`. The carry cap is `carry_speed * level`.
-I keep the existing trapezoid and 0.3 s ramp. I divide unseat, pull, lift and
+I keep the existing trapezoid and set its ramp to `0.3 / level` seconds, while
+its cruise speed remains the carry cap. I stretch the whole carry duration by
+`1 / level`, including acceleration and deceleration. The existing short-path
+clamp uses that scaled ramp and speed. At level 1.0 the ramp remains 0.3 s and
+default command bytes are unchanged. I also divide unseat, pull, lift and
 touchdown durations by the level; approach, close, pauses and retreat keep
-their timing. A fixed ramp means average speed on a short carry does not scale
-exactly with cruise speed. I report that limitation explicitly.
+their timing.
 
 I check each held control interval by FK, including segment boundaries, and
 refuse carry peak speed above `cap * 1.10`. With a tilt request I require every
