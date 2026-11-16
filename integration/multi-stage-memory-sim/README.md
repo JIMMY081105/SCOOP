@@ -78,8 +78,11 @@ A planner merely echoing a key does not establish coverage.
 
 I choose the largest speed level at or below the request; below all levels I
 use the request itself. Invalid fractions are refused. I reuse the existing
-trapezoid with its 0.3 s ramp, divide unseat/pull/lift/touchdown times by the
-chosen scale and retain empty-hand motion and pause timing. I check every held
+trapezoid with ramp `0.3 / scale` seconds and cruise speed `carry_speed * scale`.
+I stretch the whole carry duration by the inverse scale, including ramps, and
+retain the existing short-path clamp. At scale 1.0 the original 0.3 s ramp and
+default command bytes are unchanged. I also divide unseat/pull/lift/touchdown
+times by the chosen scale and retain empty-hand motion and pause timing. I check every held
 command by FK, including each segment's first interval, and refuse carry peak
 speed above `carry_speed * scale * 1.10`. I record actual TCP speed separately.
 
@@ -123,10 +126,9 @@ I use `fallback: null` for hard geometry constraints. Straight fallback can
 still execute geometry refused by SCOOP. The skill's motion rules apply across
 transport choices, but do not restore that geometric guarantee.
 
-The fixed 0.3 s ramp means halving cruise speed on a short carry does not
-exactly halve average speed or double total duration. I report the measured
-ratio and retain the original acceptance threshold while that timing decision
-is pending. I do not claim this timing acceptance passed.
+I scale the ramps as well as the cruise so a half-speed carry lasts twice as
+long. I verify average and peak FK speeds on the same path with the original
+acceptance thresholds. Actual simulator speeds remain separately reported.
 
 I do not add whole-arm planning, self collision, collision checks between arm
 waypoints, a QP, slip prevention or continuous-time execution guarantees.
