@@ -1,0 +1,622 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 2801081..3a37a3b 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1093,6 +1093,10 @@ Worth knowing before changing the estimators or the planner (full list in `docs/
+ 
+ ## Working in this repo
+ 
++* Optional `scoop` transport calls the sibling local service; see `docs/scoop_integration.md`.
++  It checks a TCP polyline and reports partial coverage. Use `fallback: null` for hard
++  constraints, and match its bottom-clearance setting to the pick-place skill.
++
+ * Keep docs in sync: when behaviour changes, update the relevant file in `docs/`, the README
+   tables and this file, and add a row to `docs/decisions.md` for any design decision.
+ * Write prose in docs and comments in plain, short sentences, as the existing docs do.
+diff --git a/README.md b/README.md
+index a4e6044..45f6403 100644
+--- a/README.md
++++ b/README.md
+@@ -23,6 +23,7 @@ their meshes are, starting from a VLM's guess.
+ * **Exploration**: an initial physics belief from a VLM (Claude) looking at the workbench, then push and grasp probes chosen to reduce uncertainty. Grasps weigh the object with the wrist force/torque sensor (mass within about 3%), constant-speed pushes measure sliding friction (median error 3% over 22 pushes), simulation-based importance sampling refines the rest, and finger-gap residuals update the mesh accuracy.
+ * **Experiments from config files**: one YAML file lists every parameter of a run; each run directory gets the resolved config, the git commit and uncommitted changes, package versions, results, and an index page of debug outputs.
+ * **Browser debugger**: `python -m gs_workbench.webdebug run` records a pipeline run and steps through it in a web page with MuJoCo WebAssembly: grasp candidates with their scores and factors (contact, friction, load), beliefs against the truth, wrist force, contacts, and an in-browser re-simulation of each probe.
++* **Optional SCOOP transport**: [local carry service](docs/scoop_integration.md) checks TCP polylines and reports partial constraint coverage. Existing defaults are unchanged; use `fallback: null` for hard-constraint carries.
+ * **Debugging tools**: a step-by-step 3D viewer from depth point clouds to registered meshes, registration metrics against the capture (and the ground truth in simulation), render-and-compare overlays, probe time series against world-model predictions, grasp candidates with why the planner rejected the others, the grasp planner stage by stage on the object, contact tables, belief plots, probe videos and Rerun recordings.
+ * **dm_robotics**: runs on MuJoCo 3.3.3 (what dm_robotics 0.10 pins) and on current MuJoCo. Adapters expose the workbench as a `dm_env`, run the skills on any `dm_env` robot, wrap probes as agentflow options, and export objects and the whole scene to `dm_control.mjcf` / MoMa props.
+ 
+diff --git a/configs/live.yaml b/configs/live.yaml
+index 91b3faf..68c8fd0 100644
+--- a/configs/live.yaml
++++ b/configs/live.yaml
+@@ -313,6 +313,18 @@ skills:  # probes the robot can run
+           spacing: 0.02  # point spacing of the path (m)
+           min_rise: 0.0  # always rise at least this much above the start (m)
+         spacing: 0.02  # point spacing of the path handed to the skill (m)
++      scoop:  # optional hard checks of the carry TCP polyline; partial coverage only
++        name: scoop
++        url: http://127.0.0.1:8773
++        timeout: 10.0
++        nominal:
++          name: straight
++          margin: 0.02  # extra height over the tallest obstacle in the way (m)
++          spacing: 0.02  # point spacing of the path (m)
++          min_rise: 0.0  # always rise at least this much above the start (m)
++        spacing: 0.02
++        object_bottom_clearance_m: 0.015  # must match pick_place.clearance for the height conversion
++        keep_out_xy_margin_m: 0.0  # extra XY margin around keep-out boxes (m)
+     lift_height: 0.08  # lift before carrying (m); more if the object would not clear the table
+     hold_time: 0.6  # s held still after the lift (wrist F/T weighs the object)
+     n_hold_keyframes: 2  # measurements while holding
+diff --git a/docs/decisions.md b/docs/decisions.md
+index f48b075..0181b42 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -4,6 +4,10 @@ October 2026. A copy of the [live report](https://claude.ai/artifact/4rJU7piN1Xf
+ 
+ ## Summary
+ 
++| Local integration decision | Choice | Reason |
++| --- | --- | --- |
++| Optional SCOOP carry checks | Local HTTP service and `scoop` selector option; defaults unchanged | Check TCP geometry and report partial coverage. Disable fallback for hard constraints; speed, tilt, interpolation and self-collision limitations remain explicit. See [integration notes](scoop_integration.md). |
++
+ The repository now holds a simulated Franka and YCB workbench in MuJoCo whose captures are ready for Gaussian splatting, a grasp planner that works on registered object meshes, an exploration phase in which the robot pushes and grasps objects to estimate their physics and mesh quality starting from a VLM's guess, a bridge to dm\_robotics, visual debugging tools from point clouds to meshes, and experiment config files that fix every parameter of a run.
+ 
+ The decisions that matter most:
+diff --git a/docs/scoop_integration.md b/docs/scoop_integration.md
+new file mode 100644
+index 0000000..aec9053
+--- /dev/null
++++ b/docs/scoop_integration.md
+@@ -0,0 +1,31 @@
++# Optional SCOOP carry planner
++
++The `scoop` transport option calls a local service at `http://127.0.0.1:8773`.
++It sends the same geometric fields as GELATO and optional `scoop` metadata.
++Existing planner selection and fallback defaults are unchanged.
++
++In the pick-place transport configuration, set `use: scoop` and `fallback: null`.
++Set `scoop.object_bottom_clearance_m` to the skill's `clearance` (default 0.015 m).
++The service checks TCP height against `floor - clearance + max_carry_height_m`.
++Target keep-out boxes remain forbidden; there is no endpoint exception.
++`scoop.keep_out_xy_margin_m` adds an optional horizontal margin (default 0).
++
++For API tasks, send `options: {transport: scoop}`. The webdebug CLI's explicit
++`--transport` choices are unchanged; use the config file or API selection.
++The service's `applied` and `not_enforced_here` lists accompany the carry report.
++`constraints_applied` remains conservatively false for SCOOP, because its checks
++cover a TCP polyline rather than all execution constraints. Progress says
++"constraints not fully applied" when constraints accompany a SCOOP carry.
++
++The skill does not apply `speed_scale` or check `max_tilt_deg`. Joint interpolation
++can leave the checked TCP polyline, and the existing collision query does not
++check self collision. These behaviors are unchanged. The default `straight`
++fallback ignores scene constraints and can execute a service-refused carry;
++disable it for hard-constraint use.
++
++Start the sibling SCOOP service with its `.sh` or `.ps1` launcher. For the unchanged
++GELATO client, use `api gateway --gelato-url http://127.0.0.1:8773`, not `api up`
++(which starts its own stand-in on that port). Set `--assumed-clearance` to the
++skill's clearance in that mode. All geometry must share the robot-base world
++frame. On Windows set `MUJOCO_GL=glfw`; the original default `egl` is unsupported.
++See the sibling [service guide](../../SCOOP/docs/pipeline_integration.md).
+diff --git a/gs_workbench/api/executor.py b/gs_workbench/api/executor.py
+index 6ba7db7..571d5d5 100644
+--- a/gs_workbench/api/executor.py
++++ b/gs_workbench/api/executor.py
+@@ -310,11 +310,15 @@ class Executor:
+             used = p.get("transport_planner") or transport
+             path_info = (p.get("transport") or {}).get("path", {}) if isinstance(p.get("transport"), dict) else {}
+             fell_back = path_info.get("info", {}).get("fallback_from")
+-            ignored = bool(constraints) and used != "gelato"  # only Gelato reads the scene graph's advice
+-            emit({"type": "step.progress", "step": a.steps[-1].id, "phase": "moving" + (f" (constraints not applied: {used})" if ignored else ""),
+-                  "transport": used, "fallback_from": fell_back, "delta": {k: preview[k] for k in ("stages", "frames", "scene_version") if k in preview}})  # fmt: skip
++            pending_plan = (getattr(live, "pending", None) or {}).get("plan") or {}
++            raw_path = pending_plan.get("transport", {}).get("path", {})
++            coverage = {"scoop": raw_path.get("info", {}).get("scoop", {})} if used == "scoop" else {}
++            ignored = bool(constraints) and used != "gelato"  # SCOOP's position-only checks do not imply full application.
++            constraint_note = "constraints not fully applied" if used == "scoop" else "constraints not applied"
++            emit({"type": "step.progress", "step": a.steps[-1].id, "phase": "moving" + (f" ({constraint_note}: {used})" if ignored else ""),
++                  "transport": used, "fallback_from": fell_back, **coverage, "delta": {k: preview[k] for k in ("stages", "frames", "scene_version") if k in preview}})  # fmt: skip
+             delta = live.pick_place(oid, xy, planner=planner, transport=transport, preview=False, on=on, constraints=constraints)
+             info = self._probe_info(delta)
+-            via = f" along the {used} path" + (f" ({fell_back} failed)" if fell_back else "") + (", without the scene graph's constraints" if ignored else "")
+-            return {"delta": delta, "info": {**info, "target": xy, "on": on}, "ok": bool(info.get("placed"))}, f"Moved the {label} {words}{via}: {info.get('outcome', 'done')}."
++            via = f" along the {used} path" + (f" ({fell_back} failed)" if fell_back else "") + (", with partial scene constraint checks" if ignored and used == "scoop" else ", without the scene graph's constraints" if ignored else "")
++            return {"delta": delta, "info": {**info, **coverage, "target": xy, "on": on}, "ok": bool(info.get("placed"))}, f"Moved the {label} {words}{via}: {info.get('outcome', 'done')}."
+         raise LiveError(f"Cannot put the {label} there. " + " ".join(tried))
+diff --git a/gs_workbench/planning/__init__.py b/gs_workbench/planning/__init__.py
+index 0359463..f19c64e 100644
+--- a/gs_workbench/planning/__init__.py
++++ b/gs_workbench/planning/__init__.py
+@@ -1,7 +1,7 @@
+ """Motion planning helpers: transport planners for carrying a grasped object (``transport``,
+ ``geopf``)."""
+ 
+-from . import gelato, geopf, transport  # noqa: F401  (registers the planners)
++from . import gelato, geopf, scoop, transport  # noqa: F401  (registers the planners)
+ from .geopf import GEOPF_COMMIT, GEOPF_REPO, find_geopf
+ from .transport import Box, TransportPath, TransportProblem
+ 
+diff --git a/gs_workbench/planning/scoop.py b/gs_workbench/planning/scoop.py
+new file mode 100644
+index 0000000..aeccdb4
+--- /dev/null
++++ b/gs_workbench/planning/scoop.py
+@@ -0,0 +1,171 @@
++"""SCOOP transport client with exact endpoints and no unchecked path simplification.
++
++The service uses Gelato's request and reply fields. It checks a TCP polyline; the skill still
++checks IK, arm collisions and its own carried-object model before executing that path.
++"""
++
++from __future__ import annotations
++
++import json
++import math
++import time
++import urllib.error
++import urllib.request
++
++import numpy as np
++
++from ..core.registry import build, register
++from .transport import TransportPath, TransportProblem
++
++_MAX_REPLY_BYTES = 16 * 2**20
++_MAX_OUTPUT_POINTS = 200_000
++
++
++def _points(value, *, minimum: int = 2) -> np.ndarray:
++    """Require a finite array of complete three-dimensional points."""
++    if not isinstance(value, list) or len(value) < minimum:
++        raise ValueError(f"points must be a list of at least {minimum} points")
++    if not value:
++        return np.zeros((0, 3))
++    if any(not isinstance(row, list) or len(row) != 3 for row in value):
++        raise ValueError("each point must contain exactly three numbers")
++    if any(isinstance(x, bool) or not isinstance(x, (float, int)) for row in value for x in row):
++        raise ValueError("point coordinates must be numbers")
++    points = np.asarray(value, float)
++    if not np.isfinite(points).all():
++        raise ValueError("point coordinates must be finite")
++    return points
++
++
++def _densify(points: np.ndarray, spacing: float) -> np.ndarray:
++    """Add points on each checked segment while retaining every original vertex."""
++    counts, total = [], 1
++    for a, b in zip(points[:-1], points[1:]):
++        length = math.dist(a, b)
++        ratio = length / spacing
++        if not math.isfinite(ratio) or ratio > _MAX_OUTPUT_POINTS:
++            raise ValueError("reply path is too long to sample within the point limit")
++        steps = max(1, math.ceil(ratio))
++        total += steps
++        if total > _MAX_OUTPUT_POINTS:
++            raise ValueError("reply path exceeds the output point limit")
++        counts.append(steps)
++    out = [points[0].copy()]
++    for (a, b), steps in zip(zip(points[:-1], points[1:]), counts):
++        out.extend(a + (b - a) * (i / steps) for i in range(1, steps))
++        out.append(b.copy())
++    return np.asarray(out)
++
++
++def request_body(problem: TransportProblem, nominal: TransportPath, *, object_bottom_clearance_m: float = 0.015,
++                 keep_out_xy_margin_m: float = 0.0) -> dict:
++    """Serialize the exact checked endpoints; obstacles are already grown by the skill."""
++    start, goal = np.asarray(problem.start, float), np.asarray(problem.goal, float)
++    if start.shape != (3,) or goal.shape != (3,) or not np.isfinite([start, goal]).all():
++        raise ValueError("start and goal must be finite three-dimensional points")
++    points = _points(np.asarray(nominal.points).tolist())
++    if not np.array_equal(points[0], start) or not np.array_equal(points[-1], goal):
++        raise ValueError("nominal endpoints must equal start and goal exactly")
++    return {
++        "start": start.tolist(),
++        "goal": goal.tolist(),
++        "nominal": {"planner": nominal.planner, "points": points.tolist()},
++        "obstacles": [box.to_json() for box in problem.obstacles],
++        "floor": float(problem.floor),
++        "table_height": float(problem.table_height),
++        "max_height": float(problem.max_height),
++        "constraints": dict(problem.constraints or {}),
++        "scoop": {"object_bottom_clearance_m": object_bottom_clearance_m, "keep_out_xy_margin_m": keep_out_xy_margin_m},
++    }
++
++
++def _invalid_constant(value: str):
++    raise ValueError(f"nonfinite JSON number {value}")
++
++
++@register("transport_planner", "scoop")
++class ScoopTransportPlanner:
++    """Ask a local SCOOP service to check or replan a nominal TCP carry path."""
++
++    name = "scoop"
++    config_nested = {"nominal": "transport_planner"}
++
++    def __init__(self, url: str = "http://127.0.0.1:8773", timeout: float = 10.0, nominal={"name": "straight"}, spacing: float = 0.02,
++                 object_bottom_clearance_m: float = 0.015, keep_out_xy_margin_m: float = 0.0):  # noqa: B006 - read only
++        """``url``: SCOOP service. ``timeout``: maximum HTTP wait in seconds.
++        ``nominal``: planner of the initial path. ``spacing``: maximum output point spacing
++        (m); every returned service vertex is retained, including shallow corners.
++        ``object_bottom_clearance_m``: the skill's configured object-bottom gap above the
++        table (m); its default matches ``PickPlaceSkill.clearance`` in
++        ``skills/pick_place.py:84``. Set this to match a custom skill clearance.
++        ``keep_out_xy_margin_m``: extra horizontal margin around keep-out columns (m)."""
++        if not np.isfinite(timeout) or timeout <= 0 or not np.isfinite(spacing) or spacing <= 0:
++            raise ValueError("timeout and spacing must be finite and positive")
++        for value in (object_bottom_clearance_m, keep_out_xy_margin_m):
++            if isinstance(value, bool) or not np.isfinite(value) or value < 0:
++                raise ValueError("clearance and keep-out margin must be finite and nonnegative")
++        self.url, self.timeout, self.spacing = url.rstrip("/"), timeout, spacing
++        self.object_bottom_clearance_m, self.keep_out_xy_margin_m = object_bottom_clearance_m, keep_out_xy_margin_m
++        self.nominal = build("transport_planner", nominal)
++
++    def unavailable(self) -> str | None:
++        """Return why the service is unavailable, or None for a valid health response."""
++        try:
++            with urllib.request.urlopen(f"{self.url}/v1/health", timeout=1.0) as response:
++                raw = response.read(_MAX_REPLY_BYTES + 1)
++            if len(raw) > _MAX_REPLY_BYTES:
++                return "SCOOP health reply exceeds the size limit"
++            out = json.loads(raw, parse_constant=_invalid_constant)
++            if not isinstance(out, dict) or out.get("status") != "ok":
++                return "SCOOP service returned an invalid health response"
++            return None
++        except (urllib.error.URLError, OSError, ValueError) as error:
++            return f"SCOOP service not reachable at {self.url} ({getattr(error, 'reason', error)})"
++
++    def plan(self, problem: TransportProblem) -> TransportPath:
++        """Return the service polyline or an explicit failure; never move its endpoints."""
++        started = time.perf_counter()
++
++        def failed(status: str, info: dict) -> TransportPath:
++            return TransportPath(np.zeros((0, 3)), False, status, self.name, time.perf_counter() - started, info=info)
++
++        nominal = self.nominal.plan(problem)
++        if not nominal.success:
++            return failed(f"nominal_{nominal.status}", {"nominal": nominal.to_json()})
++        try:
++            body = request_body(problem, nominal, object_bottom_clearance_m=self.object_bottom_clearance_m,
++                                keep_out_xy_margin_m=self.keep_out_xy_margin_m)
++            encoded = json.dumps(body, allow_nan=False).encode("utf-8")
++        except (TypeError, ValueError, OverflowError) as error:
++            return failed("bad_request", {"error": str(error)})
++        request = urllib.request.Request(f"{self.url}/v1/modify", data=encoded, headers={"Content-Type": "application/json"})
++        try:
++            with urllib.request.urlopen(request, timeout=self.timeout) as response:
++                raw = response.read(_MAX_REPLY_BYTES + 1)
++            if len(raw) > _MAX_REPLY_BYTES:
++                return failed("invalid_reply", {"error": "SCOOP reply exceeds the size limit"})
++            out = json.loads(raw, parse_constant=_invalid_constant)
++        except TimeoutError:
++            return failed("timeout", {"error": f"no answer in {self.timeout:g} s"})
++        except (urllib.error.URLError, OSError) as error:
++            status = "timeout" if isinstance(getattr(error, "reason", None), TimeoutError) else "unreachable"
++            return failed(status, {"error": str(getattr(error, "reason", error))})
++        except (ValueError, UnicodeError) as error:
++            return failed("invalid_reply", {"error": str(error)})
++        try:
++            if not isinstance(out, dict) or type(out.get("success")) is not bool:
++                raise ValueError("reply must contain a boolean success")
++            if not isinstance(out.get("status"), str) or not out["status"]:
++                raise ValueError("reply must contain a nonempty status")
++            if not isinstance(out.get("info"), dict):
++                raise ValueError("reply info must be an object")
++            points = _points(out.get("points"), minimum=2 if out["success"] else 0)
++            info = {"scoop": out["info"], "nominal_points": len(nominal.points)}
++            if not out["success"]:
++                return failed(out["status"], info)
++            if not np.array_equal(points[0], problem.start) or not np.array_equal(points[-1], problem.goal):
++                raise ValueError("reply endpoints differ from the exact requested endpoints")
++            dense = _densify(points, self.spacing)
++        except (ValueError, TypeError, OverflowError) as error:
++            return failed("invalid_reply", {"error": str(error)})
++        return TransportPath(dense, True, out["status"], self.name, time.perf_counter() - started, raw=points, info=info)
+diff --git a/gs_workbench/planning/transport.py b/gs_workbench/planning/transport.py
+index f60aa53..4c5d2b1 100644
+--- a/gs_workbench/planning/transport.py
++++ b/gs_workbench/planning/transport.py
+@@ -81,7 +81,7 @@ class TransportProblem:
+     floor: float = 0.0  # lowest TCP height (the held object then just clears the table)
+     table_height: float = 0.0
+     max_height: float = 0.6  # highest TCP height the arm should reach for
+-    constraints: dict = field(default_factory=dict)  # scene graph advice for the carry (only gelato reads it)
++    constraints: dict = field(default_factory=dict)  # scene graph advice for the carry (gelato and scoop read it)
+ 
+ 
+ @dataclass
+@@ -211,8 +211,8 @@ class StraightTransportPlanner:
+ # --------------------------------------------------------------------------------------
+ # select: one config key
+ # --------------------------------------------------------------------------------------
+-OPTIONS = ("geopf", "straight", "gelato")
+-DEFAULTS = {"geopf": {"name": "geopf"}, "straight": {"name": "straight"}, "gelato": {"name": "gelato"}}
++OPTIONS = ("geopf", "straight", "gelato", "scoop")
++DEFAULTS = {"geopf": {"name": "geopf"}, "straight": {"name": "straight"}, "gelato": {"name": "gelato"}, "scoop": {"name": "scoop"}}
+ 
+ 
+ @register("transport_planner", "select")
+@@ -223,10 +223,10 @@ class SelectTransportPlanner:
+ 
+     config_nested = {o: "transport_planner" for o in OPTIONS}
+ 
+-    def __init__(self, use: str = "geopf", fallback: str | None = "straight", geopf=DEFAULTS["geopf"], straight=DEFAULTS["straight"], gelato=DEFAULTS["gelato"]):
++    def __init__(self, use: str = "geopf", fallback: str | None = "straight", geopf=DEFAULTS["geopf"], straight=DEFAULTS["straight"], gelato=DEFAULTS["gelato"], scoop=DEFAULTS["scoop"]):
+         self.config_check({"use": use, "fallback": fallback})
+         self.use, self.fallback = use, fallback
+-        self.specs = {"geopf": geopf, "straight": straight, "gelato": gelato}
++        self.specs = {"geopf": geopf, "straight": straight, "gelato": gelato, "scoop": scoop}
+         self._built: dict[str, object] = {}
+ 
+     @staticmethod
+diff --git a/gs_workbench/skills/pick_place.py b/gs_workbench/skills/pick_place.py
+index 79588d2..ce54a74 100644
+--- a/gs_workbench/skills/pick_place.py
++++ b/gs_workbench/skills/pick_place.py
+@@ -317,7 +317,10 @@ class PickPlaceSkill(GraspSkill):
+                 "place_z": float(geo["target_pose"][2]),
+                 "transport_planner": plan_path.planner,
+                 "transport_status": plan_path.status,
+-                "constraints_applied": bool(constraints) and plan_path.planner == "gelato",
++                "constraints_applied": bool(constraints) and plan_path.planner == "gelato",  # SCOOP reports partial checks separately.
++                **({"constraints_checked": plan_path.info.get("scoop", {}).get("applied", []),
++                    "constraints_not_enforced": plan_path.info.get("scoop", {}).get("not_enforced_here", [])}
++                   if plan_path.planner == "scoop" else {}),
+                 "transport_length": plan_path.length(),
+                 "transport_time": plan_path.elapsed,
+                 "wrench_ref": "pre_close",
+diff --git a/tests/test_scoop.py b/tests/test_scoop.py
+new file mode 100644
+index 0000000..c6799ee
+--- /dev/null
++++ b/tests/test_scoop.py
+@@ -0,0 +1,246 @@
++"""SCOOP's local HTTP transport contract, strict failures and exact path geometry."""
++
++from contextlib import contextmanager
++from http.server import BaseHTTPRequestHandler, HTTPServer
++import json
++import threading
++import urllib.error
++
++import numpy as np
++import pytest
++
++from gs_workbench.core.registry import build
++from gs_workbench.planning.scoop import ScoopTransportPlanner, request_body
++from gs_workbench.planning.transport import TransportPath, TransportProblem
++
++
++@contextmanager
++def _service(reply):
++    received = []
++
++    class Handler(BaseHTTPRequestHandler):
++        def _send(self, value):
++            data = value if isinstance(value, bytes) else json.dumps(value).encode()
++            self.send_response(200)
++            self.send_header("Content-Type", "application/json")
++            self.send_header("Content-Length", str(len(data)))
++            self.end_headers()
++            self.wfile.write(data)
++
++        def do_GET(self):
++            self._send({"status": "ok", "service": "scoop", "mode": "task_space"})
++
++        def do_POST(self):
++            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
++            received.append(body)
++            self._send(reply(body) if callable(reply) else reply)
++
++        def log_message(self, *args):
++            pass
++
++    server = HTTPServer(("127.0.0.1", 0), Handler)
++    thread = threading.Thread(target=lambda: server.serve_forever(poll_interval=0.01), daemon=True)
++    thread.start()
++    try:
++        yield f"http://127.0.0.1:{server.server_port}", received
++    finally:
++        server.shutdown()
++        server.server_close()
++        thread.join(timeout=2)
++
++
++def _problem():
++    return TransportProblem(np.array([0.400000123456, -0.1, 0.12]), np.array([0.600000654321, 0.1, 0.12]), floor=0.05,
++                            constraints={"speed_scale": 0.5, "keep_out": []})
++
++
++def _identity(body):
++    return {"success": True, "status": "ok", "points": body["nominal"]["points"],
++            "info": {"mode": "task_space", "changed": False, "applied": ["floor"], "not_enforced_here": ["speed_scale"]}}
++
++
++def test_scoop_preserves_precision_constraints_and_service_info():
++    prob = _problem()
++    with _service(_identity) as (url, received):
++        planner = build("transport_planner", {"name": "scoop", "url": url})
++        assert planner.unavailable() is None
++        path = planner.plan(prob)
++    assert path.success and path.planner == "scoop"
++    assert np.array_equal(path.points[0], prob.start) and np.array_equal(path.points[-1], prob.goal)
++    assert received[0]["start"] == prob.start.tolist() and received[0]["goal"] == prob.goal.tolist()
++    assert received[0]["constraints"] == prob.constraints
++    assert received[0]["scoop"] == {"object_bottom_clearance_m": 0.015, "keep_out_xy_margin_m": 0.0}
++    assert path.info["scoop"]["mode"] == "task_space" and path.info["scoop"]["changed"] is False
++    assert path.info["scoop"]["not_enforced_here"] == ["speed_scale"]
++
++
++def test_scoop_keeps_every_service_corner_when_adding_points():
++    prob = _problem()
++    shallow = (prob.start + prob.goal) / 2 + [0.0, 0.0, 0.0001]
++
++    def corner(body):
++        return {"success": True, "status": "ok", "points": [body["start"], shallow.tolist(), body["goal"]], "info": {}}
++
++    with _service(corner) as (url, _):
++        path = ScoopTransportPlanner(url=url, spacing=0.005).plan(prob)
++    assert path.success and np.any(np.all(path.points == shallow, axis=1))
++    assert np.max(np.linalg.norm(np.diff(path.points, axis=0), axis=1)) <= 0.005 + 1e-12
++    assert np.array_equal(path.raw, [prob.start, shallow, prob.goal])
++
++
++def test_scoop_sends_custom_clearance_and_keep_out_margin_metadata():
++    with _service(_identity) as (url, received):
++        path = ScoopTransportPlanner(url=url, object_bottom_clearance_m=0.025, keep_out_xy_margin_m=0.03).plan(_problem())
++    assert path.success and received[0]["scoop"] == {"object_bottom_clearance_m": 0.025, "keep_out_xy_margin_m": 0.03}
++
++
++def test_scoop_preserves_refusal_reason_and_has_no_path():
++    refused = {"success": False, "status": "refused_goal_in_keep_out", "points": [],
++               "info": {"reason": "The goal lies in a keep-out column.", "violations": [{"constraint": "keep_out", "excess_m": 0.01}]}}
++    with _service(refused) as (url, _):
++        path = ScoopTransportPlanner(url=url).plan(_problem())
++    assert not path.success and path.status == refused["status"] and path.points.shape == (0, 3)
++    assert path.info["scoop"] == refused["info"]
++
++
++@pytest.mark.parametrize("reply", [
++    {},
++    {"success": 1, "status": "ok", "points": [], "info": {}},
++    {"success": True, "status": "ok", "points": [], "info": {}},
++    {"success": True, "status": "ok", "points": [0, 1, 2, 3, 4, 5], "info": {}},
++    {"success": True, "status": "ok", "points": [[0, 0, 0], [1, 1]], "info": {}},
++    {"success": True, "status": "ok", "points": [[0, 0, 0], [1, 1, float("nan")]], "info": {}},
++    {"success": True, "status": "ok", "points": [[0, 0, 0], [1, 1, True]], "info": {}},
++    {"success": True, "status": "ok", "points": [[0, 0, 0], [1, 1, 1]], "info": []},
++    {"success": False, "status": "", "points": [], "info": {}},
++    b"not-json",
++])
++def test_scoop_malformed_replies_fail_explicitly(reply):
++    with _service(reply) as (url, _):
++        path = ScoopTransportPlanner(url=url).plan(_problem())
++    assert not path.success and path.status == "invalid_reply" and path.points.shape == (0, 3)
++
++
++def test_scoop_rejects_endpoint_drift_instead_of_stitching_unchecked_segments():
++    def drift(body):
++        out = _identity(body)
++        out["points"][0][0] += 1e-12
++        return out
++
++    with _service(drift) as (url, _):
++        path = ScoopTransportPlanner(url=url).plan(_problem())
++    assert not path.success and path.status == "invalid_reply" and "endpoints" in path.info["error"]
++
++
++@pytest.mark.parametrize("middle", [[1e308, 0.0, 0.12], [100_000.0, 0.0, 0.12]])
++def test_scoop_rejects_finite_paths_that_exceed_sampling_resources(middle):
++    def excessive(body):
++        return {"success": True, "status": "ok", "points": [body["start"], middle, body["goal"]], "info": {}}
++
++    with _service(excessive) as (url, _):
++        path = ScoopTransportPlanner(url=url).plan(_problem())
++    assert not path.success and path.status == "invalid_reply" and "limit" in path.info["error"]
++
++
++def test_scoop_discards_all_points_on_a_refused_reply():
++    def refused_with_points(body):
++        return {"success": False, "status": "no_path", "points": [body["start"], body["goal"]], "info": {"reason": "No path."}}
++
++    with _service(refused_with_points) as (url, _):
++        path = ScoopTransportPlanner(url=url).plan(_problem())
++    assert not path.success and path.status == "no_path" and path.points.shape == (0, 3)
++
++
++def test_scoop_nominal_failure_never_contacts_service():
++    class RefusedNominal:
++        def plan(self, problem):
++            return TransportPath(np.zeros((0, 3)), False, "too_high", "fixture")
++
++    with _service(_identity) as (url, received):
++        path = ScoopTransportPlanner(url=url, nominal=RefusedNominal()).plan(_problem())
++    assert not path.success and path.status == "nominal_too_high" and received == []
++
++
++def test_scoop_network_failure_does_not_fall_back(monkeypatch):
++    def unavailable(*args, **kwargs):
++        raise urllib.error.URLError("local service unavailable")
++
++    monkeypatch.setattr("gs_workbench.planning.scoop.urllib.request.urlopen", unavailable)
++    planner = ScoopTransportPlanner()
++    assert planner.unavailable() is not None
++    path = planner.plan(_problem())
++    assert not path.success and path.status == "unreachable" and path.planner == "scoop"
++
++
++@pytest.mark.parametrize("kwargs", [{"spacing": 0}, {"spacing": float("nan")}, {"timeout": -1}, {"timeout": float("inf")}])
++def test_scoop_rejects_invalid_configuration(kwargs):
++    with pytest.raises(ValueError, match="finite and positive"):
++        ScoopTransportPlanner(**kwargs)
++
++
++@pytest.mark.parametrize("kwargs", [{"object_bottom_clearance_m": -0.001}, {"object_bottom_clearance_m": True},
++                                     {"keep_out_xy_margin_m": -0.001}, {"keep_out_xy_margin_m": float("nan")}])
++def test_scoop_rejects_invalid_metadata_configuration(kwargs):
++    with pytest.raises(ValueError, match="finite and nonnegative"):
++        ScoopTransportPlanner(**kwargs)
++
++
++def test_scoop_request_body_rejects_wrong_nominal_endpoints():
++    prob = _problem()
++    nominal = TransportPath(np.array([prob.start + [0, 0, 1e-6], prob.goal]), True, "ok", "fixture")
++    with pytest.raises(ValueError, match="endpoints"):
++        request_body(prob, nominal)
++
++
++@pytest.mark.parametrize("used", ["scoop", "gelato", "straight"])
++def test_executor_preserves_raw_scoop_evidence_and_existing_planner_messages(box_scene, used):
++    from gs_workbench.api.executor import Action, Executor
++    from gs_workbench.api.schemas import Step, TaskOptions
++    from gs_workbench.webdebug.record import jsonable
++
++    evidence = {"mode": "task_space", "applied": ["floor", "keep_out"], "not_enforced_here": ["speed_scale"],
++                "checked": {"floor": {"points": 42, "segments": 2, "minimum_margin_m": 0.0123456789}},
++                "violations": [{"constraint": "keep_out", "point": [0.123456789, 0.2, 0.3]}]}
++
++    class FakeLive:
++        scene = box_scene
++        pending = None
++
++        def pick_place(self, *args, preview=False, **kwargs):
++            if preview:
++                report = {"path": {"info": {"scoop": evidence} if used == "scoop" else {}}}
++                self.pending = {"plan": {"transport": report}}
++                # Match both debug conversions in LiveSession.pick_place. At this depth
++                # the preview loses nested numbers, while pending retains the real data.
++                data = jsonable({"transport": jsonable(report), "transport_planner": used})
++                if used == "scoop":
++                    assert data["transport"]["path"]["info"]["scoop"]["checked"]["floor"]["points"] == "int"
++                return {"preview": data, "stages": []}
++            assert self.pending is not None
++            self.pending = None
++            return {"stages": [{"kind": "probe", "id": "fixture-probe", "subtitle": "placed", "data": {
++                "execution": {"info": {"placed": True, "transport_planner": used, "constraints_applied": used == "gelato"}}}}]}
++
++    action = Action("pick_place", [Step(id="carry", primitive="carry")],
++                    {"object": 3, "target": {"position": [0.6, 0.1]}, "constraints": {"speed_scale": 0.5}})
++    events = []
++    result, words = Executor(FakeLive())._run(action, TaskOptions(transport=used), events.append)
++    moving = next(event for event in events if event.get("phase", "").startswith("moving"))
++    assert result["ok"] is True and result["info"]["constraints_applied"] is (used == "gelato")
++    if used == "scoop":
++        for packet in (moving, result["info"]):
++            actual = packet["scoop"]
++            assert actual == evidence
++            assert type(actual["checked"]["floor"]["points"]) is int
++            assert type(actual["checked"]["floor"]["minimum_margin_m"]) is float
++            assert actual["violations"][0]["constraint"] == "keep_out"
++            assert actual["violations"][0]["point"] == [0.123456789, 0.2, 0.3]
++        assert moving["phase"] == "moving (constraints not fully applied: scoop)"
++        assert "with partial scene constraint checks" in words
++    elif used == "gelato":
++        assert "scoop" not in moving and "scoop" not in result["info"]
++        assert moving["phase"] == "moving" and "scene constraint" not in words
++    else:
++        assert "scoop" not in moving and "scoop" not in result["info"]
++        assert moving["phase"] == "moving (constraints not applied: straight)"
++        assert "without the scene graph's constraints" in words

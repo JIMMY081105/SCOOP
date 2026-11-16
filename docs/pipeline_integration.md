@@ -30,7 +30,8 @@ Use each repository's Python environment and the pipeline's normal asset setup.
    in a copy of `configs/live.yaml` and pass it with `--config`. Use `gateway`:
    `up` starts its own GELATO stand-in on the supplied port.
 
-3. Apply the delivered patch as described in `PATCH_README.md`. Select `scoop`
+3. Apply `integration/multi-stage-memory-sim/scoop_transport.patch` as described
+   in [its README](../integration/multi-stage-memory-sim/README.md). Select `scoop`
    under the pick-place skill in your configuration:
 
    ```yaml
