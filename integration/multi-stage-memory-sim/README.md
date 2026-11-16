@@ -7,7 +7,7 @@ The service remains a geometry checker and replanner; it makes no model calls.
 
 | File | Purpose |
 | --- | --- |
-| `scoop_transport.patch` | Cumulative pipeline changes against `main` at `d0ba97d`, including hand paths, held motion and tests. |
+| `scoop_transport.patch` | Cumulative pipeline changes against `main` at `ee2f632`, including hand paths, held motion and tests. |
 | [`../../scoop_service/`](../../scoop_service/) | Standard-library carry service on port 8773; behavior unchanged. |
 | [`../../docs/pipeline_integration.md`](../../docs/pipeline_integration.md) | Service, coverage, refusal and execution guide. |
 
@@ -114,6 +114,12 @@ Only the test's tilt gate is then disabled to prove the same plan is allowed;
 I restore all test overrides. I use `constraints_of` with a local fixture to
 verify scene-graph forwarding. The live HTTP contract test explicitly includes
 `scoop` in its exact transport set.
+
+I also checked the update on the current main after its live-session and
+recorder changes. With a half-speed request the carry lasted 1.52 to 3.04 s,
+and its mean FK speed ratio was 0.500001; the default command bytes matched
+the hand-path baseline. I retain the earlier fixed-ramp failure as historical
+evidence, followed by the approved whole-profile timing correction.
 
 I re-ran the service tests and frozen planning, full-state, cached-language and
 baseline regressions: 59 passed, with no failures, errors or skips. No external
