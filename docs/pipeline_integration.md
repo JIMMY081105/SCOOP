@@ -57,8 +57,8 @@ Use each repository's Python environment and the pipeline's normal asset setup.
 | `floor`, `max_height` | SCOOP checks TCP z in the robot-base world frame. |
 | `max_carry_height_m` | SCOOP uses `TCP ceiling = floor - c + max_carry_height_m`. |
 | `keep_out` | SCOOP checks each XY column at every height. Target boxes remain forbidden, including the goal. |
-| `speed_scale` | The current skill does not apply it. A position-only service cannot set execution timing. |
-| `max_tilt_deg` | No explicit object-tilt check. Holding the hand orientation does not prove object uprightness. |
+| `speed_scale` | The patched pick-place skill selects a conservative speed level, scales held motion, checks command speed at every control step and records actual TCP speed. The service does not execute timing. |
+| `max_tilt_deg` | The patched skill fixes held IK orientation, checks FK tilt at every control step, and fails measured object-tilt excess. The service does not execute orientation. |
 | IK and arm/environment collisions | The pipeline's existing discrete waypoint checks. |
 | Self collision and actual TCP interpolation | No added guarantee: the existing query skips self collision, and joint interpolation may leave the checked polyline. |
 | Payload footprint and slip | No guarantee from this service; the footprint is absent from the request and grasping uses physical contact. |
@@ -74,7 +74,53 @@ A valid nominal path is returned unchanged with `info.changed=false`. Otherwise
 I search a finite grid. The same checker validates candidates and the result,
 using samples at most 5 mm apart plus analytic segment/box intersection. `info`
 reports applied and unenforced conditions, counts, margins, violations and time.
-The pipeline reports partial coverage conservatively.
+I keep that service evidence separate from the skill's execution evidence.
+Speed and tilt remain in `info.not_enforced_here`, because that list describes
+only this position-path service. I do not change its behavior or default clients.
+
+## Timing and held orientation in the patched skill
+
+I configure `speed_levels: [1.0, 0.5]` inside the pipeline's `pick_place` skill.
+I select the largest level no greater than the request, or the request itself
+when it is below every level: `0.7 -> 0.5`, `0.3 -> 0.3`. I refuse invalid and
+nonfinite fractions outside `(0, 1]`. The carry cap is `carry_speed * level`.
+I keep the existing trapezoid and 0.3 s ramp. I divide unseat, pull, lift and
+touchdown durations by the level; approach, close, pauses and retreat keep
+their timing. A fixed ramp means average speed on a short carry does not scale
+exactly with cruise speed. I report that limitation explicitly.
+
+I check each held control interval by FK, including segment boundaries, and
+refuse carry peak speed above `cap * 1.10`. With a tilt request I require every
+held IK point to converge at the fixed grasp quaternion. I take `R0` at grasp
+closure and check the angle between `R(t) R0.T z` and world `z` at every control
+step. World-vertical yaw does not count. I do not add a tilt tolerance or a QP.
+
+I measure actual TCP speed and actual object rotation in simulation at every
+physics step through touchdown, without changing live physics state. I report
+the object's initial local +z tilt from world z separately. The relative
+rotation test does not make an initially tilted object upright. A measured
+object-tilt excess fails execution; missing evidence is `UNVERIFIED`. This is
+detection after execution, not slip prevention or closed-loop correction.
+
+I return `speed_scale_requested`, `speed_scale_applied`, `carry_speed_cap_mps`,
+`held_segments`, per-segment `planned_motion` and `actual_motion`, the requested
+tilt, maximum planned tilt with segment/step, and maximum actual object tilt.
+The executor retains the raw numeric motion report and raw service evidence.
+
+I set `constraints_applied=true` only for nonempty advice whose every key is
+checked by service evidence or executed by the skill. `constraint_coverage`
+names `service_checks`, `skill_enforces`, requested `unhandled` keys and
+`not_guaranteed` properties. Unknown/text advice keeps the flag false. A key
+echoed by another planner is not verification evidence. This is a statement
+about supplied keys, not a guarantee about every robot safety property.
+
+I retain self collision, arm collision between waypoints, deviations of the
+interpolated TCP from the checked geometric polyline, and object slip as
+limitations. FK speed/tilt checks do not add geometric collision checks.
+Without either motion key, I retain the previous control-generation path and
+do not attach the new per-step execution observer. The pipeline's
+[integration notes](../../multi-stage-memory-sim/docs/scoop_integration.md)
+describe the complete report fields and validation commands.
 
 ## Refusal and fallback
 
@@ -88,8 +134,10 @@ The pipeline reports partial coverage conservatively.
 | `bad_request` | Invalid request data. |
 
 Failure returns `success=false` and no points. I recommend `fallback: null`.
-The original `straight` fallback ignores scene constraints. I verified that it
-can execute a carry after SCOOP refuses it; disabling fallback stopped motion.
+The original `straight` fallback ignores scene geometry constraints. I verified
+that it can execute a carry after SCOOP refuses it; disabling fallback stopped
+motion. The patched skill applies speed/tilt advice to every selected transport,
+but that does not restore the fallback's missing geometric verification.
 
 ## Optional language frontend
 
