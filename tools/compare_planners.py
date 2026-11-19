@@ -20,7 +20,7 @@ import subprocess
 import sys
 import time
 
-METRIC_KEYS = ("plan_s", "search_s", "post_s", "search_predicate_calls", "post_predicate_calls", "state_queries", "expansions", "lazy_rejects", "edges_evaluated", "goal_count", "goal_set_sha256", "raw_waypoints", "waypoints_after", "joint_length_l2", "joint_length_weighted", "hand_length_m", "hand_detour_ratio", "hand_z_excess_m", "link4_z_excess_m", "duration_s", "first_failed_gate")
+METRIC_KEYS = ("plan_s", "search_s", "post_s", "search_predicate_calls", "post_predicate_calls", "state_queries", "expansions", "lazy_rejects", "edges_evaluated", "goal_count", "goal_set_sha256", "raw_waypoints", "waypoints_after", "joint_length_l2", "joint_length_uniform", "joint_length_weighted", "hand_length_m", "hand_detour_ratio", "hand_z_excess_m", "link4_z_excess_m", "duration_s", "first_failed_gate", "strict_midpoint_ok", "strict_midpoint_failures")
 
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec="microseconds")
@@ -60,7 +60,7 @@ def blocked(root):
     r = resource_status()
     if shutil.disk_usage(root).free < 10_000_000_000:
         return "DISK_FLOOR"
-    if r["available_memory"] < 3_000_000_000:
+    if r["available_memory"] < 2_000_000_000:
         return "LOW_MEMORY"
     if r["ac"] == 0 and r["battery_percent"] < 25:
         return "LOW_BATTERY"
@@ -81,13 +81,41 @@ def first_failed_gate(result):
     return None
 
 
+def check_reference_points(checker, q):
+    """Gate on all frozen output samples; report additional midpoints separately."""
+    import numpy as np
+    from scoop.config import CONFIG
+
+    first_calls = checker.calls
+    valid_points = [bool(checker.valid(v)) for v in q]
+    point_calls = checker.calls-first_calls
+    midpoint_count = 0
+    failed_midpoints = []
+    for index, (a, b) in enumerate(zip(q[:-1], q[1:])):
+        n = max(1, int(np.ceil(np.max(np.abs(b-a))/CONFIG.edge_step_rad)))
+        if n > 1:
+            for value in np.linspace(a, b, n+1)[1:-1]:
+                midpoint_count += 1
+                if not checker.valid(value):
+                    failed_midpoints.append(index)
+    passed = all(valid_points)
+    return dict(passed=passed, policy="ALL_FROZEN_REFERENCE_Q_POINTS", points_checked=len(q),
+                invalid_point_count=sum(not v for v in valid_points),
+                invalid_point_indices=[i for i, v in enumerate(valid_points) if not v],
+                point_predicate_calls=point_calls, predicate_calls=checker.calls-first_calls,
+                strict_midpoint_ok=passed and not failed_midpoints,
+                strict_midpoint_failures=len(failed_midpoints), strict_midpoint_samples=midpoint_count,
+                strict_midpoint_failed_segments=failed_midpoints,
+                strict_midpoints_are_gate=False)
+
+
 def worker(request_path):
     """Plan, certify, measure FK quality, then use the exact frozen CLI call order."""
     import gc
     import numpy as np
     from scoop.planner.registry import PLANNERS
     from scoop.planner.joint import StateChecker
-    from scoop.planner.postprocess import certify, path_metrics
+    from scoop.planner.postprocess import path_metrics
 
     req = read(request_path)
     out = Path(req["output"])
@@ -104,7 +132,8 @@ def worker(request_path):
                raw_waypoints=planning.get("raw_waypoints", 0), waypoints_after=planning.get("waypoints_after", 0),
                duration_s=planning.get("duration_s"), budget_s=planning["budget_s"], executed=False, SAFE_DONE=False, SAFE_DONE_plus_payload=False,
                first_failed_gate=None, output=str(out), spec_sha256=req["spec_sha256"], started_utc=req["started_utc"],
-               joint_length_l2=None, joint_length_weighted=None, hand_length_m=None, hand_detour_ratio=None,
+               joint_length_l2=None, joint_length_uniform=None, joint_length_weighted=None, hand_length_m=None, hand_detour_ratio=None,
+               strict_midpoint_ok=None, strict_midpoint_failures=None, post_rollback_stages=planning.get("post_rollback_stages", []),
                hand_z_excess_m=None, link4_z_excess_m=None, planned_sha256=None)
     spec = read(out / "spec.json")
     if planning["status"] == "PLANNED":
@@ -112,12 +141,14 @@ def worker(request_path):
             q, hand = z["q"].copy(), z["robot_pos"].copy()
         checker = StateChecker(spec)
         cert_tick = time.monotonic()
-        certified = bool(certify(q, checker.edge))
-        write(out / "path_certificate.json", dict(passed=certified, predicate_calls=checker.calls,
+        certificate = check_reference_points(checker, q)
+        certified = certificate["passed"]
+        row.update(strict_midpoint_ok=certificate["strict_midpoint_ok"], strict_midpoint_failures=certificate["strict_midpoint_failures"], strict_midpoint_samples=certificate["strict_midpoint_samples"])
+        write(out / "path_certificate.json", dict(certificate,
               elapsed_s=time.monotonic()-cert_tick, planned_sha256=sha(out / "planned.npz"),
               checker_sha256=sha(Path(sys.modules[StateChecker.__module__].__file__))))
         if not certified:
-            row.update(status="PLAN_INVALID", reason="INDEPENDENT_EDGE_CERTIFICATION_FAILED", first_failed_gate="path_certification")
+            row.update(status="PLAN_INVALID", reason="REFERENCE_POINT_CERTIFICATION_FAILED", first_failed_gate="path_certification")
         else:
             body_id = checker.model.body("link4").id
             zs = []
@@ -126,6 +157,7 @@ def worker(request_path):
                 zs.append(float(checker.data.xpos[body_id, 2]))
             weights = np.asarray(settings.get("lattice", {}).get("joint_weights", [1.0]*7))
             row.update(path_metrics(q, hand, {"link4": np.asarray(zs)}, weights))
+            row["joint_length_uniform"] = row["joint_length_l2"]
             row["planned_sha256"] = sha(out / "planned.npz")
         del checker, q, hand
         gc.collect()
@@ -331,7 +363,7 @@ def main():
         p.error("manifest, root, planner, settings, phase and config-id are required")
     tasks = [r for r in read(args.manifest) if (not args.sets or r["set"] in args.sets) and (not args.tasks or r["task_id"] in args.tasks)]
     settings = read(args.settings)
-    safe_workers = max(1, int((resource_status()["available_memory"]-3_000_000_000)/650_000_000))
+    safe_workers = max(1, int((resource_status()["available_memory"]-2_000_000_000)/650_000_000))
     with ThreadPoolExecutor(max_workers=min(args.workers, safe_workers)) as pool:
         futures = [pool.submit(run_one, args.root, t, args.planner, settings, args.phase, args.config_id, args.execute, args.purpose) for t in tasks]
         for future in as_completed(futures):

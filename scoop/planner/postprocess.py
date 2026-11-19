@@ -33,26 +33,47 @@ def weighted_length(path: Sequence[np.ndarray], weights: np.ndarray) -> float:
     return float(np.sum(np.linalg.norm(weights * np.diff(q, axis=0), axis=1)))
 
 
-def drop_collinear(path: Sequence[np.ndarray], tol: float = 1e-9) -> list[np.ndarray]:
-    """Remove interior waypoints that lie on the straight segment of their neighbours.
-
-    No new edge check is needed: the merged straight edge covers exactly the same
-    joint-space segment. Callers certify the result anyway.
-    """
-    q = [np.asarray(p, dtype=float) for p in path]
+def _collinear_indices(q, tol: float = 1e-9) -> list[int]:
     if len(q) < 3:
-        return q
-    out = [q[0]]
+        return list(range(len(q)))
+    kept = [0]
     for i in range(1, len(q) - 1):
-        a, b, c = out[-1], q[i], q[i + 1]
+        a, b, c = q[kept[-1]], q[i], q[i + 1]
         ab, bc = b - a, c - b
         na, nb = np.linalg.norm(ab), np.linalg.norm(bc)
         if na < tol or nb < tol:
             continue
         if np.linalg.norm(ab / na - bc / nb) <= 1e-7:
             continue
-        out.append(b)
-    out.append(q[-1])
+        kept.append(i)
+    kept.append(len(q) - 1)
+    return kept
+
+
+def drop_collinear(path: Sequence[np.ndarray], tol: float = 1e-9) -> list[np.ndarray]:
+    """Propose a geometric compression; physical callers must validate new edges."""
+    q = [np.asarray(p, dtype=float) for p in path]
+    return [q[i] for i in _collinear_indices(q, tol)]
+
+
+def _checked_collinear(path, edge: Callable, budget_left: Callable[[], bool], deadline: float):
+    """Check each proposed merged span once; retain the original span if rejected.
+
+    Near-collinearity is approximate, and merging also changes the frozen edge
+    sample locations. Neither kind of change may bypass the caller's predicate.
+    """
+    q = [np.asarray(p, dtype=float) for p in path]
+    if len(q) < 3:
+        return q
+    kept = _collinear_indices(q)
+    out = [q[0]]
+    for first, last in zip(kept[:-1], kept[1:]):
+        if last == first + 1:
+            out.append(q[last])
+        elif time.monotonic() < deadline and budget_left() and edge(q[first], q[last]):
+            out.append(q[last])
+        else:
+            out.extend(q[first + 1:last + 1])
     return out
 
 
@@ -124,11 +145,61 @@ def optimise(path, edge: Callable, calls: Callable[[], int], rng: np.random.Gene
 
     weights = np.asarray(cfg.joint_weights, dtype=float)
     before = weighted_length(path, weights)
-    p = drop_collinear(path)
-    p = greedy_shortcut(p, edge, budget_left, deadline)
-    p, accepted = partial_shortcut(p, edge, rng, cfg, budget_left, deadline)
-    p = drop_collinear(p)
-    p = greedy_shortcut(p, edge, budget_left, deadline)
+    if len(path) < 3 or cfg.max_predicate_calls <= 0:
+        # A straight segment is already shortest; P0 must preserve the raw path.
+        p = [np.asarray(q, dtype=float) for q in path]
+        return p, dict(
+            post_s=time.monotonic()-tick, post_predicate_calls=0,
+            post_budget_exhausted=not budget_left(), partial_accepted=0,
+            weighted_length_before=before, weighted_length_after=before,
+            waypoints_after=len(p), post_rollback_stages=[], post_stages=[],
+        )
+    p = [np.asarray(q, dtype=float) for q in path]
+    rollbacks, stages = [], []
+    accepted = 0
+    attempted_partial = 0
+
+    def stage(name, operation):
+        nonlocal p
+        if time.monotonic() >= deadline or not budget_left():
+            stages.append(dict(name=name, skipped=True, reason="BUDGET_OR_DEADLINE"))
+            return False
+        previous = p
+        first = calls()
+        candidate = operation(previous)
+        exhausted = False
+
+        def cert_edge(a, b):
+            nonlocal exhausted
+            if time.monotonic() >= deadline or not budget_left():
+                exhausted = True
+                return False
+            return edge(a, b)
+
+        passed = certify(candidate, cert_edge)
+        if passed:
+            p = candidate
+        else:
+            p = previous
+            rollbacks.append(name)
+        stages.append(dict(name=name, skipped=False, certified=passed,
+                           rollback=not passed, reason="BUDGET_OR_DEADLINE" if exhausted else (None if passed else "EDGE_REJECTED"),
+                           predicate_calls=calls()-first, waypoints_before=len(previous),
+                           waypoints_candidate=len(candidate), waypoints_after=len(p)))
+        return passed
+
+    stage("collinear_before", lambda q: _checked_collinear(q, edge, budget_left, deadline))
+    stage("greedy_before", lambda q: greedy_shortcut(q, edge, budget_left, deadline))
+
+    def partial(q):
+        nonlocal attempted_partial
+        candidate, attempted_partial = partial_shortcut(q, edge, rng, cfg, budget_left, deadline)
+        return candidate
+
+    if stage("partial_shortcut", partial):
+        accepted = attempted_partial
+    stage("collinear_after", lambda q: _checked_collinear(q, edge, budget_left, deadline))
+    stage("greedy_after", lambda q: greedy_shortcut(q, edge, budget_left, deadline))
     return p, dict(
         post_s=time.monotonic() - tick,
         post_predicate_calls=calls() - first_calls,
@@ -137,6 +208,9 @@ def optimise(path, edge: Callable, calls: Callable[[], int], rng: np.random.Gene
         weighted_length_before=before,
         weighted_length_after=weighted_length(p, weights),
         waypoints_after=len(p),
+        partial_accepted_before_rollback=attempted_partial,
+        post_rollback_stages=rollbacks,
+        post_stages=stages,
     )
 
 

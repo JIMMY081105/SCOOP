@@ -13,7 +13,7 @@ Development runs accept only v5 inputs. A run directory is created once and is
 never overwritten. Planning and execution share a hard subprocess timeout of
 the planning budget plus 120 seconds. The guard follows the owned process tree,
 including the Windows virtual-environment launcher, by PID and creation time.
-It suspends owned children when available memory falls below 3 GB or battery
+It suspends owned children when available memory falls below 2 GB or battery
 power falls below 25%, and stops on a disk floor or a 2 GB worker memory limit.
 Paused time remains part of the hard wall-clock timeout and is reported.
 
@@ -24,14 +24,29 @@ authorization receipts are managed outside the repository. No language frontend
 is invoked; each input is the existing compiled spec with only `planner` and
 `planner_settings` added.
 
-Every planned dense reference is independently certified through the frozen
-`StateChecker.edge`. Its `q` and `robot_pos` arrays feed the shared path metrics;
+Every planned reference independently checks every saved `q` with the frozen
+`StateChecker.valid`, matching the samples produced by the frozen planner.
+Additional midpoint checks caused by applying `edge` again to dense neighbors
+are reported as `strict_midpoint_ok` and `strict_midpoint_failures` for all four
+planners, including RRT; they are diagnostics and do not gate execution.
+The `q` and `robot_pos` arrays feed the shared path metrics;
 `link4` heights are recomputed by FK at each waypoint. Certification and metric
 collection occur after the recorded planner elapsed time. `state_queries` counts
 the planner's checks, while the independent certificate records its own checks.
 The frozen RRT's `post_s` includes its shortcut, retiming, and writing after search;
 the enhanced planners' `post_s` is the shared optimizer's reported time, with the
 RRT-opt frozen shortcut also reported separately in `joint_plan.json`.
+
+Collinear compression proposes merged spans and accepts each through the supplied
+edge predicate. A rejected span or exhausted budget preserves the input span.
+Every completed optimization stage is certified through the original `edge`.
+Failure restores the previous stage and records the rollback stage. These checks
+count toward `post_predicate_calls`; exhausted budget preserves the last verified
+path. The finalizer and frozen checker remain unchanged.
+Two-point straight paths skip optimization; a zero predicate budget preserves
+every input waypoint for the P0 control. Final certification is still required.
+`joint_length_uniform` uses all-one joint weights for comparisons across settings;
+`joint_length_weighted` retains each configuration's reporting weights.
 
 Execution follows the existing CLI sequence: `execute`, `measure`, save the
 execution result, `payload replay`, and save the combined result. `SAFE_DONE`

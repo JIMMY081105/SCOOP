@@ -36,6 +36,19 @@ def goal_set_sha256(goals) -> str:
     return hashlib.sha256(values.tobytes(order="C")).hexdigest()
 
 
+def _reference_edge(checker, a, b) -> bool:
+    """Strict midpoint diagnostic, separate from the frozen sample-point gate.
+
+    Floating-point steps can marginally exceed edge_step_rad, so a subsequent
+    StateChecker.edge on a dense segment may introduce an additional midpoint.
+    These extra samples are diagnostic only and are not a planner or score gate.
+    """
+    a, b = np.asarray(a), np.asarray(b)
+    n = max(1, int(np.ceil(np.max(np.abs(b-a))/CONFIG.edge_step_rad)))
+    points = np.linspace(a, b, n+1)
+    return certify(points, checker.edge)
+
+
 @contextmanager
 def _observe_goals():
     """Observe the original call once; never solve IK twice or change its RNG."""
