@@ -1,14 +1,14 @@
 """Build the original graph-constrained tasks using the ordered next-to ring."""
 
 from __future__ import annotations
-from scoop.config import CONFIG
+from scoop.core.config import CONFIG
 from typing import Any
 from pathlib import Path
 import copy
 import hashlib
 import json
 import numpy as np
-from scoop._io import now
+from scoop.core.io import now
 from scoop.tasks import layouts as layout
 from scoop.tasks.layouts import ANGLES
 from scoop.tasks.fixed_grasp import fixed_grasp

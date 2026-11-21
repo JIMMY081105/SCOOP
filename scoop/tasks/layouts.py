@@ -1,12 +1,12 @@
 """Sample the frozen full-table rigid layouts with native settlement validation."""
 
 from __future__ import annotations
-from scoop.config import CONFIG
+from scoop.core.config import CONFIG
 from typing import Any
 from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
-from scoop._io import read, write, sha, now
+from scoop.core.io import read, write, sha, now
 from scoop.sim.build import copy_scene
 
 
@@ -148,7 +148,7 @@ class Sampler:
 
     def candidate(self, seed: Any, folder: Any, original: Any = False) -> Any:
         """Candidate using the frozen runtime contract."""
-        from scoop.config import HOME
+        from scoop.core.config import HOME
 
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)

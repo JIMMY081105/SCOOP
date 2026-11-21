@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TypedDict
 
-from scoop._io import read
+from scoop.core.io import read
 
 
 class TaskSpec(TypedDict, total=False):

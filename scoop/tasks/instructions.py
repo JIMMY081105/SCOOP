@@ -1,8 +1,8 @@
 """Load the 30 registered placement instructions and canonical reference answers."""
 
 from __future__ import annotations
-from scoop._io import read
-from scoop.paths import REPO
+from scoop.core.io import read
+from scoop.core.paths import REPO
 
 
 def instructions() -> list[dict]:

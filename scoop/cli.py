@@ -8,10 +8,10 @@ import hashlib
 import json
 from pathlib import Path
 
-from scoop._io import read, sha, write
+from scoop.core.io import read, sha, write
 from scoop.language.client import CachedClient, request_key
 from scoop.language.factory import make_client
-from scoop.paths import GRAPH
+from scoop.core.paths import GRAPH
 
 
 def _cached_client(path: Path | None):

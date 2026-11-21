@@ -8,8 +8,8 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from scoop._io import read, sha
-from scoop.paths import REPO, ROOT
+from scoop.core.io import read, sha
+from scoop.core.paths import REPO, ROOT
 from scoop.scene.functions import FunctionsV2
 from scoop.sim.initialize import reach_down
 from scoop.tasks.layouts import transform

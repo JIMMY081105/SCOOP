@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import mujoco
 from scipy.spatial.transform import Rotation
-from scoop._io import read, write, sha, now
+from scoop.core.io import read, write, sha, now
 from scoop.sim.reach import Reach
 from scoop.sim.initialize import reach_down
 from scoop.scene.tcp import calibration, tip_to_hand

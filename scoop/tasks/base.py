@@ -5,8 +5,8 @@ from typing import Any
 from pathlib import Path
 import numpy as np
 import mujoco
-from scoop._io import read, write, sha
-from scoop.paths import ROOT
+from scoop.core.io import read, write, sha
+from scoop.core.paths import ROOT
 
 
 def initialize_task(task: Any, scene: Any = None) -> Any:
