@@ -28,7 +28,7 @@ def _preference_client(path: Path | None, text: str, names: list[str]):
     """Replay a declared soft answer through the same interchangeable JSON client."""
     if path is None:
         return make_client()
-    from scoop.hybrid.language import preference_prompt, preference_schema
+    from scoop.experimental.hybrid.language import preference_prompt, preference_schema
 
     answer = read(path)
     return CachedClient(
@@ -61,7 +61,7 @@ def run(args: argparse.Namespace) -> dict:
     ):
         raise ValueError("Soft preferences require hybrid or a GELATO method")
     if args.method == "hybrid" and preference_text is None and args.parser == "llm":
-        from scoop.hybrid.language import extract_hybrid_instruction
+        from scoop.experimental.hybrid.language import extract_hybrid_instruction
         from scoop.execution.scene import primitive_record
 
         names = [
@@ -137,7 +137,7 @@ def run(args: argparse.Namespace) -> dict:
             return result
     spec.update(method=args.method, executor="joint")
     if spec.get("baseline_speed") is None:
-        from scoop.baselines.pipeline import reshape_path, track_path
+        from scoop.experimental.baselines.pipeline import reshape_path, track_path
 
         baseline = output / "matched_baseline"
         baseline.mkdir()
@@ -160,7 +160,7 @@ def run(args: argparse.Namespace) -> dict:
     if preference_text is not None or (
         args.method == "hybrid" and args.parser == "rule"
     ):
-        from scoop.hybrid.language import extract_preferences
+        from scoop.experimental.hybrid.language import extract_preferences
 
         names = [record["obj_name"] for record in spec["world"]]
         text = preference_text if preference_text is not None else args.instruction
@@ -189,8 +189,8 @@ def run(args: argparse.Namespace) -> dict:
             write(output / "result.json", result)
             return result
     elif args.method in ("geopf", "gelato-rule", "gelato-native"):
-        from scoop.baselines import gelato_original as gelato
-        from scoop.baselines.pipeline import reshape_path, track_path
+        from scoop.experimental.baselines import gelato_original as gelato
+        from scoop.experimental.baselines.pipeline import reshape_path, track_path
 
         constraints = [] if args.method == "geopf" else spec["constraints"]
         if args.method == "gelato-native":
@@ -211,7 +211,7 @@ def run(args: argparse.Namespace) -> dict:
                 args.instruction, names, client=client
             )["constraints"]
         if preferences:
-            from scoop.hybrid.language import gelato_preferences
+            from scoop.experimental.hybrid.language import gelato_preferences
 
             constraints = list(constraints) + gelato_preferences(
                 preferences, [record["obj_name"] for record in spec["world"]]
@@ -219,7 +219,7 @@ def run(args: argparse.Namespace) -> dict:
         reshape_path(spec, output, constraints)
         track_path(spec, output)
     elif args.method == "hybrid":
-        from scoop.hybrid.pipeline import adapt
+        from scoop.experimental.hybrid.pipeline import adapt
         from scoop.planners.rrt_connect import plan
 
         base = output / "safe_base"

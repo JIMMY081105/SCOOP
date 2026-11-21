@@ -314,7 +314,7 @@ def measure(spec: dict, folder: str | Path) -> dict:
         metadata = read(folder / "planned.json")
         constraints = metadata["parsed"]["constraints"]
         if constraints:
-            from scoop.baselines import gelato_original as gelato
+            from scoop.experimental.baselines import gelato_original as gelato
 
             with np.load(folder / "planned.npz") as planned:
                 original = planned["traj_ori"]

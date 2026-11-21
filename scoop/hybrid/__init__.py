@@ -1,1 +1,1 @@
-"""SCOOP hybrid."""
+"""Compatibility imports for scoop.experimental.hybrid."""

@@ -1,5 +1,3 @@
-"""GeoPF initial-path port at the pinned upstream revision."""
+"""Compatibility imports for scoop.experimental.baselines.geopf."""
 
-from .planner import Params, plan
-
-__all__ = ["Params", "plan"]
+from scoop.experimental.baselines.geopf import Params, plan

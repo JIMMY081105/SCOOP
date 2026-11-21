@@ -1,1 +1,1 @@
-"""SCOOP baselines."""
+"""Compatibility imports for scoop.experimental.baselines."""
