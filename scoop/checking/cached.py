@@ -73,7 +73,3 @@ class CachedChecker:
         b = np.asarray(b, dtype=float)
         n = max(1, int(np.ceil(np.max(np.abs(b - a)) / self.step)))
         return np.linspace(a, b, n + 1)
-
-
-
-

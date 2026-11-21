@@ -218,5 +218,3 @@ def optimise(path, edge: Callable, calls: Callable[[], int], rng: np.random.Gene
 def certify(path, edge: Callable) -> bool:
     """Every consecutive edge must pass the frozen edge check."""
     return all(edge(a, b) for a, b in zip(path[:-1], path[1:]))
-
-
