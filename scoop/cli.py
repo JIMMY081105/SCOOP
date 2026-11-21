@@ -174,7 +174,7 @@ def run(args: argparse.Namespace) -> dict:
         preferences = soft["preferences"]
         write(output / "preferences.json", soft)
     if args.method == "scoop":
-        from scoop.planner.joint import plan
+        from scoop.planners.rrt_connect import plan
 
         plan(output, args.seed)
         planning = read(output / "joint_plan.json")
@@ -220,7 +220,7 @@ def run(args: argparse.Namespace) -> dict:
         track_path(spec, output)
     elif args.method == "hybrid":
         from scoop.hybrid.pipeline import adapt
-        from scoop.planner.joint import plan
+        from scoop.planners.rrt_connect import plan
 
         base = output / "safe_base"
         base.mkdir()

@@ -22,7 +22,7 @@ from typing import Any, Sequence
 import numpy as np
 
 from scoop.core.config import CONFIG
-from scoop.planner.lattice import bisection_order
+from scoop.planners.lattice import bisection_order
 from scoop.checking.cached import CachedChecker
 
 
@@ -32,7 +32,7 @@ class ClearanceProbe:
     """Distance from robot/payload to the environment, capped at ``margin_m``."""
 
     def __init__(self, spec: dict, margin_m: float):
-        from scoop.planner.joint import StateChecker
+        from scoop.planners.rrt_connect import StateChecker
 
         if margin_m <= 0:
             raise ValueError("margin_m must be positive")

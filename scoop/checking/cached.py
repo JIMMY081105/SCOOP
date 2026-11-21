@@ -22,7 +22,7 @@ from typing import Any, Sequence
 import numpy as np
 
 from scoop.core.config import CONFIG
-from scoop.planner.lattice import bisection_order
+from scoop.planners.lattice import bisection_order
 
 
 class CachedChecker:

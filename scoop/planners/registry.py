@@ -1,0 +1,26 @@
+"""Register the motion planners and preserve the historical names."""
+
+from scoop.planners import _cached, _standard
+from scoop.planners._cached import plan_lazy_astar2 as plan_lazy_astar_cached
+from scoop.planners._cached import plan_rrt_opt2 as plan_rrt_opt_cached
+from scoop.planners._standard import goal_set_sha256, plan_lattice, plan_rrt, plan_rrt_opt
+
+
+PLANNERS = {
+    "rrt": plan_rrt,
+    "rrt-opt": plan_rrt_opt,
+    "astar": lambda out, seed, settings=None: plan_lattice(
+        out, seed, {**(settings or {}), "lattice": {**(settings or {}).get("lattice", {}), "lazy": False}}),
+    "lazy-astar": lambda out, seed, settings=None: plan_lattice(
+        out, seed, {**(settings or {}), "lattice": {**(settings or {}).get("lattice", {}), "lazy": True}}),
+    "rrt-opt-cached": plan_rrt_opt_cached,
+    "lazy-astar-cached": plan_lazy_astar_cached,
+}
+PLANNERS["rrt-opt2"] = PLANNERS["rrt-opt-cached"]
+PLANNERS["lazy-astar2"] = PLANNERS["lazy-astar-cached"]
+
+# Keep the membership and function identities of both old tables.
+ORIGINAL_PLANNERS = {name: PLANNERS[name] for name in ("rrt", "rrt-opt", "astar", "lazy-astar")}
+LEGACY_PLANNERS = {**ORIGINAL_PLANNERS, "rrt-opt2": PLANNERS["rrt-opt2"], "lazy-astar2": PLANNERS["lazy-astar2"]}
+_standard.PLANNERS = _cached.ORIGINAL_PLANNERS = ORIGINAL_PLANNERS
+_cached.PLANNERS = LEGACY_PLANNERS
