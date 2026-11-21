@@ -2,6 +2,10 @@
 
 SCOOP turns a scene graph and a language instruction into a constrained robot joint path; GELATO is available as an original trajectory-editing baseline and, in the experimental hybrid, a soft-preference editor.
 
+## Code structure
+
+SCOOP groups state checking, search, optimization, execution and scoring in separate packages. See the [architecture and reading order](docs/architecture.md) and [import migration table](docs/MIGRATION.md).
+
 To use SCOOP as the carry planner in `multi-stage-memory-sim`, see [integration/multi-stage-memory-sim](integration/multi-stage-memory-sim/README.md).
 
 Release tags are issued only after the package passes its regression gates. Historical results below are frozen source results.
