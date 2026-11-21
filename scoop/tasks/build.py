@@ -26,7 +26,7 @@ def position_class(theta: Any) -> Any:
             if theta == 0 or relation not in ("next to", "next_to"):
                 return super().fn_place(object_id, target_id, relation)
             from scoop.scene.base_functions import Functions
-            from scoop.sim.scene import primitive_record
+            from scoop.execution.scene import primitive_record
             from scoop.scene.geometry import Primitive
             from scoop.scene.tcp import convert_position
             from scoop.scene.height import lower_position
@@ -71,12 +71,12 @@ def _build_at_angle(
 
     FunctionsV2 = position_class(theta)
     from scoop.tasks.base import spec_for
-    from scoop.sim.initialize import initialize_task
-    from scoop.sim.reach import Reach
+    from scoop.execution.initialize import initialize_task
+    from scoop.execution.reach import Reach
     from scoop.scene.height import classify_spec
     from scoop.scene.payload import carried_pose
     from scoop.eval.semantic import semantic
-    from scoop.sim.state import start_pose
+    from scoop.execution.state import start_pose
 
     graph, c = insert_constraints(graph, canonical, source)
     if c["status"] != "EXECUTE":

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 from scoop.core.io import read, write, sha, now
-from scoop.sim.build import copy_scene
+from scoop.execution.build import copy_scene
 
 
 def transform(p: Any, q: Any) -> Any:
@@ -81,7 +81,7 @@ class Sampler:
     def __init__(self, graph: Any, scene: Any) -> Any:
         """Init using the frozen runtime contract."""
         import mujoco
-        from scoop.sim.scene import robot_indices
+        from scoop.execution.scene import robot_indices
 
         self.mj = mujoco
         self.graph = graph

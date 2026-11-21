@@ -1,1 +1,1 @@
-"""SCOOP sim."""
+"""Compatibility imports for scoop.execution."""

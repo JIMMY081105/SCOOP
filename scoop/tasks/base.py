@@ -11,7 +11,7 @@ from scoop.core.paths import ROOT
 
 def initialize_task(task: Any, scene: Any = None) -> Any:
     """Initialize task using the frozen runtime contract."""
-    from scoop.sim.reach import Reach
+    from scoop.execution.reach import Reach
 
     scene = Path(scene or ROOT / "scene_k2")
     folder = ROOT / "initialized_baseline" / task["id"]
@@ -130,7 +130,7 @@ def spec_for(
     """Spec for using the frozen runtime contract."""
     from scoop.scene.graph import load
     from scoop.scene.functions import FunctionsV2
-    from scoop.sim.scene import primitive_record
+    from scoop.execution.scene import primitive_record
 
     g = load() if compiled_graph is None else compiled_graph
     f = FunctionsV2(g, tcp=task.get("tcp_geometry", False))

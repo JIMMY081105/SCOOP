@@ -42,7 +42,7 @@ def run(args: argparse.Namespace) -> dict:
     from scoop.eval.payload import replay as payload_replay
     from scoop.language.service import extract_instruction
     from scoop.scene.graph import load
-    from scoop.sim.joint import execute
+    from scoop.execution.joint import execute
     from scoop.tasks.spec import load_spec
 
     output = Path(
@@ -62,7 +62,7 @@ def run(args: argparse.Namespace) -> dict:
         raise ValueError("Soft preferences require hybrid or a GELATO method")
     if args.method == "hybrid" and preference_text is None and args.parser == "llm":
         from scoop.hybrid.language import extract_hybrid_instruction
-        from scoop.sim.scene import primitive_record
+        from scoop.execution.scene import primitive_record
 
         names = [
             primitive_record(node, graph.words)["obj_name"]
@@ -101,7 +101,7 @@ def run(args: argparse.Namespace) -> dict:
                 "The initialized task does not match the extracted hard constraints"
             )
     else:
-        from scoop.sim.build import build_scene
+        from scoop.execution.build import build_scene
         from scoop.tasks.build import build_task
 
         if getattr(graph, "stored_post_contact", False) and args.sim_scene is None:
