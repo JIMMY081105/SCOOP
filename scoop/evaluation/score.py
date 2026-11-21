@@ -28,7 +28,7 @@ def evaluate_reference(reference: Any, raw: Any, folder: Any) -> Any:
             first_failure=raw.get("status", "NOT_STARTED"),
         )
     from scoop.evaluation.semantic import semantic
-    from scoop.scene.payload import carried_pose
+    from scoop.tasks.scene.payload import carried_pose
 
     actual_spec = read(folder / "spec.json")
     execution = folder / "native/execution.npz"

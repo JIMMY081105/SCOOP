@@ -128,8 +128,8 @@ def spec_for(
     compiled_graph: Any = None,
 ) -> Any:
     """Spec for using the frozen runtime contract."""
-    from scoop.scene.graph import load
-    from scoop.scene.functions import FunctionsV2
+    from scoop.tasks.scene.graph import load
+    from scoop.tasks.scene.functions import FunctionsV2
     from scoop.execution.scene import primitive_record
 
     g = load() if compiled_graph is None else compiled_graph

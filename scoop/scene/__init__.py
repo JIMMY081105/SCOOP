@@ -1,1 +1,1 @@
-"""SCOOP scene."""
+"""Compatibility imports for scoop.tasks.scene."""

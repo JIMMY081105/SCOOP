@@ -16,7 +16,7 @@ from scoop.tasks.fixed_grasp import fixed_grasp
 
 def position_class(theta: Any) -> Any:
     """Position class using the frozen runtime contract."""
-    from scoop.scene.functions import FunctionsV2 as Frozen
+    from scoop.tasks.scene.functions import FunctionsV2 as Frozen
 
     class RingPosition(Frozen):
         def fn_place(
@@ -25,11 +25,11 @@ def position_class(theta: Any) -> Any:
             """Fn place using the frozen runtime contract."""
             if theta == 0 or relation not in ("next to", "next_to"):
                 return super().fn_place(object_id, target_id, relation)
-            from scoop.scene.base_functions import Functions
+            from scoop.tasks.scene.base_functions import Functions
             from scoop.execution.scene import primitive_record
-            from scoop.scene.geometry import Primitive
-            from scoop.scene.tcp import convert_position
-            from scoop.scene.height import lower_position
+            from scoop.tasks.scene.geometry import Primitive
+            from scoop.tasks.scene.tcp import convert_position
+            from scoop.tasks.scene.height import lower_position
 
             raw = Functions.fn_place(self, object_id, target_id, relation)
             dest = Primitive.from_record(
@@ -73,8 +73,8 @@ def _build_at_angle(
     from scoop.tasks.base import spec_for
     from scoop.execution.initialize import initialize_task
     from scoop.execution.reach import Reach
-    from scoop.scene.height import classify_spec
-    from scoop.scene.payload import carried_pose
+    from scoop.tasks.scene.height import classify_spec
+    from scoop.tasks.scene.payload import carried_pose
     from scoop.evaluation.semantic import semantic
     from scoop.execution.state import start_pose
 
@@ -234,7 +234,7 @@ def _build_at_angle(
 
 def endpoint_checks(record: Any, spec: Any, graph: Any) -> Any:
     """Endpoint checks using the frozen runtime contract."""
-    from scoop.scene.payload import carried_pose
+    from scoop.tasks.scene.payload import carried_pose
     from scoop.evaluation.semantic import semantic
 
     obj = spec["object_id"]

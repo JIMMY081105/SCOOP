@@ -9,7 +9,7 @@ from scipy.spatial.transform import Rotation
 from scoop.core.io import read, write, sha, now
 from scoop.execution.reach import Reach
 from scoop.execution.initialize import reach_down
-from scoop.scene.tcp import calibration, tip_to_hand
+from scoop.tasks.scene.tcp import calibration, tip_to_hand
 
 HANDS = {"hand", "left_finger", "right_finger"}
 

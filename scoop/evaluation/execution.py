@@ -10,7 +10,7 @@ from scipy.spatial.transform import Rotation
 from scoop.core.io import read, sha, write
 from scoop.core.config import CONFIG
 from scoop.evaluation.semantic import semantic
-from scoop.scene.payload import carried_pose
+from scoop.tasks.scene.payload import carried_pose
 from scoop.execution.contacts import allowed_contact
 from scoop.execution.reference import timed_reference
 from scoop.execution.scene import robot_indices

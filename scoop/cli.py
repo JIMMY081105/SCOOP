@@ -41,7 +41,7 @@ def run(args: argparse.Namespace) -> dict:
     from scoop.evaluation.execution import measure
     from scoop.evaluation.payload import replay as payload_replay
     from scoop.language.service import extract_instruction
-    from scoop.scene.graph import load
+    from scoop.tasks.scene.graph import load
     from scoop.execution.joint import execute
     from scoop.tasks.spec import load_spec
 
@@ -105,7 +105,7 @@ def run(args: argparse.Namespace) -> dict:
         from scoop.tasks.build import build_task
 
         if getattr(graph, "stored_post_contact", False) and args.sim_scene is None:
-            from scoop.scene.mesh_import import build_mesh_scene
+            from scoop.tasks.scene.mesh_import import build_mesh_scene
 
             if args.mesh_scene is None:
                 raise ValueError("A stored post-contact graph needs its own exported mesh scene")
