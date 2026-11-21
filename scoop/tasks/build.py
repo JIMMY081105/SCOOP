@@ -75,7 +75,7 @@ def _build_at_angle(
     from scoop.execution.reach import Reach
     from scoop.scene.height import classify_spec
     from scoop.scene.payload import carried_pose
-    from scoop.eval.semantic import semantic
+    from scoop.evaluation.semantic import semantic
     from scoop.execution.state import start_pose
 
     graph, c = insert_constraints(graph, canonical, source)
@@ -235,7 +235,7 @@ def _build_at_angle(
 def endpoint_checks(record: Any, spec: Any, graph: Any) -> Any:
     """Endpoint checks using the frozen runtime contract."""
     from scoop.scene.payload import carried_pose
-    from scoop.eval.semantic import semantic
+    from scoop.evaluation.semantic import semantic
 
     obj = spec["object_id"]
     node = graph.node(obj)

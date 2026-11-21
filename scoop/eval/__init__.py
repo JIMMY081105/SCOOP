@@ -1,1 +1,1 @@
-"""SCOOP eval."""
+"""Compatibility imports for scoop.evaluation."""

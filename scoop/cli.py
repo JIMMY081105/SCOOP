@@ -38,8 +38,8 @@ def _preference_client(path: Path | None, text: str, names: list[str]):
 
 def run(args: argparse.Namespace) -> dict:
     """Execute one method using a shared initialized task and unchanged hard gates."""
-    from scoop.eval.execution import measure
-    from scoop.eval.payload import replay as payload_replay
+    from scoop.evaluation.execution import measure
+    from scoop.evaluation.payload import replay as payload_replay
     from scoop.language.service import extract_instruction
     from scoop.scene.graph import load
     from scoop.execution.joint import execute
