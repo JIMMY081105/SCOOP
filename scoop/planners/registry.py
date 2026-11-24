@@ -30,3 +30,10 @@ _cached.PLANNERS = LEGACY_PLANNERS
 PLANNERS["lazy-astar-lean"] = plan_lazy_astar_lean
 PLANNERS["rrt-opt-lean"] = plan_rrt_opt_lean
 PLANNERS["anyangle"] = plan_anyangle
+
+from scoop.planners._jumps import plan_lazy_astar_jumps
+from scoop.planners._multires import plan_anyangle_multires, plan_lazy_astar_multires
+
+PLANNERS["lazy-astar-multires"] = plan_lazy_astar_multires
+PLANNERS["lazy-astar-jumps"] = plan_lazy_astar_jumps
+PLANNERS["anyangle-multires"] = plan_anyangle_multires
