@@ -37,3 +37,9 @@ from scoop.planners._multires import plan_anyangle_multires, plan_lazy_astar_mul
 PLANNERS["lazy-astar-multires"] = plan_lazy_astar_multires
 PLANNERS["lazy-astar-jumps"] = plan_lazy_astar_jumps
 PLANNERS["anyangle-multires"] = plan_anyangle_multires
+
+from scoop.planners._bidir import plan_lazy_astar_bidir
+from scoop.planners._mha import plan_lazy_astar_mha
+
+PLANNERS["lazy-astar-bidir"] = plan_lazy_astar_bidir
+PLANNERS["lazy-astar-mha"] = plan_lazy_astar_mha
