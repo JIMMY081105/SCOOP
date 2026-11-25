@@ -43,3 +43,7 @@ from scoop.planners._mha import plan_lazy_astar_mha
 
 PLANNERS["lazy-astar-bidir"] = plan_lazy_astar_bidir
 PLANNERS["lazy-astar-mha"] = plan_lazy_astar_mha
+
+from scoop.planners._lattice_duration import plan_lazy_astar_duration
+
+PLANNERS["lazy-astar-duration"] = plan_lazy_astar_duration
