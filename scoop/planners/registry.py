@@ -37,3 +37,11 @@ from scoop.planners._multires import plan_anyangle_multires, plan_lazy_astar_mul
 PLANNERS["lazy-astar-multires"] = plan_lazy_astar_multires
 PLANNERS["lazy-astar-jumps"] = plan_lazy_astar_jumps
 PLANNERS["anyangle-multires"] = plan_anyangle_multires
+
+from scoop.planners._hybrid import plan_rrt_corridor
+from scoop.planners._rrt_plus import plan_rrt_biased, plan_rrt_duration, plan_rrt_multistart
+
+PLANNERS["rrt-duration"] = plan_rrt_duration
+PLANNERS["rrt-biased"] = plan_rrt_biased
+PLANNERS["rrt-multistart"] = plan_rrt_multistart
+PLANNERS["rrt-corridor"] = plan_rrt_corridor
