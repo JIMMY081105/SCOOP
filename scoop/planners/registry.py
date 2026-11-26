@@ -47,3 +47,11 @@ PLANNERS["lazy-astar-mha"] = plan_lazy_astar_mha
 from scoop.planners._lattice_duration import plan_lazy_astar_duration
 
 PLANNERS["lazy-astar-duration"] = plan_lazy_astar_duration
+
+from scoop.planners._hybrid import plan_rrt_corridor
+from scoop.planners._rrt_plus import plan_rrt_biased, plan_rrt_duration, plan_rrt_multistart
+
+PLANNERS["rrt-duration"] = plan_rrt_duration
+PLANNERS["rrt-biased"] = plan_rrt_biased
+PLANNERS["rrt-multistart"] = plan_rrt_multistart
+PLANNERS["rrt-corridor"] = plan_rrt_corridor
